@@ -1,0 +1,721 @@
+{
+  "note": "Généré par Tools/gen/build_all.py — ne pas modifier à la main.",
+  "texel_density_px_per_m": 32,
+  "sprite_pixel_cm": 4,
+  "textures": {
+    "T_Cobble": {
+      "file": "Textures/T_Cobble.png",
+      "tile_cm": 400,
+      "kind": "environment",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "T_StoneWall": {
+      "file": "Textures/T_StoneWall.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Plaster": {
+      "file": "Textures/T_Plaster.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Timber": {
+      "file": "Textures/T_Timber.png",
+      "tile_cm": 100,
+      "kind": "environment",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "T_Roof": {
+      "file": "Textures/T_Roof.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Planks": {
+      "file": "Textures/T_Planks.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Window": {
+      "file": "Textures/T_Window.png",
+      "tile_cm": 100,
+      "kind": "environment",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "T_Metal": {
+      "file": "Textures/T_Metal.png",
+      "tile_cm": 50,
+      "kind": "environment",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "T_Grass": {
+      "file": "Textures/T_Grass.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Dirt": {
+      "file": "Textures/T_Dirt.png",
+      "tile_cm": 200,
+      "kind": "environment",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "T_Fabric": {
+      "file": "Textures/T_Fabric.png",
+      "tile_cm": 100,
+      "kind": "environment",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "T_FoliageAtlas": {
+      "file": "Textures/T_FoliageAtlas.png",
+      "kind": "foliage",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "T_Hero_Sheet": {
+      "file": "Sprites/T_Hero_Sheet.png",
+      "kind": "sprite",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "T_Ronceux_Sheet": {
+      "file": "Sprites/T_Ronceux_Sheet.png",
+      "kind": "sprite",
+      "size": [
+        384,
+        256
+      ]
+    },
+    "T_FX_Sheet": {
+      "file": "Sprites/T_FX_Sheet.png",
+      "kind": "sprite",
+      "size": [
+        512,
+        192
+      ]
+    }
+  },
+  "materials": {
+    "cobble": {
+      "mi": "MI_Cobble",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Cobble",
+      "roughness": 0.85
+    },
+    "stone": {
+      "mi": "MI_StoneWall",
+      "parent": "M_VSEnvironment",
+      "texture": "T_StoneWall",
+      "roughness": 0.9
+    },
+    "plaster": {
+      "mi": "MI_Plaster",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Plaster",
+      "roughness": 0.95
+    },
+    "timber": {
+      "mi": "MI_Timber",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Timber",
+      "roughness": 0.8
+    },
+    "roof": {
+      "mi": "MI_Roof",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Roof",
+      "roughness": 0.8
+    },
+    "planks": {
+      "mi": "MI_Planks",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Planks",
+      "roughness": 0.85
+    },
+    "window": {
+      "mi": "MI_Window",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Window",
+      "roughness": 0.3,
+      "emissive": 1.6
+    },
+    "glow": {
+      "mi": "MI_LanternGlow",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Window",
+      "roughness": 0.3,
+      "emissive": 8.0
+    },
+    "metal": {
+      "mi": "MI_Metal",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Metal",
+      "roughness": 0.5
+    },
+    "grass": {
+      "mi": "MI_Grass",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Grass",
+      "roughness": 0.95
+    },
+    "dirt": {
+      "mi": "MI_Dirt",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Dirt",
+      "roughness": 0.95
+    },
+    "fabric": {
+      "mi": "MI_Fabric",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Fabric",
+      "roughness": 0.9
+    },
+    "dark": {
+      "mi": "MI_DarkInterior",
+      "parent": "M_VSEnvironment",
+      "texture": "T_Metal",
+      "roughness": 1.0,
+      "tint": [
+        0.12,
+        0.1,
+        0.1
+      ]
+    },
+    "foliage": {
+      "mi": "MI_Foliage",
+      "parent": "M_VSFoliage",
+      "texture": "T_FoliageAtlas",
+      "roughness": 0.9
+    }
+  },
+  "foliage_regions": {
+    "bush": [
+      0.0,
+      0.0,
+      0.375,
+      0.28125
+    ],
+    "bush_flower": [
+      0.375,
+      0.0,
+      0.75,
+      0.28125
+    ],
+    "canopy": [
+      0.0,
+      0.28125,
+      0.5,
+      0.71875
+    ],
+    "ivy": [
+      0.75,
+      0.0,
+      1.0,
+      0.5
+    ],
+    "grass_tuft": [
+      0.5,
+      0.28125,
+      0.6875,
+      0.40625
+    ],
+    "flowers": [
+      0.6875,
+      0.53125,
+      0.875,
+      0.65625
+    ],
+    "box_flowers": [
+      0.5,
+      0.40625,
+      0.75,
+      0.53125
+    ],
+    "bark": [
+      0.875,
+      0.53125,
+      1.0,
+      0.65625
+    ]
+  },
+  "meshes": {
+    "SM_House_Timber": {
+      "file": "Meshes/SM_House_Timber.glb",
+      "materials": [
+        "foliage",
+        "metal",
+        "planks",
+        "plaster",
+        "roof",
+        "stone",
+        "timber",
+        "window"
+      ],
+      "bounds_min": [
+        -95.0,
+        -338.2,
+        0.0
+      ],
+      "bounds_max": [
+        525.0,
+        338.2,
+        1024.0
+      ],
+      "triangles": 1150,
+      "collision": true,
+      "tag": "VSBuilding",
+      "category": "Buildings"
+    },
+    "SM_House_Stone": {
+      "file": "Meshes/SM_House_Stone.glb",
+      "materials": [
+        "foliage",
+        "metal",
+        "planks",
+        "plaster",
+        "roof",
+        "stone",
+        "timber",
+        "window"
+      ],
+      "bounds_min": [
+        -95.0,
+        -425.0,
+        0.0
+      ],
+      "bounds_max": [
+        576.9,
+        425.0,
+        892.0
+      ],
+      "triangles": 1383,
+      "collision": true,
+      "tag": "VSBuilding",
+      "category": "Buildings"
+    },
+    "SM_House_Tower": {
+      "file": "Meshes/SM_House_Tower.glb",
+      "materials": [
+        "cobble",
+        "dark",
+        "metal",
+        "planks",
+        "plaster",
+        "roof",
+        "stone",
+        "timber",
+        "window"
+      ],
+      "bounds_min": [
+        -123.0,
+        -280.0,
+        -1.0
+      ],
+      "bounds_max": [
+        495.0,
+        280.0,
+        1374.0
+      ],
+      "triangles": 1100,
+      "collision": true,
+      "tag": "VSBuilding",
+      "category": "Buildings"
+    },
+    "SM_Well": {
+      "file": "Meshes/SM_Well.glb",
+      "materials": [
+        "dark",
+        "metal",
+        "planks",
+        "roof",
+        "stone",
+        "timber"
+      ],
+      "bounds_min": [
+        -95.0,
+        -123.6,
+        0.0
+      ],
+      "bounds_max": [
+        95.0,
+        123.6,
+        307.2
+      ],
+      "triangles": 224,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_Barrel": {
+      "file": "Meshes/SM_Barrel.glb",
+      "materials": [
+        "metal",
+        "planks"
+      ],
+      "bounds_min": [
+        -36.0,
+        -36.0,
+        0.0
+      ],
+      "bounds_max": [
+        36.0,
+        36.0,
+        90.0
+      ],
+      "triangles": 106,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_Crate": {
+      "file": "Meshes/SM_Crate.glb",
+      "materials": [
+        "planks",
+        "timber"
+      ],
+      "bounds_min": [
+        -37.0,
+        -37.0,
+        0.0
+      ],
+      "bounds_max": [
+        37.0,
+        37.0,
+        60.0
+      ],
+      "triangles": 156,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_LampPost": {
+      "file": "Meshes/SM_LampPost.glb",
+      "materials": [
+        "glow",
+        "metal",
+        "stone"
+      ],
+      "bounds_min": [
+        -14.0,
+        -14.0,
+        0.0
+      ],
+      "bounds_max": [
+        60.0,
+        14.0,
+        300.0
+      ],
+      "triangles": 152,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_MarketStall": {
+      "file": "Meshes/SM_MarketStall.glb",
+      "materials": [
+        "fabric",
+        "glow",
+        "planks",
+        "roof",
+        "timber"
+      ],
+      "bounds_min": [
+        -112.0,
+        -190.0,
+        0.0
+      ],
+      "bounds_max": [
+        75.0,
+        190.0,
+        265.0
+      ],
+      "triangles": 416,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_Bench": {
+      "file": "Meshes/SM_Bench.glb",
+      "materials": [
+        "planks",
+        "timber"
+      ],
+      "bounds_min": [
+        -25.0,
+        -90.0,
+        0.0
+      ],
+      "bounds_max": [
+        22.0,
+        90.0,
+        95.0
+      ],
+      "triangles": 48,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_LowWall": {
+      "file": "Meshes/SM_LowWall.glb",
+      "materials": [
+        "stone"
+      ],
+      "bounds_min": [
+        -30.0,
+        -300.0,
+        0.0
+      ],
+      "bounds_max": [
+        30.0,
+        300.0,
+        79.0
+      ],
+      "triangles": 144,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_Steps": {
+      "file": "Meshes/SM_Steps.glb",
+      "materials": [
+        "stone"
+      ],
+      "bounds_min": [
+        -120.0,
+        -120.0,
+        0.0
+      ],
+      "bounds_max": [
+        0.0,
+        120.0,
+        45.0
+      ],
+      "triangles": 36,
+      "collision": true,
+      "tag": null,
+      "category": "Props"
+    },
+    "SM_Tree": {
+      "file": "Meshes/SM_Tree.glb",
+      "materials": [
+        "foliage",
+        "timber"
+      ],
+      "bounds_min": [
+        -136.2,
+        -178.1,
+        0.0
+      ],
+      "bounds_max": [
+        125.3,
+        229.5,
+        541.8
+      ],
+      "triangles": 104,
+      "collision": true,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_Bush": {
+      "file": "Meshes/SM_Bush.glb",
+      "materials": [
+        "foliage"
+      ],
+      "bounds_min": [
+        -48.3,
+        -75.0,
+        -4.0
+      ],
+      "bounds_max": [
+        64.3,
+        75.0,
+        108.0
+      ],
+      "triangles": 6,
+      "collision": false,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_BushFlower": {
+      "file": "Meshes/SM_BushFlower.glb",
+      "materials": [
+        "foliage"
+      ],
+      "bounds_min": [
+        -48.3,
+        -75.0,
+        -4.0
+      ],
+      "bounds_max": [
+        64.3,
+        75.0,
+        108.0
+      ],
+      "triangles": 6,
+      "collision": false,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_GrassTuft": {
+      "file": "Meshes/SM_GrassTuft.glb",
+      "materials": [
+        "foliage"
+      ],
+      "bounds_min": [
+        -30.3,
+        -35.0,
+        -2.0
+      ],
+      "bounds_max": [
+        30.3,
+        35.0,
+        44.0
+      ],
+      "triangles": 6,
+      "collision": false,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_FlowerPatch": {
+      "file": "Meshes/SM_FlowerPatch.glb",
+      "materials": [
+        "foliage"
+      ],
+      "bounds_min": [
+        -34.5,
+        -45.0,
+        -2.0
+      ],
+      "bounds_max": [
+        34.5,
+        45.0,
+        56.0
+      ],
+      "triangles": 4,
+      "collision": false,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_Ivy": {
+      "file": "Meshes/SM_Ivy.glb",
+      "materials": [
+        "foliage"
+      ],
+      "bounds_min": [
+        -0.0,
+        -80.0,
+        0.0
+      ],
+      "bounds_max": [
+        0.0,
+        80.0,
+        320.0
+      ],
+      "triangles": 2,
+      "collision": false,
+      "tag": null,
+      "category": "Foliage"
+    },
+    "SM_Ground_Plaza": {
+      "file": "Meshes/SM_Ground_Plaza.glb",
+      "materials": [
+        "cobble",
+        "stone"
+      ],
+      "bounds_min": [
+        -980.0,
+        -1430.0,
+        -10.0
+      ],
+      "bounds_max": [
+        980.0,
+        1430.0,
+        6.0
+      ],
+      "triangles": 1112,
+      "collision": true,
+      "tag": "VSGround",
+      "category": "Ground"
+    },
+    "SM_Ground_Grass": {
+      "file": "Meshes/SM_Ground_Grass.glb",
+      "materials": [
+        "grass"
+      ],
+      "bounds_min": [
+        -4500.0,
+        -4500.0,
+        -4.0
+      ],
+      "bounds_max": [
+        4500.0,
+        4500.0,
+        -4.0
+      ],
+      "triangles": 2,
+      "collision": true,
+      "tag": "VSGround",
+      "category": "Ground"
+    },
+    "SM_DirtPath": {
+      "file": "Meshes/SM_DirtPath.glb",
+      "materials": [
+        "dirt"
+      ],
+      "bounds_min": [
+        -800.0,
+        -194.1,
+        -1.0
+      ],
+      "bounds_max": [
+        800.0,
+        194.2,
+        -1.0
+      ],
+      "triangles": 48,
+      "collision": false,
+      "tag": null,
+      "category": "Ground"
+    }
+  }
+}

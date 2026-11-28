@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aperçu hors moteur</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+// Aperçu de contrôle hors moteur : même maillages, textures et disposition que les
+// niveaux Unreal, rendu par three.js (WebGL logiciel). Sert à vérifier la géométrie,
+// les UV, les proportions et la composition. Ce n'est PAS un rendu Unreal (pas de
+// Lumen, pas de profondeur de champ, éclairage simplifié).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const params = new URLSearchParams(location.search);
+const MAP = params.get('map') || 'L_Exploration';
+const W = +(params.get('w') || 1600), H = +(params.get('h') || 900);
+const ROOT = '../../RawAssets/';
+
+const ue = (x, y, z) => new THREE.Vector3(x / 100, z / 100, y / 100);
+const manifest = await (await fetch(ROOT + 'manifest.json')).json();
+const layout = await (await fetch(ROOT + 'Layouts/' + MAP + '.json')).json();
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const L = layout.lighting;
+const fogCol = new THREE.Color(...L.fog.color.map(v => v / 255));
+scene.background = new THREE.Color(0.98, 0.78, 0.55).lerp(new THREE.Color(0.55, 0.65, 0.85), 0.35);
+scene.fog = new THREE.Fog(fogCol, 55, 140);
+
+// Textures
+const texLoader = new THREE.TextureLoader();
+const texCache = {};
+function tex(name) {
+  if (!texCache[name]) {
+    const t = texLoader.load(ROOT + manifest.textures[name].file);
+    t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapNearestFilter;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+    texCache[name] = t;
+  }
+  return texCache[name];
+}
+const matCache = {};
+function material(slot) {
+  if (matCache[slot]) return matCache[slot];
+  const def = manifest.materials[slot];
+  let m;
+  if (slot === 'foliage') {
+    m = new THREE.MeshLambertMaterial({ map: tex(def.texture), alphaTest: 0.5, side: THREE.DoubleSide, vertexColors: true });
+  } else {
+    m = new THREE.MeshLambertMaterial({ map: tex(def.texture), vertexColors: true, side: slot === 'fabric' ? THREE.DoubleSide : THREE.FrontSide });
+    if (def.tint) m.color = new THREE.Color(...def.tint);
+    if (def.emissive) { m.emissive = new THREE.Color(1, 0.7, 0.35); m.emissiveMap = tex(def.texture); m.emissiveIntensity = def.emissive * 0.35; }
+  }
+  return (matCache[slot] = m);
+}
+
+// Maillages
+const loader = new GLTFLoader();
+const meshCache = {};
+async function meshScene(name) {
+  if (!meshCache[name]) meshCache[name] = await loader.loadAsync(ROOT + manifest.meshes[name].file);
+  const g = meshCache[name].scene.clone(true);
+  g.traverse(o => {
+    if (o.isMesh) {
+      o.material = material(o.material.name);
+      o.castShadow = o.material.name !== 'dark';
+      o.receiveShadow = true;
+    }
+  });
+  return g;
+}
+for (const p of layout.meshes) {
+  const g = await meshScene(p.mesh);
+  g.position.copy(ue(...p.loc));
+  g.rotation.y = -THREE.MathUtils.degToRad(p.yaw || 0);
+  g.scale.setScalar(p.scale || 1);
+  scene.add(g);
+}
+
+// Lumières
+const sun = new THREE.DirectionalLight(new THREE.Color(...L.sun.color.map(v => v / 255)), 2.6);
+const yaw = THREE.MathUtils.degToRad(L.sun.yaw), pitch = THREE.MathUtils.degToRad(L.sun.pitch);
+const dirUE = [Math.cos(pitch) * Math.cos(yaw), Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch)];
+const target = ue(0, 0, 0);
+sun.position.copy(target.clone().sub(ue(dirUE[0] * 4000, dirUE[1] * 4000, dirUE[2] * 4000)));
+sun.target.position.copy(target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, { left: -35, right: 35, top: 35, bottom: -35, near: 1, far: 120 });
+sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target);
+scene.add(new THREE.HemisphereLight(0xbfd2ff, 0x5a4a3a, 0.75 * L.sky_intensity));
+for (const pl of L.points) {
+  const l = new THREE.PointLight(new THREE.Color(...pl.color.map(v => v / 255)), pl.intensity * 0.08, pl.radius / 100, 1.5);
+  l.position.copy(ue(...pl.loc));
+  scene.add(l);
+}
+
+// Sprites (première image de chaque planche) : quads verticaux tournés vers la caméra
+function spriteQuad(sheet, cols, rows, frame, cellPx, pivot, flip = false) {
+  const t = tex(sheet).clone();
+  t.needsUpdate = true;
+  t.repeat.set((flip ? -1 : 1) / cols, 1 / rows);
+  const c = frame % cols, r = Math.floor(frame / cols);
+  t.offset.set((c + (flip ? 1 : 0)) / cols, 1 - (r + 1) / rows);
+  const m = new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide });
+  const w = cellPx[0] * 0.04, h = cellPx[1] * 0.04;
+  const geo = new THREE.PlaneGeometry(w, h);
+  geo.translate((cellPx[0] / 2 - pivot[0]) * 0.04, (cellPx[1] / 2 - pivot[1]) * 0.04 * -1 + 0, 0);
+  const mesh = new THREE.Mesh(geo, m);
+  mesh.castShadow = true;
+  return mesh;
+}
+
+let cam;
+const camActor = layout.actors.find(a => a.class.endsWith('VSExplorationCamera'));
+const director = layout.actors.find(a => a.class.endsWith('VSBattleDirector'));
+let cfg;
+if (camActor) {
+  cfg = { focus: [camActor.loc[0], camActor.loc[1], camActor.props.focus_height], pitch: camActor.props.pitch, yaw: camActor.yaw, dist: camActor.props.distance, fov: camActor.props.field_of_view };
+} else {
+  const dp = director.props || {};
+  cfg = { focus: [director.loc[0], director.loc[1], dp.focus_height ?? 110], pitch: dp.camera_pitch ?? -14, yaw: 0, dist: dp.camera_distance ?? 1900, fov: dp.camera_fov ?? 30 };
+}
+{
+  const p = THREE.MathUtils.degToRad(cfg.pitch), y = THREE.MathUtils.degToRad(cfg.yaw);
+  const d = [Math.cos(p) * Math.cos(y), Math.cos(p) * Math.sin(y), Math.sin(p)];
+  const vfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(cfg.fov / 2)) / (W / H));
+  cam = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(vfov), W / H, 1, 400);
+  cam.position.copy(ue(cfg.focus[0] - d[0] * cfg.dist, cfg.focus[1] - d[1] * cfg.dist, cfg.focus[2] - d[2] * cfg.dist));
+  cam.lookAt(ue(...cfg.focus));
+}
+const pitchScale = 1 / Math.cos(THREE.MathUtils.degToRad(Math.abs(cfg.pitch)));
+
+function addSprite(sheet, cols, rows, frame, cell, pivot, loc, flip) {
+  const s = spriteQuad(sheet, cols, rows, frame, cell, pivot, flip);
+  s.position.copy(ue(...loc));
+  s.rotation.y = -THREE.MathUtils.degToRad(cfg.yaw) - Math.PI / 2;
+  s.scale.y = pitchScale;
+  scene.add(s);
+}
+const ps = layout.actors.find(a => a.class === 'PlayerStart');
+if (ps) addSprite('T_Hero_Sheet', 8, 8, 0, [48, 48], [24, 45], [ps.loc[0], ps.loc[1], 0]);
+const enc = layout.actors.find(a => a.class.endsWith('VSEncounterActor'));
+if (enc) addSprite('T_Ronceux_Sheet', 6, 4, 0, [64, 64], [32, 61], enc.loc, true);
+const hero = layout.actors.find(a => a.class.endsWith('VSHeroCombatant'));
+if (hero) addSprite('T_Hero_Sheet', 8, 8, 2 * 8, [48, 48], [24, 45], hero.loc, true);
+const en = layout.actors.find(a => a.class.endsWith('VSRonceuxCombatant'));
+if (en) addSprite('T_Ronceux_Sheet', 6, 4, 0, [64, 64], [32, 61], en.loc, false);
+
+await new Promise(r => setTimeout(r, 300));
+renderer.render(scene, cam);
+window.__done = true;
+</script>
+</body>
+</html>

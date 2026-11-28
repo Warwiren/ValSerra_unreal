@@ -1,0 +1,8 @@
+{
+  "name": "valserra-preview",
+  "private": true,
+  "description": "Aperçu hors moteur (three.js) des niveaux générés — ne remplace PAS un test dans Unreal.",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
