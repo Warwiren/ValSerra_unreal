@@ -88,7 +88,7 @@ public:
 	float ShakeAmplitude = 9.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Feel")
-	float ImpactLightCandelas = 2500.f;
+	float ImpactLightCandelas = 120.f; // échelle de la scène : soleil 6 lux, lanternes 40 cd
 
 	// --- API pour le contrôleur et le HUD ---
 	void Confirm();

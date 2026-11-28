@@ -78,7 +78,7 @@ namespace VSSpriteLibrary
 		Sprite->PixelSizeCm = 4.f;
 		Sprite->DefaultAnimation = TEXT("burst");
 		Sprite->CastShadow = false;
-		Sprite->EmissiveBoost = 6.f;
+		Sprite->EmissiveBoost = 3.f; // 6 saturait l'écran (bloom) : vérifié en capture
 
 		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
 		A.Reset();
