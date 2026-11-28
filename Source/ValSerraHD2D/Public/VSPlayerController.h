@@ -56,6 +56,20 @@ private:
 
 	void SetupViewTarget();
 
+	// --- Pilote automatique de vérification (ligne de commande -VSAutoPilot, voir VSAutoPilot.cpp) ---
+	void TickAutoPilot();
+	void AutoShot(const FString& Name);
+	void AutoLog(const FString& Line);
+	void AutoFinish(bool bSuccess);
+	bool bAutoPilot = false;
+	double AutoStartTime = -1.0;
+	int32 AutoStep = 0;
+	FVector2D AutoMove = FVector2D::ZeroVector;
+	FVector AutoMoveStart = FVector::ZeroVector;
+	double AutoMoveStartTime = 0.0;
+	uint8 AutoLastPhase = 255;
+	int32 AutoTurn = 0;
+
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveX;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveY;

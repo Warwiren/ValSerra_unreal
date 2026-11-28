@@ -16,6 +16,7 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
 #include "TimerManager.h"
 #include "UObject/UObjectIterator.h"
 
@@ -146,6 +147,7 @@ void AVSPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 	BuildInputObjects();
+	bAutoPilot = IsLocalController() && FParse::Param(FCommandLine::Get(), TEXT("VSAutoPilot"));
 
 	if (ULocalPlayer* LP = GetLocalPlayer())
 	{
@@ -220,6 +222,11 @@ void AVSPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 
+	if (bAutoPilot)
+	{
+		TickAutoPilot();
+	}
+
 	AVSHeroCharacter* Hero = Cast<AVSHeroCharacter>(GetPawn());
 	if (!Hero)
 	{
@@ -232,6 +239,11 @@ void AVSPlayerController::PlayerTick(float DeltaTime)
 		{
 			Move.X = EPI->GetActionValue(IA_MoveX).Get<float>();
 			Move.Y = EPI->GetActionValue(IA_MoveY).Get<float>();
+		}
+		if (bAutoPilot)
+		{
+			// Le pilote automatique ignore les entrées physiques (clavier, manette) : mesures reproductibles.
+			Move = AutoMove;
 		}
 	}
 	Hero->SetMoveInput(Move);

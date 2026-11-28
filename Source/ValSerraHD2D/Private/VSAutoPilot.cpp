@@ -1,0 +1,395 @@
+﻿// Val'Serra HD-2D — pilote automatique de vérification en jeu réel.
+//
+// Activé par l'argument de ligne de commande -VSAutoPilot (Scripts/Windows/AutoPlay.bat).
+// Il joue la démonstration sans intervention humaine, dans le vrai moteur et avec le vrai rendu :
+//   1. exploration : captures du cadrage par défaut, puis de chaque réglage visuel (touches 1 à 5) ;
+//   2. collisions : le héros marche dans quatre directions, la distance parcourue et le blocage sont mesurés ;
+//   3. combat : lancement (touche B), Attaquer / Se défendre jusqu'à la victoire, captures de l'impact ;
+//   4. retour à l'exploration, capture, puis fermeture.
+// Résultats : Saved/ValSerra/AutoPilot/*.png et Saved/ValSerra/AutoPilot/autopilot_report.txt.
+// Le rapport se termine par « AUTOPILOT RESULT: PASS » ou « AUTOPILOT RESULT: FAIL ».
+#include "VSPlayerController.h"
+
+#include "ValSerraHD2D.h"
+#include "VSBattleActors.h"
+#include "VSBattleDirector.h"
+#include "VSHeroCharacter.h"
+#include "VSSpriteComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "HAL/PlatformMisc.h"
+#include "HAL/PlatformTime.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "ShaderCompiler.h"
+#include "UnrealClient.h"
+
+namespace
+{
+	// État conservé entre les changements de niveau (même processus).
+	int32 GExplorationVisits = 0;
+	double GProcessStart = -1.0;
+	TArray<FString> GReport;
+	int32 GFailures = 0;
+	bool GFinished = false;
+	double GQuitAt = -1.0;
+
+	constexpr double GlobalTimeoutSeconds = 420.0;
+
+	FString AutoDir()
+	{
+		return FPaths::ProjectSavedDir() / TEXT("ValSerra/AutoPilot");
+	}
+
+	bool ShadersBusy()
+	{
+		return GShaderCompilingManager && GShaderCompilingManager->GetNumRemainingJobs() > 0;
+	}
+
+	const TCHAR* PhaseName(VSLogic::EBattlePhase P)
+	{
+		using VSLogic::EBattlePhase;
+		switch (P)
+		{
+		case EBattlePhase::Intro: return TEXT("Intro");
+		case EBattlePhase::Command: return TEXT("Command");
+		case EBattlePhase::HeroAdvance: return TEXT("HeroAdvance");
+		case EBattlePhase::HeroStrike: return TEXT("HeroStrike");
+		case EBattlePhase::HeroReturn: return TEXT("HeroReturn");
+		case EBattlePhase::EnemyAdvance: return TEXT("EnemyAdvance");
+		case EBattlePhase::EnemyStrike: return TEXT("EnemyStrike");
+		case EBattlePhase::EnemyReturn: return TEXT("EnemyReturn");
+		case EBattlePhase::Victory: return TEXT("Victory");
+		case EBattlePhase::Defeat: return TEXT("Defeat");
+		}
+		return TEXT("?");
+	}
+}
+
+void AVSPlayerController::AutoLog(const FString& Line)
+{
+	const double T = GProcessStart > 0.0 ? FPlatformTime::Seconds() - GProcessStart : 0.0;
+	const FString Stamped = FString::Printf(TEXT("[%6.1fs] %s"), T, *Line);
+	GReport.Add(Stamped);
+	UE_LOG(LogValSerra, Display, TEXT("[AUTO] %s"), *Stamped);
+}
+
+void AVSPlayerController::AutoShot(const FString& Name)
+{
+	const FString File = AutoDir() / (Name + TEXT(".png"));
+	FScreenshotRequest::RequestScreenshot(File, true, false);
+	AutoLog(FString::Printf(TEXT("capture %s"), *File));
+}
+
+void AVSPlayerController::AutoFinish(bool bSuccess)
+{
+	if (GFinished)
+	{
+		return;
+	}
+	GFinished = true;
+	if (!bSuccess)
+	{
+		++GFailures;
+	}
+	const bool bPass = GFailures == 0;
+	AutoLog(FString::Printf(TEXT("AUTOPILOT RESULT: %s (%d échec(s))"), bPass ? TEXT("PASS") : TEXT("FAIL"), GFailures));
+	IFileManager::Get().MakeDirectory(*AutoDir(), true);
+	FFileHelper::SaveStringArrayToFile(GReport, *(AutoDir() / TEXT("autopilot_report.txt")), FFileHelper::EEncodingOptions::ForceUTF8);
+	// Laisse le temps à la dernière capture d'être écrite.
+	GQuitAt = FPlatformTime::Seconds() + 1.5;
+}
+
+void AVSPlayerController::TickAutoPilot()
+{
+	const double Now = FPlatformTime::Seconds();
+	if (GQuitAt > 0.0)
+	{
+		if (Now >= GQuitAt)
+		{
+			GQuitAt = -1.0;
+			FPlatformMisc::RequestExit(false);
+		}
+		return;
+	}
+	if (GFinished)
+	{
+		return;
+	}
+	if (GProcessStart < 0.0)
+	{
+		GProcessStart = Now;
+		IFileManager::Get().MakeDirectory(*AutoDir(), true);
+		AutoLog(TEXT("Démarrage du pilote automatique"));
+	}
+	if (Now - GProcessStart > GlobalTimeoutSeconds)
+	{
+		AutoLog(TEXT("ÉCHEC : délai global dépassé"));
+		AutoFinish(false);
+		return;
+	}
+	if (AutoStartTime < 0.0)
+	{
+		AutoStartTime = Now;
+		AutoStep = 0;
+		if (!IsBattleMode())
+		{
+			++GExplorationVisits;
+		}
+		AutoLog(FString::Printf(TEXT("Niveau %s (visite d'exploration n°%d, combat=%d)"), *UGameplayStatics::GetCurrentLevelName(this),
+			GExplorationVisits, IsBattleMode() ? 1 : 0));
+	}
+	// Le minuteur ne démarre qu'une fois les shaders compilés (sinon les captures montrent des matériaux par défaut).
+	if (ShadersBusy())
+	{
+		AutoStartTime = Now;
+		return;
+	}
+	const double T = Now - AutoStartTime;
+
+	// -------------------------------------------------------------- Combat
+	if (IsBattleMode())
+	{
+		AVSBattleDirector* Dir = GetBattleDirector();
+		const VSLogic::FBattleLogic& L = Dir->GetLogic();
+		const VSLogic::EBattlePhase Phase = L.GetPhase();
+		if (static_cast<uint8>(Phase) != AutoLastPhase)
+		{
+			AutoLastPhase = static_cast<uint8>(Phase);
+			AutoLog(FString::Printf(TEXT("combat : phase %s  PV héros %d  PV ennemi %d"), PhaseName(Phase), L.GetHeroHP(), L.GetEnemyHP()));
+			AutoStep = 0; // sous-étape par phase
+		}
+		if (AutoStep == 0 && T > 0.2 && Dir->GetHero() && Dir->GetEnemy())
+		{
+			// Une seule fois par combat : état des sprites (diagnostic de rendu).
+			static bool bDumped = false;
+			if (!bDumped)
+			{
+				bDumped = true;
+				for (AVSBattleCombatant* C : {Dir->GetHero(), Dir->GetEnemy()})
+				{
+					UMaterialInterface* M = C->Sprite ? C->Sprite->GetMaterial(0) : nullptr;
+					AutoLog(FString::Printf(TEXT("sprite %s : matériau=%s anim=%s"), *C->GetName(), M ? *M->GetName() : TEXT("AUCUN"),
+						C->Sprite ? *C->Sprite->GetCurrentAnimation().ToString() : TEXT("-")));
+					if (!M)
+					{
+						++GFailures;
+					}
+				}
+			}
+		}
+		const float PT = L.GetPhaseTime();
+		switch (Phase)
+		{
+		case VSLogic::EBattlePhase::Intro:
+			if (AutoStep == 0 && PT > 0.7f)
+			{
+				AutoShot(TEXT("battle_01_intro"));
+				AutoStep = 1;
+			}
+			break;
+		case VSLogic::EBattlePhase::Command:
+			if (AutoStep == 0 && PT > 0.6f)
+			{
+				const int32 Wanted = (AutoTurn == 1) ? 1 : 0; // 2e ordre : Se défendre, sinon Attaquer
+				while (Dir->GetMenuIndex() != Wanted)
+				{
+					Dir->MoveCursor(1);
+				}
+				AutoStep = 1;
+			}
+			else if (AutoStep == 1 && PT > 0.9f)
+			{
+				if (AutoTurn < 2)
+				{
+					AutoShot(FString::Printf(TEXT("battle_02_command_turn%d"), AutoTurn + 1));
+				}
+				AutoStep = 2;
+			}
+			else if (AutoStep == 2 && PT > 1.3f)
+			{
+				AutoLog(FString::Printf(TEXT("ordre : %s"), Dir->GetMenuIndex() == 0 ? TEXT("Attaquer") : TEXT("Se défendre")));
+				OnConfirm();
+				++AutoTurn;
+				AutoStep = 3;
+			}
+			break;
+		case VSLogic::EBattlePhase::HeroStrike:
+			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)
+			{
+				AutoShot(FString::Printf(TEXT("battle_03_hero_impact_turn%d"), AutoTurn));
+				AutoStep = 1;
+			}
+			break;
+		case VSLogic::EBattlePhase::EnemyStrike:
+			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)
+			{
+				AutoShot(FString::Printf(TEXT("battle_04_enemy_impact_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
+				AutoStep = 1;
+			}
+			break;
+		case VSLogic::EBattlePhase::Victory:
+			if (AutoStep == 0 && PT > 1.0f)
+			{
+				AutoShot(TEXT("battle_05_victory"));
+				AutoStep = 1;
+			}
+			else if (AutoStep == 1 && PT > 1.8f)
+			{
+				AutoLog(TEXT("victoire : retour à l'exploration"));
+				OnConfirm();
+				AutoStep = 2;
+			}
+			break;
+		case VSLogic::EBattlePhase::Defeat:
+			AutoLog(TEXT("ÉCHEC : défaite inattendue"));
+			AutoFinish(false);
+			break;
+		default:
+			break;
+		}
+		return;
+	}
+
+	// -------------------------------------------------------------- Exploration
+	AVSHeroCharacter* Hero = Cast<AVSHeroCharacter>(GetPawn());
+	if (!Hero)
+	{
+		if (T > 5.0)
+		{
+			AutoLog(TEXT("ÉCHEC : aucun héros possédé en exploration"));
+			AutoFinish(false);
+		}
+		return;
+	}
+
+	if (GExplorationVisits >= 2)
+	{
+		if (AutoStep == 0 && T > 2.5)
+		{
+			AutoShot(TEXT("expl_90_return_from_battle"));
+			AutoStep = 1;
+		}
+		else if (AutoStep == 1 && T > 3.5)
+		{
+			AutoLog(TEXT("retour d'exploration vérifié"));
+			AutoFinish(true);
+		}
+		return;
+	}
+
+	// Chaque étape attend un délai RELATIF à l'étape précédente et une seule étape s'exécute
+	// par image : un gel (compilation de shaders) ne peut plus regrouper plusieurs captures.
+	struct FStep
+	{
+		double Delay;
+		TFunction<void()> Fn;
+	};
+	static double NextStepAt = 0.0;
+	auto Walk = [this, Hero](FVector2D Dir, const TCHAR* Label)
+	{
+		return [this, Hero, Dir, Label]()
+		{
+			AutoMove = Dir;
+			AutoMoveStart = Hero->GetActorLocation();
+			AutoMoveStartTime = FPlatformTime::Seconds();
+			AutoLog(FString::Printf(TEXT("marche %s depuis %s"), Label, *AutoMoveStart.ToCompactString()));
+		};
+	};
+	auto StopAndMeasure = [this, Hero](const TCHAR* Label)
+	{
+		return [this, Hero, Label]()
+		{
+			const FVector End = Hero->GetActorLocation();
+			const double Dt = FPlatformTime::Seconds() - AutoMoveStartTime;
+			const float Dist = FVector::Dist2D(AutoMoveStart, End);
+			const float Speed = Hero->GetVelocity().Size2D();
+			const float MaxDist = Hero->GetCharacterMovement()->MaxWalkSpeed * Dt;
+			const bool bBlocked = Speed < 30.f && Dist < MaxDist * 0.9f;
+			const bool bFell = End.Z < AutoMoveStart.Z - 200.f;
+			AutoLog(FString::Printf(TEXT("marche %s : %.0f cm parcourus en %.1f s (libre : %.0f cm), vitesse finale %.0f cm/s, %s, Z %.0f -> %.0f%s"),
+				Label, Dist, Dt, MaxDist, Speed, bBlocked ? TEXT("BLOQUÉ par le décor") : TEXT("libre"), AutoMoveStart.Z, End.Z,
+				bFell ? TEXT("  ÉCHEC : chute sous le sol") : TEXT("")));
+			if (bFell)
+			{
+				++GFailures;
+			}
+			AutoMove = FVector2D::ZeroVector;
+		};
+	};
+
+	static TArray<FStep> Steps;
+	if (AutoStep == 0)
+	{
+		Steps.Reset();
+		NextStepAt = Now + 2.5;
+		auto Add = [](double Delay, TFunction<void()> Fn) { Steps.Add({Delay, MoveTemp(Fn)}); };
+		Add(0.0, [this, Hero]()
+		{
+			UMaterialInterface* M = Hero->Sprite ? Hero->Sprite->GetMaterial(0) : nullptr;
+			AutoLog(FString::Printf(TEXT("héros en %s, sprite : matériau=%s anim=%s"), *Hero->GetActorLocation().ToCompactString(),
+				M ? *M->GetName() : TEXT("AUCUN"), Hero->Sprite ? *Hero->Sprite->GetCurrentAnimation().ToString() : TEXT("-")));
+			if (!M)
+			{
+				++GFailures;
+			}
+			AutoShot(TEXT("expl_00_default_TSR"));
+		});
+		// Touche 1 : TSR -> aucun -> FXAA -> TAA -> TSR
+		Add(1.0, [this]() { OnToggleAA(); AutoLog(GetDebugStatus()); });
+		Add(1.0, [this]() { AutoShot(TEXT("expl_01_aa_none")); });
+		Add(0.5, [this]() { OnToggleAA(); });
+		Add(1.0, [this]() { AutoShot(TEXT("expl_02_aa_fxaa")); });
+		Add(0.5, [this]() { OnToggleAA(); });
+		Add(1.5, [this]() { AutoShot(TEXT("expl_03_aa_taa")); });
+		Add(0.5, [this]() { OnToggleAA(); });
+		// Touche 2 : profondeur de champ
+		Add(0.5, [this]() { OnToggleDOF(); });
+		Add(1.0, [this]() { AutoShot(TEXT("expl_04_dof_off")); });
+		Add(0.5, [this]() { OnToggleDOF(); });
+		// Touche 3 : compensation de plongée
+		Add(0.5, [this]() { OnTogglePitchComp(); });
+		Add(1.0, [this]() { AutoShot(TEXT("expl_05_pitchcomp_off")); });
+		Add(0.5, [this]() { OnTogglePitchComp(); });
+		// Touche 4 : silhouette d'ombre tournée vers le soleil
+		Add(0.5, [this]() { OnToggleShadowProxy(); });
+		Add(1.0, [this]() { AutoShot(TEXT("expl_06_shadowproxy_on")); });
+		Add(0.5, [this]() { OnToggleShadowProxy(); });
+		// Touche 5 : Lumen GI
+		Add(0.5, [this]() { OnToggleLumen(); });
+		Add(2.0, [this]() { AutoShot(TEXT("expl_07_lumen_off")); });
+		Add(0.5, [this]() { OnToggleLumen(); AutoLog(GetDebugStatus()); });
+		// Collisions : quatre directions, 3 s chacune.
+		Add(2.0, Walk(FVector2D(0.f, 1.f), TEXT("haut (vers le fond)")));
+		Add(3.0, StopAndMeasure(TEXT("haut")));
+		Add(0.1, [this]() { AutoShot(TEXT("expl_10_after_walk_up")); });
+		Add(0.5, Walk(FVector2D(1.f, 0.f), TEXT("droite")));
+		Add(3.0, StopAndMeasure(TEXT("droite")));
+		Add(0.1, [this]() { AutoShot(TEXT("expl_11_after_walk_right")); });
+		Add(0.5, Walk(FVector2D(-1.f, 0.f), TEXT("gauche")));
+		Add(5.0, StopAndMeasure(TEXT("gauche")));
+		Add(0.1, [this]() { AutoShot(TEXT("expl_12_after_walk_left")); });
+		Add(0.5, Walk(FVector2D(0.f, -1.f), TEXT("bas (vers la caméra)")));
+		Add(3.0, StopAndMeasure(TEXT("bas")));
+		Add(0.1, [this]() { AutoShot(TEXT("expl_13_after_walk_down")); });
+		// Combat (touche B)
+		Add(1.0, [this]() { AutoLog(TEXT("touche B : lancement du combat")); OnStartBattle(); });
+		AutoStep = 1;
+	}
+	if (AutoStep >= 1 && AutoStep <= Steps.Num() && Now >= NextStepAt)
+	{
+		const int32 Index = AutoStep - 1;
+		++AutoStep;
+		Steps[Index].Fn();
+		// Le délai de l'étape suivante part de maintenant (après l'éventuel gel de cette image).
+		NextStepAt = FPlatformTime::Seconds() + (AutoStep <= Steps.Num() ? Steps[AutoStep - 1].Delay : 0.0);
+	}
+	if (AutoStep > Steps.Num() && Now > NextStepAt + 15.0)
+	{
+		AutoLog(TEXT("ÉCHEC : le combat ne s'est pas ouvert"));
+		AutoFinish(false);
+	}
+}
