@@ -40,6 +40,18 @@ Chaque commande s'exécute sans fenêtre à fermer à la main et renvoie un code
 Le pilote ignore le clavier et la manette réels : les mesures sont reproductibles même si quelqu'un utilise le PC pendant l'exécution.
 Le minuteur ne démarre qu'une fois les shaders compilés, et une seule étape s'exécute par image.
 
+## Packs tiers (Fab / Marketplace) — test local uniquement
+
+Leurs licences interdisent de les publier : `.gitignore` ne versionne que `Content/ValSerra`.
+
+1. **Le Launcher doit voir le projet** : il ne cherche que dans `Documents\Unreal Projects`. Une jonction y pointe vers le dépôt :
+   `mklink /J "%USERPROFILE%\Documents\Unreal Projects\ValSerraHD2D" C:\Users\Warwiren\source\repos\ValSerra_unreal`.
+2. **« Aucun projet utilisateur compatible »** : le pack est déclaré pour une version antérieure. Cocher « Afficher tous les projets », choisir ValSerraHD2D, puis la version de contenu la plus récente proposée (5.4 pour Advanced Village Pack).
+3. Les packs Fab récents se trouvent dans l'onglet **Fab > Ma bibliothèque** du Launcher (« + » = ajouter au projet, flèche = télécharger un format brut).
+4. Les formats bruts (GLB/FBX, dans `VaultCache\FabLibrary`) et l'audit de chargement : `RunPython.bat Scripts\Unreal\vs_thirdparty.py` → `/Game/ThirdPartyLocal/<Pack>` et `Saved\ValSerra\thirdparty_report.json`.
+
+Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement en 5.6** (Advanced Village Pack, Cozy Nature, FREE Stylized Forest Sample, Stylized Market Sample, Blacksmith Free Set, Stylized Medieval Castle Room, Stylized Forest Kit Sample, Medieval Room Kit). Seule anomalie : une ancienne cinématique Matinee dans la carte vitrine du Village.
+
 ## Points d'attention connus
 
 - **Plantage à la fermeture de l'éditeur** après `Setup.bat quit` (code 0xC0000005, *après* « Log file closed ») : tout est sauvegardé avant ; sans effet sur le contenu. Les commandes `RunTests` et `AutoPlay` se terminent normalement.
