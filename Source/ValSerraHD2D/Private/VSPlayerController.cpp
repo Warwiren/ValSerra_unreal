@@ -24,6 +24,16 @@ AVSPlayerController::AVSPlayerController()
 	bShowMouseCursor = false;
 }
 
+bool AVSPlayerController::IsBattleMode() const
+{
+	return BattleDirector != nullptr;
+}
+
+AVSBattleDirector* AVSPlayerController::GetBattleDirector() const
+{
+	return BattleDirector.Get();
+}
+
 UInputAction* AVSPlayerController::MakeAction(const TCHAR* Name, bool bAxis)
 {
 	UInputAction* Action = NewObject<UInputAction>(this, FName(Name));

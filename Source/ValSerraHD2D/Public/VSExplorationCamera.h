@@ -30,23 +30,23 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	TObjectPtr<UBoxComponent> FocusBounds;
 
-	/** Plongée (négatif = vers le bas). Laboratoire : 30° par défaut, à comparer de 20° à 40°. */
+	/** Plongée (négatif = vers le bas). Laboratoire : 28° par défaut, à comparer de 20° à 40°. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing", meta = (ClampMin = "-80", ClampMax = "0"))
-	float Pitch = -30.f;
+	float Pitch = -28.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing")
 	float Yaw = 0.f;
 
 	/** Distance au point de visée (cm). Longue focale + grande distance = perspective écrasée « maquette ». */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing", meta = (ClampMin = "100"))
-	float Distance = 3400.f;
+	float Distance = 5000.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing", meta = (ClampMin = "5", ClampMax = "90"))
-	float FieldOfView = 24.f;
+	float FieldOfView = 26.f;
 
 	/** Hauteur du point de visée au-dessus des pieds du héros. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Framing")
-	float FocusHeight = 110.f;
+	float FocusHeight = 330.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Follow")
 	FVector2D DeadZone = FVector2D(90.f, 60.f);
@@ -59,17 +59,17 @@ public:
 
 	// --- Profondeur de champ « tilt-shift » ---
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|DOF")
-	bool bEnableDOF = true;
+	bool bEnableDepthOfField = true;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|DOF", meta = (ClampMin = "0.7"))
-	float DOFFstop = 1.4f;
+	float DepthOfFieldFstop = 1.2f;
 
 	/** Capteur large = focale virtuelle longue = flou plus marqué hors du plan net. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|DOF", meta = (ClampMin = "1"))
-	float DOFSensorWidthMM = 140.f;
+	float DepthOfFieldSensorWidth = 140.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|DOF")
-	float DOFFocusOffset = 0.f;
+	float DepthOfFieldFocusOffset = 0.f;
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
 	void SetFollowTarget(AActor* Target);

@@ -48,7 +48,6 @@ class Canvas:
 
     def poly(self, pts, col, mask=None):
         """Polygone plein (règle pair-impair, échantillonné au centre des pixels)."""
-        xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
         n = len(pts)
         for y in range(int(min(ys)) - 1, int(max(ys)) + 2):

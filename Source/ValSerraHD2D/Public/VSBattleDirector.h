@@ -47,29 +47,29 @@ public:
 
 	// --- Cadrage ---
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	float CameraPitch = -14.f;
+	float CameraPitch = -12.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
 	float CameraYaw = 0.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	float CameraDistance = 1900.f;
+	float CameraDistance = 2600.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	float CameraFOV = 30.f;
+	float CameraFieldOfView = 30.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	FVector FocusOffset = FVector(0.f, 0.f, 110.f);
+	FVector FocusOffset = FVector(0.f, 0.f, 160.f);
 
 	/** Rapprochement de la caméra vers la cible pendant une frappe (0..1). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
 	float StrikePushIn = 0.28f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	float DOFFstop = 2.0f;
+	float DepthOfFieldFstop = 2.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Camera")
-	float DOFSensorWidthMM = 120.f;
+	float DepthOfFieldSensorWidth = 120.f;
 
 	// --- Sensations d'impact ---
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Feel")
@@ -102,8 +102,8 @@ public:
 	FText GetBannerText() const;
 	FText GetHintText() const;
 	static TArray<FText> GetCommandLabels();
-	AVSBattleCombatant* GetHero() const { return Hero; }
-	AVSBattleCombatant* GetEnemy() const { return Enemy; }
+	AVSBattleCombatant* GetHero() const;
+	AVSBattleCombatant* GetEnemy() const;
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;

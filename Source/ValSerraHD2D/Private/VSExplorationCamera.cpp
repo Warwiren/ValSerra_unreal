@@ -57,7 +57,7 @@ void AVSExplorationCamera::SnapToTarget()
 
 void AVSExplorationCamera::SetDOFEnabled(bool bEnabled)
 {
-	bEnableDOF = bEnabled;
+	bEnableDepthOfField = bEnabled;
 	ApplyFraming();
 }
 
@@ -115,8 +115,8 @@ void AVSExplorationCamera::ApplyFraming()
 	PP.bOverride_DepthOfFieldFocalDistance = true;
 	PP.bOverride_DepthOfFieldFstop = true;
 	PP.bOverride_DepthOfFieldSensorWidth = true;
-	PP.DepthOfFieldFocalDistance = bEnableDOF ? Distance + DOFFocusOffset : 0.f; // 0 = DOF désactivée
-	PP.DepthOfFieldFstop = DOFFstop;
-	PP.DepthOfFieldSensorWidth = DOFSensorWidthMM;
+	PP.DepthOfFieldFocalDistance = bEnableDepthOfField ? Distance + DepthOfFieldFocusOffset : 0.f; // 0 = DOF désactivée
+	PP.DepthOfFieldFstop = DepthOfFieldFstop;
+	PP.DepthOfFieldSensorWidth = DepthOfFieldSensorWidth;
 	Camera->PostProcessBlendWeight = 1.f;
 }

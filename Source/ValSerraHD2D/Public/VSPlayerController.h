@@ -32,8 +32,8 @@ public:
 	/** État des bascules de comparaison (affichées par le HUD). */
 	FString GetDebugStatus() const;
 
-	bool IsBattleMode() const { return BattleDirector != nullptr; }
-	AVSBattleDirector* GetBattleDirector() const { return BattleDirector; }
+	bool IsBattleMode() const;
+	AVSBattleDirector* GetBattleDirector() const;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ValSerra")
 	FName BattleMapName = TEXT("L_Battle");

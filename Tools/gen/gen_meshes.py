@@ -359,7 +359,6 @@ def well():
     for y in (-85, 85):
         mb.box(-8, y - 8, 85, 8, y + 8, 260, 'timber')
     mb.box(-6, -95, 220, 6, 95, 232, 'timber')
-    mb.cylinder(0, 0, 150, 0, 150, 0, 'metal', segs=3, caps=False)
     mb.box(-3, -2, 150, 3, 2, 220, 'metal')
     mb.cylinder(0, 0, 120, 18, 150, 20, 'planks', segs=8)
     # petit toit

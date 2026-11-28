@@ -26,6 +26,16 @@ AVSBattleDirector::AVSBattleDirector()
 	BattleCamera->bConstrainAspectRatio = false;
 }
 
+AVSBattleCombatant* AVSBattleDirector::GetHero() const
+{
+	return Hero.Get();
+}
+
+AVSBattleCombatant* AVSBattleDirector::GetEnemy() const
+{
+	return Enemy.Get();
+}
+
 TArray<FText> AVSBattleDirector::GetCommandLabels()
 {
 	return {
@@ -284,7 +294,7 @@ void AVSBattleDirector::UpdateCombatants()
 void AVSBattleDirector::UpdateCamera(float RealDelta)
 {
 	FVector Focus = GetActorLocation() + FocusOffset;
-	float FOV = CameraFOV;
+	float FOV = CameraFieldOfView;
 
 	const EBattlePhase Phase = Logic.GetPhase();
 	if (Hero && Enemy && HasActorBegunPlay())
@@ -293,18 +303,18 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 		{
 			// Ouverture : léger travelling avant.
 			const float A = EaseInOutCubic(Logic.GetPhaseAlpha());
-			FOV = FMath::Lerp(CameraFOV * 1.25f, CameraFOV, A);
+			FOV = FMath::Lerp(CameraFieldOfView * 1.25f, CameraFieldOfView, A);
 		}
 		else if (Phase == EBattlePhase::HeroStrike || Phase == EBattlePhase::HeroAdvance)
 		{
 			const float A = Phase == EBattlePhase::HeroStrike ? 1.f : EaseInOutCubic(Logic.GetPhaseAlpha());
 			Focus = FMath::Lerp(Focus, Enemy->GetHitPoint(), StrikePushIn * A);
-			FOV = FMath::Lerp(CameraFOV, CameraFOV * 0.86f, A);
+			FOV = FMath::Lerp(CameraFieldOfView, CameraFieldOfView * 0.86f, A);
 		}
 		else if (Phase == EBattlePhase::EnemyStrike)
 		{
 			Focus = FMath::Lerp(Focus, Hero->GetHitPoint(), StrikePushIn * 0.7f);
-			FOV = CameraFOV * 0.92f;
+			FOV = CameraFieldOfView * 0.92f;
 		}
 	}
 
@@ -328,8 +338,8 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 	PP.bOverride_DepthOfFieldFstop = true;
 	PP.bOverride_DepthOfFieldSensorWidth = true;
 	PP.DepthOfFieldFocalDistance = bDOF ? FVector::Dist(Location, Focus) : 0.f;
-	PP.DepthOfFieldFstop = DOFFstop;
-	PP.DepthOfFieldSensorWidth = DOFSensorWidthMM;
+	PP.DepthOfFieldFstop = DepthOfFieldFstop;
+	PP.DepthOfFieldSensorWidth = DepthOfFieldSensorWidth;
 }
 
 void AVSBattleDirector::SpawnImpact(FName Anim, const FVector& Location, const FLinearColor& Color, float Scale, float Intensity)
