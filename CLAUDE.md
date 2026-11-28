@@ -52,6 +52,19 @@ Scripts\Windows\Capture.bat     capture du cadrage d'exploration
 Scripts\Windows\Package.bat     paquet Win64 Development
 ```
 
+Boucle autonome sur le PC Windows (sans intervention, codes de sortie fiables) — voir Docs/PIPELINE_LOCAL.md :
+
+```bat
+Scripts\Windows\Build.bat                      compilation incrémentale (éditeur fermé)
+Scripts\Windows\Setup.bat quit                 génère ce qui manque puis ferme l'éditeur
+Scripts\Windows\RunPython.bat <script.py>      script d'éditeur quelconque puis fermeture
+Scripts\Windows\RunTests.bat                   8 tests ValSerra.*
+Scripts\Windows\AutoPlay.bat                   jeu réel + pilote automatique : Saved\ValSerra\AutoPilot\*.png + rapport PASS/FAIL
+```
+
+Ne jamais affirmer qu'un rendu est vérifié sans avoir regardé une capture d'`AutoPlay.bat` (ou équivalent).
+Ne pas compiler pendant qu'un éditeur ou le jeu est ouvert (DLL verrouillée).
+
 Éditeur ouvert, depuis la console de sortie en mode Python :
 
 ```

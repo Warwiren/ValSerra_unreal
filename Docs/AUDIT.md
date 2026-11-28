@@ -2,6 +2,44 @@
 
 Date : novembre 2026. Auteur : Claude, développeur et auditeur de ce laboratoire.
 
+## 0. Première exécution locale sur le PC Windows (28 novembre 2026) — résultats mesurés
+
+Session Claude Code sur le PC du créateur (UE 5.6.1, VS 2022 / MSVC 14.38, RX 6750 XT). Les sections 1 à 9 ci-dessous sont l'audit d'origine, rédigé sans moteur ; cette section les remplace là où elles divergent.
+
+### Ce qui a été réellement exécuté dans Unreal
+
+| Étape | Résultat | Preuve |
+|---|---|---|
+| Compilation du module éditeur (UBT) | **OK** après 4 correctifs C++ | `Build.bat` → `Result: Succeeded` |
+| Génération du contenu (Python dans l'éditeur) | **OK** après 2 correctifs Python : 15 textures, 5 matériaux, 14 instances, 20 maillages, 2 niveaux | `validation_report.json` : **144/144** |
+| Orientation de l'import glTF (Interchange) | **conservée exactement** pour les 20 maillages (aucune correction nécessaire) | `mesh_import_corrections.json` |
+| Tests d'automatisation `ValSerra.*` | **8/8** (logique, assets, contenu des niveaux, balayages de collision) | `RunTests.bat`, code 0 |
+| Exploration jouée (`-game`, rendu D3D12, Lumen) | **OK** : sprites éclairés avec ombre portée, caméra 28°, HUD, réglages 1 à 5 actifs et capturés | `AutoPlay.bat`, captures `expl_*` |
+| Collisions en jeu | façade du fond et décor de gauche **bloquent** le héros ; aucune chute sous le sol | `autopilot_report.txt` |
+| Combat joué | intro → Attaquer → riposte → Se défendre (dégâts 18 → 9) → victoire (héros 55 PV) → retour en exploration | `autopilot_report.txt`, captures `battle_*` |
+| Défaut manifeste corrigé | l'impact blanchissait tout l'écran (éclair 2 500 cd dans une scène à 6 lux) : ramené à 120 cd, émissif ×3 | captures avant/après |
+
+### Statuts révisés
+
+| Domaine | Statut |
+|---|---|
+| Création de projet, compilation | **Autonome et vérifié dans Unreal** |
+| Import des assets, matériaux, niveaux | **Autonome et vérifié dans Unreal** (par script, sans manipulation de l'éditeur) |
+| Gameplay d'exploration, collisions | **Autonome et vérifié dans Unreal** (pilote automatique) |
+| Combat (mécanique et mise en scène) | **Vérifié dans Unreal** ; direction visuelle **non validée** |
+| Tests automatisés | **Autonome et vérifié dans Unreal** |
+| Qualité visuelle HD-2D | **À juger par le créateur** sur les captures réelles |
+| Packaging Windows | **Non vérifié** (`Package.bat` non exécuté dans cette session) |
+| Git LFS | **Autonome et vérifié** depuis le PC (`.uasset` / `.umap` poussés par LFS) |
+
+Méthode reproductible et pièges d'API rencontrés : [PIPELINE_LOCAL.md](PIPELINE_LOCAL.md).
+
+### Limites restantes
+
+- Claude ne manipule pas l'éditeur graphique à la souris : tout passe par C++, Python d'éditeur et ligne de commande. C'est suffisant pour créer et modifier niveaux, matériaux, lumières et composants.
+- Le ressenti (manette, rythme, lisibilité en mouvement) se juge en jouant : les captures sont des images fixes.
+- L'éditeur plante parfois à la fermeture après `Setup.bat quit`, après sauvegarde complète (voir PIPELINE_LOCAL.md).
+
 ## 1. Diagnostic de l'environnement de développement
 
 | Élément | Constat (mesuré) |

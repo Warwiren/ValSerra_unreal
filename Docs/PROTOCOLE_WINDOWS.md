@@ -1,5 +1,9 @@
 # Protocole de test sur le PC Windows
 
+> **Mise à jour (28 novembre 2026)** : ce protocole a été exécuté intégralement par Claude lui-même sur le PC, sans intervention manuelle
+> (hors deux fenêtres UAC pour installer le toolset MSVC 14.38 et le SDK .NET Framework 4.8).
+> La boucle automatisée qui le remplace est décrite dans [PIPELINE_LOCAL.md](PIPELINE_LOCAL.md). Ce document reste valable pour un test manuel.
+
 But : transformer les statuts « réalisé, mais non vérifié » en résultats mesurés. Comptez environ 1 h la première fois, dont une compilation des shaders assez longue.
 Chaque étape indique **quoi renvoyer**.
 Si une étape échoue, arrêtez-vous là et renvoyez le journal : les corrections suivantes en dépendent.

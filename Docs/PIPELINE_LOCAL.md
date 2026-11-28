@@ -1,0 +1,59 @@
+# Pipeline local Windows — boucle autonome de Claude
+
+Méthode reproductible établie lors de la première session locale (28 novembre 2026), sur le PC Windows du créateur.
+Claude exécute lui-même chaque étape depuis Claude Code ; le créateur n'intervient que pour l'art et la production.
+
+## Poste vérifié
+
+| Élément | Valeur |
+|---|---|
+| Unreal Engine | 5.6.1 (Launcher), `C:\Program Files\Epic Games\UE_5.6` |
+| Compilateur | Visual Studio 2022 Community 17.10, **toolset MSVC 14.38.33130** (UE 5.6 refuse 14.40) |
+| SDK | Windows 10.0.22621, **.NET Framework 4.8 SDK + 4.6.2 Targeting Pack** (exigés par UBT) |
+| GPU | AMD Radeon RX 6750 XT (rendu D3D12, Lumen, ombres virtuelles) |
+| Git | 2.39 + Git LFS 3.3 (crochets installés dans le dépôt) |
+
+## Boucle d'itération
+
+Chaque commande s'exécute sans fenêtre à fermer à la main et renvoie un code de sortie exploitable.
+
+| Étape | Commande | Preuve produite | Durée typique |
+|---|---|---|---|
+| 1. Compiler | `Scripts\Windows\Build.bat` | `Result: Succeeded` | 10 s (incrémental) |
+| 2. Générer le contenu manquant | `Scripts\Windows\Setup.bat quit` | `Saved\ValSerra\setup_log.txt`, `validation_report.json` (144 contrôles) | 1 min |
+| 3. Exécuter un script d'éditeur quelconque | `Scripts\Windows\RunPython.bat Scripts\Unreal\<script>.py` | `Saved\ValSerra\run_python_log.txt` | 1 min |
+| 4. Tests d'automatisation | `Scripts\Windows\RunTests.bat` | `Saved\Automation\ValSerra\index.json`, code 0 | 1 min |
+| 5. Jouer la démo (rendu réel) | `Scripts\Windows\AutoPlay.bat` | `Saved\ValSerra\AutoPilot\*.png` + `autopilot_report.txt`, code 0 = PASS | 1 min 15 |
+
+`Setup.bat` reste **idempotent** : il ne recrée que ce qui manque et ne touche pas aux niveaux existants.
+`Setup.bat force` régénère tout et **écrase les retouches manuelles** : à n'utiliser qu'en connaissance de cause.
+
+## Pilote automatique (`-VSAutoPilot`)
+
+`AutoPlay.bat` lance le vrai jeu (`UnrealEditor.exe -game`, fenêtre 1600×900) avec le pilote de `Source/ValSerraHD2D/Private/VSAutoPilot.cpp` :
+
+1. exploration : capture par défaut, puis une capture par réglage (touches 1 à 5 : AA aucun / FXAA / TAA, profondeur de champ, compensation de plongée, silhouette d'ombre, Lumen) ;
+2. collisions : 4 marches de 3 à 5 s, distance parcourue, vitesse finale, blocage, chute éventuelle ;
+3. combat : touche B, Attaquer, Se défendre, Attaquer jusqu'à la victoire, captures du menu, des impacts et de la victoire ;
+4. retour en exploration, capture, fermeture.
+
+Le pilote ignore le clavier et la manette réels : les mesures sont reproductibles même si quelqu'un utilise le PC pendant l'exécution.
+Le minuteur ne démarre qu'une fois les shaders compilés, et une seule étape s'exécute par image.
+
+## Points d'attention connus
+
+- **Plantage à la fermeture de l'éditeur** après `Setup.bat quit` (code 0xC0000005, *après* « Log file closed ») : tout est sauvegardé avant ; sans effet sur le contenu. Les commandes `RunTests` et `AutoPlay` se terminent normalement.
+- La première capture d'impact peut afficher « Preparing Shaders (1) » : l'effet additif se prépare à sa première apparition.
+- Le message `LogAutomationTest: Error: Condition failed` au démarrage provient du moteur, avant le chargement du projet.
+- Les journaux de l'éditeur et du jeu partagent `Saved\Logs\ValSerraHD2D.log` (le précédent est archivé dans le même dossier).
+
+## Pièges de l'API UE 5.6 rencontrés (corrigés)
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| UHT : `'Role' ... shadowing is not allowed` | `AActor::Role` existe déjà | propriété renommée `CombatRole` |
+| `FAutomationEditorCommonUtils::LoadMap` utilisé comme booléen | renvoie `void` en 5.6 | vérification du monde ouvert après l'appel |
+| `unreal.CustomInput(input_name=...)` → `TypeError` | la structure n'accepte pas d'arguments nommés | `ci = unreal.CustomInput(); ci.set_editor_property('input_name', n)` |
+| Maillages « introuvables » après import | Interchange range le maillage dans `<nom>/<nom>/StaticMeshes/<nom>` | déplacement vers `<nom>/<nom>` + suppression des matériaux glTF inutilisés |
+| `Texture2D::GetSizeX()` = 0 en test | `-NullRHI` : pas de données de plateforme | taille de la source (`Tex->Source.GetSizeX()`) dans l'éditeur |
+| Écran blanc à l'impact | éclair à 2 500 cd dans une scène à 6 lux | 120 cd, émissif de l'effet ×3 |
