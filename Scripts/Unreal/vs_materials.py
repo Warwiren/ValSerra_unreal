@@ -84,7 +84,12 @@ class Graph:
         c.set_editor_property('code', code)
         c.set_editor_property('output_type', out_type)
         c.set_editor_property('description', desc)
-        c.set_editor_property('inputs', [unreal.CustomInput(input_name=n) for n, _ in inputs])
+        custom_inputs = []
+        for n, _ in inputs:
+            ci = unreal.CustomInput()  # UE 5.6 : pas d'arguments nommés pour cette structure
+            ci.set_editor_property('input_name', n)
+            custom_inputs.append(ci)
+        c.set_editor_property('inputs', custom_inputs)
         for n, (expr, out) in inputs:
             if not MEL.connect_material_expressions(expr, out, c, n):
                 error(f'Connexion impossible {desc}.{n}')

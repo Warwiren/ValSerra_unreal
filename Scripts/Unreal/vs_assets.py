@@ -132,6 +132,25 @@ def _set_collision(mesh, enabled):
         # Sans forme simple, « simple as complex » = aucune collision : les cartes de végétation ne bloquent pas.
 
 
+def _cleanup_imported(pkg, keep_path):
+    """Supprime les matériaux/textures glTF importés avec le maillage, devenus inutiles
+    (remplacés par nos instances), à condition que plus rien ne les référence."""
+    for p in EAL.list_assets(pkg, recursive=True, include_folder=False):
+        p = p.split('.')[0]
+        if p == keep_path:
+            continue
+        if EAL.find_package_referencers_for_asset(p, False):
+            continue
+        EAL.delete_asset(p)
+    for sub in ('Materials', 'StaticMeshes', 'Textures'):
+        for d in (f'{pkg}/{pkg.rsplit("/", 1)[-1]}/{sub}', f'{pkg}/{sub}'):
+            if EAL.does_directory_exist(d) and not EAL.list_assets(d, recursive=True, include_folder=False):
+                EAL.delete_directory(d)
+    nested = f'{pkg}/{pkg.rsplit("/", 1)[-1]}'
+    if EAL.does_directory_exist(nested) and not EAL.list_assets(nested, recursive=True, include_folder=False):
+        EAL.delete_directory(nested)
+
+
 def import_meshes(manifest):
     ensure_dir(MESHES_PKG)
     corrections = {}
@@ -157,9 +176,14 @@ def import_meshes(manifest):
             mesh = meshes[0]
             if len(meshes) > 1:
                 warn(f'{name} : {len(meshes)} maillages importés, seul {mesh.get_name()} est utilisé')
-            if mesh.get_name() != name:
-                if EAL.rename_asset(mesh.get_path_name().split('.')[0], path):
+            # Interchange (UE 5.6) range le maillage dans <pkg>/<nom>/StaticMeshes/<nom> : on le
+            # ramène au chemin attendu par les niveaux et le C++ (<pkg>/<nom>).
+            imported_path = mesh.get_path_name().split('.')[0]
+            if imported_path != path:
+                if EAL.rename_asset(imported_path, path):
                     mesh = EAL.load_asset(path)
+                else:
+                    error(f'{name} : déplacement {imported_path} -> {path} impossible')
             log(f'Maillage importé : {path}')
         if mesh is None:
             continue
@@ -169,6 +193,10 @@ def import_meshes(manifest):
         corrections[name] = corr
         (log if corr['ok'] and corr['yaw'] == 0 and not corr['mirror_y'] else warn)(f'{name} : orientation {corr["detail"]}')
         save(mesh)
+        try:
+            _cleanup_imported(pkg, path)
+        except Exception as exc:  # le nettoyage n'est pas bloquant
+            warn(f'{name} : nettoyage des assets glTF importés incomplet ({exc})')
     os.makedirs(REPORT_DIR, exist_ok=True)
     with open(CORRECTIONS_FILE, 'w', encoding='utf-8') as f:
         json.dump(corrections, f, indent=2, ensure_ascii=False)

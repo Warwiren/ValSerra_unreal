@@ -60,3 +60,8 @@ def main():
 
 
 main()
+
+# Exécution sans surveillance (Setup.bat quit / pilotage par Claude) : ferme l'éditeur.
+if os.environ.get('VS_QUIT', '0') == '1':
+    vs_common.log('VS_QUIT=1 : fermeture de l\'éditeur.')
+    unreal.SystemLibrary.quit_editor()
