@@ -165,8 +165,16 @@ bool FVSSheetLayoutTest::RunTest(const FString& Parameters)
 		{
 			continue;
 		}
-		TestEqual(TEXT("largeur de planche"), static_cast<int32>(Tex->GetSizeX()), E.W);
-		TestEqual(TEXT("hauteur de planche"), static_cast<int32>(Tex->GetSizeY()), E.H);
+#if WITH_EDITORONLY_DATA
+		// Taille de la source importée : fiable même sans RHI (-NullRHI), où GetSizeX() vaut 0.
+		const int32 SizeX = Tex->Source.GetSizeX();
+		const int32 SizeY = Tex->Source.GetSizeY();
+#else
+		const int32 SizeX = Tex->GetSizeX();
+		const int32 SizeY = Tex->GetSizeY();
+#endif
+		TestEqual(TEXT("largeur de planche"), SizeX, E.W);
+		TestEqual(TEXT("hauteur de planche"), SizeY, E.H);
 		TestEqual(TEXT("filtrage Nearest"), static_cast<int32>(Tex->Filter.GetValue()), static_cast<int32>(TF_Nearest));
 	}
 	return true;
@@ -230,14 +238,12 @@ bool FVSBattleMapTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVSCollisionSweepTest, "ValSerra.Gameplay.CollisionSweeps", VSTestFlags)
 bool FVSCollisionSweepTest::RunTest(const FString& Parameters)
 {
-	if (!FAutomationEditorCommonUtils::LoadMap(TEXT("/Game/ValSerra/Maps/L_Exploration")))
+	// UE 5.6 : LoadMap ne renvoie rien ; on vérifie ensuite le monde ouvert.
+	FAutomationEditorCommonUtils::LoadMap(TEXT("/Game/ValSerra/Maps/L_Exploration"));
+	UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
+	if (!TestNotNull(TEXT("monde éditeur"), World) || !World->GetMapName().Contains(TEXT("L_Exploration")))
 	{
 		AddError(TEXT("Impossible d'ouvrir L_Exploration dans l'éditeur."));
-		return false;
-	}
-	UWorld* World = GEditor ? GEditor->GetEditorWorldContext().World() : nullptr;
-	if (!TestNotNull(TEXT("monde éditeur"), World))
-	{
 		return false;
 	}
 

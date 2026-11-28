@@ -6,6 +6,7 @@
 #include "VSSpriteComponent.h"
 #include "VSSpriteLibrary.h"
 #include "Components/BoxComponent.h"
+#include "Components/DecalComponent.h"
 #include "Components/PointLightComponent.h"
 
 // ---------------------------------------------------------------------------
@@ -100,7 +101,7 @@ void AVSBattleCombatant::Tick(float DeltaSeconds)
 
 AVSHeroCombatant::AVSHeroCombatant()
 {
-	Role = EVSCombatRole::Hero;
+	CombatRole = EVSCombatRole::Hero;
 	DisplayName = NSLOCTEXT("ValSerra", "HeroName", "Voyageuse");
 	MaxHP = 100;
 	bFaceLeft = true;
@@ -111,7 +112,7 @@ AVSHeroCombatant::AVSHeroCombatant()
 
 AVSRonceuxCombatant::AVSRonceuxCombatant()
 {
-	Role = EVSCombatRole::Enemy;
+	CombatRole = EVSCombatRole::Enemy;
 	DisplayName = NSLOCTEXT("ValSerra", "RonceuxName", "Ronceux");
 	MaxHP = 100;
 	bFaceLeft = false;

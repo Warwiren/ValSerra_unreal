@@ -25,7 +25,7 @@ public:
 	AVSBattleCombatant();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-	EVSCombatRole Role = EVSCombatRole::Enemy;
+	EVSCombatRole CombatRole = EVSCombatRole::Enemy;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	FText DisplayName;

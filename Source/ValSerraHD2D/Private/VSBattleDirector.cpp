@@ -56,8 +56,8 @@ void AVSBattleDirector::BeginPlay()
 
 	for (TActorIterator<AVSBattleCombatant> It(GetWorld()); It; ++It)
 	{
-		if (!Hero && It->Role == EVSCombatRole::Hero) Hero = *It;
-		if (!Enemy && It->Role == EVSCombatRole::Enemy) Enemy = *It;
+		if (!Hero && It->CombatRole == EVSCombatRole::Hero) Hero = *It;
+		if (!Enemy && It->CombatRole == EVSCombatRole::Enemy) Enemy = *It;
 	}
 	if (!Hero || !Enemy)
 	{
