@@ -1,0 +1,18 @@
+﻿#pragma once
+
+#include "CoreMinimal.h"
+
+VALSERRAHD2D_API DECLARE_LOG_CATEGORY_EXTERN(LogValSerra, Log, All);
+
+/** Chemins des assets générés par Scripts/Unreal/vs_setup.py (voir CLAUDE.md). */
+namespace VSAssetPaths
+{
+	inline const TCHAR* const HeroSheet = TEXT("/Game/ValSerra/Sprites/T_Hero_Sheet.T_Hero_Sheet");
+	inline const TCHAR* const RonceuxSheet = TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet.T_Ronceux_Sheet");
+	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
+	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");
+	inline const TCHAR* const FXMaterial = TEXT("/Game/ValSerra/Materials/M_VSFX.M_VSFX");
+	inline const TCHAR* const BlobShadowMaterial = TEXT("/Game/ValSerra/Materials/M_VSBlobShadow.M_VSBlobShadow");
+	inline const TCHAR* const ExplorationMap = TEXT("/Game/ValSerra/Maps/L_Exploration");
+	inline const TCHAR* const BattleMap = TEXT("/Game/ValSerra/Maps/L_Battle");
+}

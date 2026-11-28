@@ -1,0 +1,36 @@
+﻿// Val'Serra HD-2D — descriptions des planches de sprites provisoires.
+//
+// Ces tables DOIVENT rester alignées avec Tools/gen/sheets.py (générateur des PNG).
+// Le test d'automatisation ValSerra.Assets.SheetLayout vérifie les dimensions des textures.
+#pragma once
+
+#include "CoreMinimal.h"
+
+class UVSSpriteComponent;
+class UDecalComponent;
+
+namespace VSSpriteLibrary
+{
+	// Héros provisoire : cellules 48x48, 8 colonnes x 8 lignes (texture 384x384).
+	VALSERRAHD2D_API void ConfigureHero(UVSSpriteComponent* Sprite);
+
+	// « Ronceux » (adversaire) : cellules 64x64, 6 colonnes x 4 lignes (texture 384x256).
+	VALSERRAHD2D_API void ConfigureRonceux(UVSSpriteComponent* Sprite);
+
+	// Effets : cellules 64x64, 8 colonnes x 3 lignes (texture 512x192).
+	VALSERRAHD2D_API void ConfigureFX(UVSSpriteComponent* Sprite);
+
+	/** Ombre de contact douce sous les pieds (décalque). */
+	VALSERRAHD2D_API void ConfigureBlobShadow(UDecalComponent* Decal, float Radius);
+
+	/** Charge le matériau de l'ombre de contact (à appeler hors constructeur : BeginPlay/OnConstruction). */
+	VALSERRAHD2D_API void ApplyBlobShadowMaterial(UDecalComponent* Decal);
+
+	/** Silhouette d'ombre : quad invisible tourné vers le soleil, qui suit le sprite meneur. */
+	VALSERRAHD2D_API void ConfigureShadowProxy(UVSSpriteComponent* Proxy, UVSSpriteComponent* LeaderSprite);
+
+	/** Active la silhouette d'ombre (true) ou l'ombre portée par le sprite lui-même (false). */
+	VALSERRAHD2D_API void SetShadowProxyEnabled(UVSSpriteComponent* Sprite, UVSSpriteComponent* Proxy, bool bEnabled);
+
+	VALSERRAHD2D_API FName FacingAnim(const TCHAR* Prefix, uint8 Facing);
+}
