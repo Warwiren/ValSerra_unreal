@@ -1,3 +1,9 @@
+# ---- Contenu Unreal : seul Content/ValSerra (créations CC0) est versionné ----
+# Les packs Fab/Marketplace ajoutés par le Launcher (« Ajouter au projet ») arrivent dans
+# Content/<NomDuPack> : leur licence interdit de les publier dans ce dépôt public.
+/Content/*
+!/Content/ValSerra/
+
 # ---- Unreal Engine : fichiers générés, jamais versionnés ----
 Binaries/
 Build/
