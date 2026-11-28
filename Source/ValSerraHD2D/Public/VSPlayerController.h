@@ -1,0 +1,82 @@
+﻿// Val'Serra HD-2D — contrôleur unique (exploration + combat).
+//
+// Les actions Enhanced Input sont créées en C++ à l'exécution : aucun asset
+// InputAction/InputMappingContext binaire n'est nécessaire pour ce laboratoire.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/PlayerController.h"
+#include "VSPlayerController.generated.h"
+
+class UInputAction;
+class UInputMappingContext;
+class AVSBattleDirector;
+class AVSExplorationCamera;
+
+UCLASS()
+class VALSERRAHD2D_API AVSPlayerController : public APlayerController
+{
+	GENERATED_BODY()
+
+public:
+	AVSPlayerController();
+
+	virtual void BeginPlay() override;
+	virtual void SetupInputComponent() override;
+	virtual void PlayerTick(float DeltaTime) override;
+	virtual void OnPossess(APawn* InPawn) override;
+
+	UFUNCTION(BlueprintCallable, Category = "ValSerra")
+	void TravelToMap(FName MapName, float FadeSeconds = 0.45f);
+
+	/** État des bascules de comparaison (affichées par le HUD). */
+	FString GetDebugStatus() const;
+
+	bool IsBattleMode() const;
+	AVSBattleDirector* GetBattleDirector() const;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ValSerra")
+	FName BattleMapName = TEXT("L_Battle");
+
+private:
+	void BuildInputObjects();
+	UInputAction* MakeAction(const TCHAR* Name, bool bAxis);
+	void MapKey(UInputAction* Action, const FKey& Key, bool bNegate = false);
+
+	void OnConfirm();
+	void OnCancel();
+	void OnNavUp();
+	void OnNavDown();
+	void OnStartBattle();
+	void OnToggleAA();
+	void OnToggleDOF();
+	void OnTogglePitchComp();
+	void OnToggleShadowProxy();
+	void OnToggleLumen();
+
+	void SetupViewTarget();
+
+	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveX;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveY;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Confirm;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Cancel;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_NavUp;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_NavDown;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Battle;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Debug1;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Debug2;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Debug3;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Debug4;
+	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_Debug5;
+
+	UPROPERTY(Transient) TObjectPtr<AVSBattleDirector> BattleDirector;
+	UPROPERTY(Transient) TObjectPtr<AVSExplorationCamera> ExplorationCamera;
+
+	int32 AAIndex = 3; // 0 aucun, 1 FXAA, 2 TAA, 3 TSR
+	bool bDOF = true;
+	bool bPitchComp = true;
+	bool bShadowProxy = false;
+	bool bLumen = true;
+	bool bTravelling = false;
+};

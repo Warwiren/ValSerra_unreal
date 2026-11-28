@@ -1,0 +1,27 @@
+# Fins de ligne : texte normalisé, scripts Windows en CRLF
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ---- Git LFS : binaires Unreal et ressources sources ----
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap   filter=lfs diff=lfs merge=lfs -text
+*.png    filter=lfs diff=lfs merge=lfs -text
+*.tga    filter=lfs diff=lfs merge=lfs -text
+*.psd    filter=lfs diff=lfs merge=lfs -text
+*.aseprite filter=lfs diff=lfs merge=lfs -text
+*.glb    filter=lfs diff=lfs merge=lfs -text
+*.fbx    filter=lfs diff=lfs merge=lfs -text
+*.blend  filter=lfs diff=lfs merge=lfs -text
+*.wav    filter=lfs diff=lfs merge=lfs -text
+*.ogg    filter=lfs diff=lfs merge=lfs -text
+*.exr    filter=lfs diff=lfs merge=lfs -text
+*.hdr    filter=lfs diff=lfs merge=lfs -text
+
+# ---- Exceptions : petites ressources générées et reproductibles (Tools/gen/build_all.py) ----
+# Versionnées en git classique : quelques Ko chacune, régénérables, et cela évite de
+# consommer le quota de bande passante LFS de GitHub à chaque clonage du dépôt public.
+RawAssets/**/*.png !filter !diff !merge binary
+RawAssets/**/*.glb !filter !diff !merge binary
+Docs/images/*.png  !filter !diff !merge binary

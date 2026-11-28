@@ -1,0 +1,55 @@
+# ---- Unreal Engine : fichiers générés, jamais versionnés ----
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcworkspace
+*.code-workspace
+
+# Plugins : mêmes dossiers générés
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# Packaging
+Packaged/
+ArchivedBuilds/
+
+# Compilation C++ hors UBT
+*.obj
+*.o
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.dll
+*.exe
+*.so
+*.dylib
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Outils hors ligne
+Tools/preview/node_modules/
+Tools/preview/out/
+Tools/logic_tests/build/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Packs tiers non redistribués / sources locales (voir Docs/ASSETS_ET_LICENCES.md)
+ThirdPartyLocal/
