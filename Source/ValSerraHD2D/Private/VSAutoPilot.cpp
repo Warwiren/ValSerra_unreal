@@ -375,8 +375,17 @@ void AVSPlayerController::TickAutoPilot()
 		Add(0.5, Walk(FVector2D(0.f, -1.f), TEXT("bas (vers la caméra)")));
 		Add(3.0, StopAndMeasure(TEXT("bas")));
 		Add(0.1, [this]() { AutoShot(TEXT("expl_13_after_walk_down")); });
-		// Combat (touche B)
-		Add(1.0, [this]() { AutoLog(TEXT("touche B : lancement du combat")); OnStartBattle(); });
+		// Combat (touche B), sauf en mode « exploration seule » (-VSAutoPilotMode=explore : niveaux de test sans combat).
+		FString Mode;
+		FParse::Value(FCommandLine::Get(), TEXT("VSAutoPilotMode="), Mode);
+		if (Mode.Equals(TEXT("explore"), ESearchCase::IgnoreCase))
+		{
+			Add(1.0, [this]() { AutoLog(TEXT("mode exploration seule : fin")); AutoFinish(true); });
+		}
+		else
+		{
+			Add(1.0, [this]() { AutoLog(TEXT("touche B : lancement du combat")); OnStartBattle(); });
+		}
 		AutoStep = 1;
 	}
 	if (AutoStep >= 1 && AutoStep <= Steps.Num() && Now >= NextStepAt)

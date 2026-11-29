@@ -52,6 +52,21 @@ Leurs licences interdisent de les publier : `.gitignore` ne versionne que `Conte
 
 Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement en 5.6** (Advanced Village Pack, Cozy Nature, FREE Stylized Forest Sample, Stylized Market Sample, Blacksmith Free Set, Stylized Medieval Castle Room, Stylized Forest Kit Sample, Medieval Room Kit). Seule anomalie : une ancienne cinématique Matinee dans la carte vitrine du Village.
 
+### Niveau de test sur un pack : `L_VillageTest` (Advanced Village Pack)
+
+`RunPython.bat Scripts\Unreal\vs_village_test.py` (deux passages : copie, puis aménagement), puis
+`AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest explore`.
+
+- La carte vitrine du pack est **copiée** (« enregistrer sous ») ; l'original n'est jamais sauvegardé (garde-fou dans le script).
+  Ne pas utiliser `duplicate_asset` + `load_level` sur une carte : l'éditeur plante (monde dupliqué resté en mémoire).
+  En cas de doute, l'original se restaure depuis `VaultCache\<Pack>\data\Content`.
+- Aménagement de la copie : mode de jeu Val'Serra, départ près du puits, caméra HD-2D (28°, 50 m, FOV 26°, zone de 30 × 30 m),
+  éclairage de `L_Exploration` à la place du cycle jour/nuit du pack, **arbres coupant la ligne de visée retirés** (32).
+- Vérifié dans Unreal (pilote automatique) : rendu, héroïne éclairée avec ombre, collisions (puits, clôtures), réglages 1 à 5.
+- Limite constatée : une maison du premier plan peut masquer l'héroïne. C'est un problème de composition HD-2D, à traiter par
+  le placement des maisons ou par un fondu des obstacles entre la caméra et l'héroïne.
+- Captures dans `Saved\ValSerra\AutoPilot` uniquement : elles montrent un contenu sous licence Fab et ne sont pas publiées.
+
 ## Points d'attention connus
 
 - **Plantage à la fermeture de l'éditeur** après `Setup.bat quit` (code 0xC0000005, *après* « Log file closed ») : tout est sauvegardé avant ; sans effet sur le contenu. Les commandes `RunTests` et `AutoPlay` se terminent normalement.
