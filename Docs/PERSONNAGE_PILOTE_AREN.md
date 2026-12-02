@@ -58,7 +58,11 @@ Fiche : [images/aren_v2_fiche.svg](images/aren_v2_fiche.svg), avec deux palettes
 | Pantalon | ample, bouffant au-dessus des genouillères |
 | Épée | épée longue tenue basse, poignée ocre |
 | Palette A « Fidèle » | capuche et tunique **anthracite** (identité d'Aren), pantalon brun |
-| Palette B « Azur » | capuche et tunique **bleu vif** (comme la référence), pantalon brun ; conflit partiel avec le bleu nuit d'Ilya, à trancher |
+| Palette B « Azur » | capuche et tunique **bleu vif** (comme la référence), pantalon brun ; écartée |
+
+**Décisions du créateur, 3 décembre 2026 :**
+- **palette A « Fidèle »** (anthracite) retenue pour Aren ;
+- **Ilya ne sera pas bleue.** Cette décision remplace l'ancienne règle « tenue d'éclaireuse bleu nuit » du projet Godot, qui n'est pas modifié d'ici.
 
 **Répartition des outils :**
 - **VRoid Studio** (installé dans `K:\SteamLibrary\steamapps\common\VRoid Studio`) : corps, visage et expressions, cheveux, tunique, capuche, pantalon, bottes. Les textures sont peintes d'après la palette.
