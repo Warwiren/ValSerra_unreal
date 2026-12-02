@@ -1,0 +1,110 @@
+# Personnage pilote : Aren, refonte HD-2D
+
+Statut : **proposition de design, à valider par le créateur**. Rien n'est produit ni intégré.
+Décision du créateur (3 décembre 2026) : le pilote est une **refonte d'Aren**, pas un nouveau personnage.
+Fiche de zones et palette : [images/aren_hd2d_fiche.svg](images/aren_hd2d_fiche.svg). C'est un schéma, pas un concept art.
+
+## 1. Références d'intention
+
+- **Personnage** : illustration d'un jeune épéiste en armure légère, fournie par le créateur.
+  Elle sert de référence d'intention uniquement. Rien n'en est copié : ni le visage, ni la tenue exacte, ni les accessoires.
+- **Qualité visée** : Final Fantasy Resonance (illustrations anime de haute qualité).
+- **Dialogues** : à la manière d'Epic Seven, **le personnage en entier** (ou en buste large) avec plusieurs poses et expressions,
+  plutôt qu'un simple portrait.
+
+## 2. Codes visuels extraits
+
+### De l'illustration de personnage
+
+| Code | Description | Application à Aren |
+|---|---|---|
+| Proportions | jeune adulte élancé, environ 7 têtes, pose dynamique en déhanché | 19 ans, 1,75 m, 7 têtes |
+| Superposition des matières | tissu souple sous des plaques d'armure légères ; contraste mou/dur | gambison matelassé sous un plastron et une épaulière |
+| Asymétrie | armure inégale d'un côté à l'autre, accessoires d'un seul côté | épaulière et traîne d'écharpe à droite, plastron à gauche |
+| Silhouette | pantalon ample rentré dans les jambières : base triangulaire, dynamisme | pantalon bouffant aux genoux, bottes hautes, genouillères |
+| Palette | neutres chauds (cuir, toile) + métal froid + **un seul** accent saturé | gris et anthracite (identité), cuir, acier, accent ocre unique, cyan réservé à l'Aether |
+| Détails crédibles | ceinture à poches, sangles, gantelets articulés, boucles | harnais, ceinture à sacoches, gemme d'Aether en boucle |
+| Arme | épée simple et lisible, garde marquée | « lame de Val'Serra », garde en branches d'étoile |
+| Attitude | héros abordable, sourire confiant, posture ouverte | expressions de base : sourire confiant, détermination |
+| Rendu | trait encré avec hachures, lavis désaturé, reflets nets sur le métal, lumière en haut à gauche | à reproduire dans les illustrations de dialogue |
+
+### De la scène de dialogue (Final Fantasy Resonance, Epic Seven)
+
+- Plusieurs personnages en pied ou à mi-corps, **superposés en profondeur** sur un décor flouté.
+- Le personnage qui parle est mis en avant ; les autres sont **assombris**.
+- Rendu anime net : aplats et dégradés doux, contour fin.
+- Cartouche de nom et boîte de texte façon parchemin, texte brun.
+- Chaque personnage a un **jeu de poses et d'expressions** qui change selon l'émotion de la réplique.
+
+## 3. Aren, refonte
+
+**Identité conservée** (projet Godot) :
+- cheveux bruns en épis, yeux gris ;
+- tenue gris et noir, écharpe-cape anthracite ;
+- épaulière d'acier frappée de l'étoile ;
+- sangles de cuir brun ;
+- gemme d'Aether bleue ;
+- épée.
+
+**Règle** : Ilya ne doit jamais lui ressembler. Pour Aren, donc :
+- pas de bleu nuit ;
+- pas de vert forêt ;
+- pas de motifs dorés sur la cape ;
+- pas d'arme à feu.
+
+| Élément | Description |
+|---|---|
+| Tête | épis bruns désordonnés avec mèches claires ; yeux gris ; visage franc, mâchoire nette |
+| Écharpe-capuche | anthracite ; capuche repliée en col ; longue traîne effilochée sur l'épaule droite ; doublure ocre visible au vent |
+| Torse | gambison gris matelassé ; col de chemise en lin blanc ; plastron d'acier asymétrique côté cœur |
+| Épaules et bras | épaulière d'acier à l'étoile de Val'Serra sur le bras d'épée, avec brassard ; bras gauche en cuir (brassard lacé) |
+| Ceinture | harnais en diagonale ; ceinture à deux sacoches ; **boucle sertie d'une gemme d'Aether cyan** (élément de lumière) |
+| Jambes | pantalon ardoise ample, bouffant aux genoux ; genouillères d'acier ; bottes hautes de cuir |
+| Arme | « lame de Val'Serra » : épée à une main et demie, garde en branches d'étoile, poignée gainée de cuir ocre ; gorge de la lame parcourue d'Aether quand il utilise une compétence |
+| Palette | 24 teintes au plus en sprite (fiche) |
+
+## 4. Livrables du pilote (identiques pour les deux méthodes)
+
+1. **Sprites** à environ **64 px de haut**, comme la référence V09B.5 du projet Godot. Une même apparence en exploration et en combat.
+   - attente : 8 images, de face, de profil et de dos ;
+   - marche : 8 images, mêmes 3 vues ;
+   - attaque : 6 images de profil ;
+   - coup reçu : 3 images.
+2. **Dialogue façon Epic Seven** : personnage en pied.
+   - 2 poses : repos main sur la garde, et épée tirée ;
+   - 3 expressions : neutre, déterminé, surpris.
+3. **Intégration** dans le laboratoire Unreal :
+   - exploration et combat ;
+   - une scène de dialogue minimale avec 2 personnages, l'un assombri ;
+   - captures par le pilote automatique.
+
+## 5. Les deux méthodes à comparer
+
+| | Méthode A : 2D | Méthode B : 3D animée |
+|---|---|---|
+| Sprites | illustration de référence, puis pixel art dessiné à partir d'elle | modèle 3D animé, rendu orthographique, réduction de palette, contour, puis retouche |
+| Dialogue | illustrations peintes, une par pose et par expression | rendus « toon » haute résolution **du même modèle** (poses, expressions faciales), éventuellement repeints |
+| Outils gratuits | Krita (installé), LibreSprite, Pixelorama | **VRoid Studio** (personnage anime avec expressions, usage commercial autorisé), plugin **VRM4U** pour Unreal (MIT), animations Mixamo ou Quaternius (CC0) |
+| Qui | le créateur ou un artiste ; Claude prépare la grille, la palette et l'intégration | Claude pour le rendu, les sprites et l'intégration ; modèle VRoid construit d'après la fiche par le créateur, ou par Claude via Computer Use (plus lent) |
+| Atout | caractère « dessiné », qualité FF ou Granblue possible | cohérence automatique ; variantes peu coûteuses ; dialogues et sprites issus d'une seule source |
+| Risque | coût de chaque image ; cohérence entre vues | aspect « 3D pixellisée » sans retouche ; visage VRoid reconnaissable si on ne le personnalise pas |
+
+Critères de comparaison, mesurés sur le même lot :
+- temps humain par étape ;
+- fidélité à la fiche ;
+- cohérence entre vues et animations ;
+- lisibilité en jeu (captures réelles) ;
+- qualité des dialogues face aux références ;
+- coût d'une variante (couleur, tenue) ;
+- licences.
+
+Si de l'IA générative est utilisée pour des images livrées, Steam impose une **déclaration publique** sur la page du jeu.
+
+## 6. Ce qu'il faut pour lancer le pilote
+
+1. **Validation de cette fiche** par le créateur (design et palette).
+2. Méthode B :
+   - installer **VRoid Studio**, gratuit sur Steam ;
+   - télécharger **VRM4U**, à placer dans le dossier `Plugins/`, non versionné ;
+   - un compte Adobe si l'on prend les animations Mixamo (les animations Quaternius, en CC0, n'en demandent pas).
+3. Méthode A : choisir qui dessine l'illustration de référence et les sprites.

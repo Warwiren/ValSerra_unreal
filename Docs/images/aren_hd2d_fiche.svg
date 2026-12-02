@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Arial, sans-serif">
+  <!-- Fiche de zones et de palette : Aren, refonte HD-2D. Schéma, PAS un concept art. -->
+  <rect width="1200" height="760" fill="#F4F1EA"/>
+  <text x="40" y="52" font-size="30" font-weight="700" fill="#2B2E33">Aren — refonte HD-2D (pilote)</text>
+  <text x="40" y="80" font-size="15" fill="#6E7480">Schéma de zones et palette de référence — ce n'est pas un concept art. Silhouette de face, 7 têtes, 1,75 m.</text>
+
+  <!-- Repères de proportions -->
+  <g stroke="#C9C3B6" stroke-width="1">
+    <line x1="60" y1="110" x2="520" y2="110"/><line x1="60" y1="190" x2="520" y2="190"/>
+    <line x1="60" y1="270" x2="520" y2="270"/><line x1="60" y1="350" x2="520" y2="350"/>
+    <line x1="60" y1="430" x2="520" y2="430"/><line x1="60" y1="510" x2="520" y2="510"/>
+    <line x1="60" y1="590" x2="520" y2="590"/><line x1="60" y1="670" x2="520" y2="670"/>
+  </g>
+  <g font-size="11" fill="#9A948A"><text x="64" y="106">0</text><text x="64" y="186">1 tête</text><text x="64" y="346">3</text><text x="64" y="506">5</text><text x="64" y="666">7</text></g>
+
+  <!-- Écharpe-capuche (queue longue, côté gauche de l'image = épaule droite d'Aren) -->
+  <path d="M232 205 Q190 260 170 360 Q160 430 150 520 L178 512 Q186 440 200 380 Q214 300 248 232 Z" fill="#2B2E33"/>
+  <path d="M160 500 l-8 22 l14 -10 l6 18 l8 -24 z" fill="#2B2E33"/>
+  <!-- Jambes : pantalon ample ardoise + bottes cuir + genouillères acier -->
+  <path d="M248 440 Q214 500 230 560 L272 560 Q300 500 292 450 Z" fill="#3E434A"/>
+  <path d="M300 450 Q292 500 314 560 L356 560 Q372 500 340 440 Z" fill="#3E434A"/>
+  <rect x="232" y="560" width="42" height="96" rx="6" fill="#6B4128"/>
+  <rect x="312" y="560" width="42" height="96" rx="6" fill="#6B4128"/>
+  <rect x="236" y="540" width="34" height="30" rx="8" fill="#B9C2CC"/>
+  <rect x="316" y="540" width="34" height="30" rx="8" fill="#B9C2CC"/>
+  <rect x="228" y="652" width="50" height="16" rx="5" fill="#4A2C1A"/>
+  <rect x="308" y="652" width="50" height="16" rx="5" fill="#4A2C1A"/>
+  <!-- Gambison gris matelassé -->
+  <path d="M244 250 L346 250 L356 450 L234 450 Z" fill="#6E7480"/>
+  <g stroke="#5A606B" stroke-width="2"><line x1="252" y1="300" x2="350" y2="300"/><line x1="248" y1="340" x2="352" y2="340"/><line x1="244" y1="380" x2="354" y2="380"/><line x1="240" y1="420" x2="355" y2="420"/></g>
+  <!-- Plastron asymétrique (côté cœur seulement) -->
+  <path d="M296 256 L346 258 L350 350 Q322 364 296 352 Z" fill="#B9C2CC" stroke="#7D8792" stroke-width="2"/>
+  <!-- Harnais et ceinture cuir, gemme d'Aether -->
+  <path d="M248 258 L346 402 L338 412 L240 270 Z" fill="#94603A"/>
+  <rect x="236" y="404" width="122" height="20" fill="#6B4128"/>
+  <circle cx="297" cy="414" r="11" fill="#2B2E33"/><circle cx="297" cy="414" r="7" fill="#48D8E8"/>
+  <rect x="244" y="424" width="22" height="26" rx="4" fill="#94603A"/><rect x="330" y="424" width="22" height="26" rx="4" fill="#94603A"/>
+  <!-- Bras : épaulière à l'étoile (bras d'épée) / bras gauche cuir -->
+  <path d="M244 252 Q210 262 206 300 L216 420 L238 420 L244 300 Z" fill="#6E7480"/>
+  <path d="M346 252 Q380 262 384 300 L376 420 L354 420 L346 300 Z" fill="#6E7480"/>
+  <ellipse cx="226" cy="268" rx="36" ry="28" fill="#B9C2CC" stroke="#7D8792" stroke-width="2"/>
+  <path d="M226 252 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1 z" fill="#E8EEF2" stroke="#7D8792"/>
+  <rect x="204" y="360" width="36" height="58" rx="6" fill="#B9C2CC" stroke="#7D8792" stroke-width="2"/>
+  <rect x="352" y="360" width="34" height="58" rx="6" fill="#6B4128"/>
+  <!-- Épée (lame de Val'Serra) -->
+  <rect x="160" y="420" width="10" height="210" fill="#D6DCE2" stroke="#7D8792" transform="rotate(-18 165 420)"/>
+  <rect x="190" y="410" width="12" height="36" fill="#C8742E" transform="rotate(-18 196 428)"/>
+  <path d="M176 448 l40 -12 l4 10 l-40 12 z" fill="#7D8792"/>
+  <!-- Col blanc + tête + cheveux bruns en épis -->
+  <path d="M268 230 L322 230 L316 256 L274 256 Z" fill="#E9E6DF"/>
+  <ellipse cx="295" cy="190" rx="38" ry="46" fill="#F1C6A6"/>
+  <path d="M252 182 L246 138 L266 154 L268 120 L288 146 L300 110 L312 144 L332 122 L330 156 L350 142 L342 186 Q330 160 295 160 Q262 160 252 182 Z" fill="#8A5A36"/>
+  <path d="M262 150 L280 134 L276 160 Z M306 132 L318 150 L304 152 Z" fill="#C08850"/>
+  <ellipse cx="280" cy="196" rx="5" ry="6" fill="#8A97A3"/><ellipse cx="310" cy="196" rx="5" ry="6" fill="#8A97A3"/>
+  <!-- Écharpe autour du cou -->
+  <path d="M256 220 Q295 246 336 220 L340 240 Q295 266 252 240 Z" fill="#3E434A"/>
+
+  <!-- Légendes -->
+  <g font-size="13" fill="#2B2E33">
+    <text x="420" y="150">Cheveux bruns en épis (identité)</text>
+    <text x="420" y="198">Yeux gris</text>
+    <text x="420" y="240">Écharpe-capuche anthracite, longue traîne effilochée</text>
+    <text x="420" y="272">Épaulière d'acier à l'étoile de Val'Serra (bras d'épée)</text>
+    <text x="420" y="306">Plastron asymétrique (côté cœur)</text>
+    <text x="420" y="342">Gambison gris matelassé, col de chemise blanc</text>
+    <text x="420" y="402">Harnais et ceinture de cuir, gemme d'Aether cyan</text>
+    <text x="420" y="452">Pantalon ample ardoise, bouffant aux genoux</text>
+    <text x="420" y="552">Genouillères d'acier, bottes hautes de cuir</text>
+    <text x="420" y="622">Épée « lame de Val'Serra »</text><text x="420" y="640">garde en branches d'étoile, poignée ocre</text>
+  </g>
+
+  <!-- Palette -->
+  <text x="780" y="140" font-size="18" font-weight="700" fill="#2B2E33">Palette (24 teintes max. en sprite)</text>
+  <g font-size="12" fill="#2B2E33">
+    <rect x="780" y="160" width="44" height="30" fill="#5A3A24"/><rect x="824" y="160" width="44" height="30" fill="#8A5A36"/><rect x="868" y="160" width="44" height="30" fill="#C08850"/><text x="924" y="180">Cheveux</text>
+    <rect x="780" y="200" width="44" height="30" fill="#D99A7A"/><rect x="824" y="200" width="44" height="30" fill="#F1C6A6"/><rect x="868" y="200" width="44" height="30" fill="#8A97A3"/><text x="924" y="220">Peau, yeux</text>
+    <rect x="780" y="240" width="44" height="30" fill="#2B2E33"/><rect x="824" y="240" width="44" height="30" fill="#3E434A"/><rect x="868" y="240" width="44" height="30" fill="#6E7480"/><rect x="912" y="240" width="44" height="30" fill="#9AA0A8"/><text x="968" y="260">Anthracite, gris (identité)</text>
+    <rect x="780" y="280" width="44" height="30" fill="#7D8792"/><rect x="824" y="280" width="44" height="30" fill="#B9C2CC"/><rect x="868" y="280" width="44" height="30" fill="#E8EEF2"/><text x="924" y="300">Acier</text>
+    <rect x="780" y="320" width="44" height="30" fill="#4A2C1A"/><rect x="824" y="320" width="44" height="30" fill="#6B4128"/><rect x="868" y="320" width="44" height="30" fill="#94603A"/><text x="924" y="340">Cuir</text>
+    <rect x="780" y="360" width="44" height="30" fill="#C8742E"/><text x="836" y="380">Ocre : accent unique (poignée, doublure)</text>
+    <rect x="780" y="400" width="44" height="30" fill="#48D8E8"/><text x="836" y="420">Aether cyan : magie seulement</text>
+    <rect x="780" y="440" width="44" height="30" fill="#E9E6DF"/><text x="836" y="460">Lin (col)</text>
+  </g>
+  <text x="780" y="510" font-size="18" font-weight="700" fill="#2B2E33">À éviter (distinction d'Ilya)</text>
+  <g font-size="13" fill="#6E7480">
+    <text x="780" y="536">Pas de bleu nuit, pas de vert forêt, pas de motifs dorés sur la cape.</text>
+    <text x="780" y="558">Pas de cheveux clairs ni de pistolet : épée seulement.</text>
+  </g>
+  <text x="780" y="610" font-size="18" font-weight="700" fill="#2B2E33">Lecture de silhouette</text>
+  <g font-size="13" fill="#6E7480">
+    <text x="780" y="636">Asymétrie : épaulière + traîne d'écharpe d'un côté,</text>
+    <text x="780" y="656">plastron de l'autre. Jambes amples : base triangulaire.</text>
+    <text x="780" y="676">Lisible à 60 px : épis bruns, épaulière claire, traîne sombre.</text>
+  </g>
+</svg>
