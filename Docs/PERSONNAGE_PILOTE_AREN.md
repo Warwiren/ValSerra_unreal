@@ -62,7 +62,8 @@ Fiche : [images/aren_v2_fiche.svg](images/aren_v2_fiche.svg), avec deux palettes
 
 **Décisions du créateur, 3 décembre 2026 :**
 - **palette A « Fidèle »** (anthracite) retenue pour Aren ;
-- **Ilya ne sera pas bleue.** Cette décision remplace l'ancienne règle « tenue d'éclaireuse bleu nuit » du projet Godot, qui n'est pas modifié d'ici.
+- **Ilya ne sera pas bleue.**
+- **Le projet de référence est désormais Unreal.** Les règles du projet Godot (dont le « bleu nuit » d'Ilya) sont obsolètes et ne servent plus que d'historique.
 
 **Répartition des outils :**
 - **VRoid Studio** (installé dans `K:\SteamLibrary\steamapps\common\VRoid Studio`) : corps, visage et expressions, cheveux, tunique, capuche, pantalon, bottes. Les textures sont peintes d'après la palette.
