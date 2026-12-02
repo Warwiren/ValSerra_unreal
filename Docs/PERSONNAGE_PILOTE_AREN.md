@@ -36,7 +36,35 @@ Fiche de zones et palette : [images/aren_hd2d_fiche.svg](images/aren_hd2d_fiche.
 - Cartouche de nom et boîte de texte façon parchemin, texte brun.
 - Chaque personnage a un **jeu de poses et d'expressions** qui change selon l'émotion de la réplique.
 
-## 3. Aren, refonte
+## 3. Aren v2 « animable » (remplace la v1, 3 décembre 2026)
+
+Demande du créateur : la v1 serait difficile à bien animer. Il faut s'inspirer davantage de l'image de référence, quitte à remplacer Aren.
+Fiche : [images/aren_v2_fiche.svg](images/aren_v2_fiche.svg), avec deux palettes.
+
+**Principes d'animation :**
+- **aucun tissu long libre** : une traîne ou une cape simulées tremblent à l'échelle du pixel ;
+- **armure en pièces rigides** (plastron court, épaulières, canons d'avant-bras, gantelets, genouillères, jambières), fixées aux os dans Unreal : elles ne se déforment jamais ;
+- **asymétrie légère**, seulement l'épaulière droite à l'étoile, plus grande : les vues en miroir restent crédibles ;
+- **cheveux courts en bataille**, avec peu de mèches mobiles ;
+- **seule masse souple : le pantalon ample**, déformé par le squelette.
+
+| Élément | v2 |
+|---|---|
+| Tête | cheveux bruns courts en bataille, yeux gris, expression franche et souriante |
+| Capuche | capuche repliée autour du cou et des épaules, courte |
+| Tunique | tunique à manches longues sous l'armure, fente au centre |
+| Armure (rigide) | plastron court ; épaulières (droite plus grande, frappée de l'étoile) ; canons d'avant-bras ; gantelets ; genouillères ; jambières ; solerets |
+| Ceinture | large, en cuir ; **boucle en laiton sertie d'une gemme d'Aether cyan** ; deux sacoches |
+| Pantalon | ample, bouffant au-dessus des genouillères |
+| Épée | épée longue tenue basse, poignée ocre |
+| Palette A « Fidèle » | capuche et tunique **anthracite** (identité d'Aren), pantalon brun |
+| Palette B « Azur » | capuche et tunique **bleu vif** (comme la référence), pantalon brun ; conflit partiel avec le bleu nuit d'Ilya, à trancher |
+
+**Répartition des outils :**
+- **VRoid Studio** (installé dans `K:\SteamLibrary\steamapps\common\VRoid Studio`) : corps, visage et expressions, cheveux, tunique, capuche, pantalon, bottes. Les textures sont peintes d'après la palette.
+- **Unreal** : l'armure et l'épée, en maillages rigides attachés aux os (épaule, avant-bras, main, poitrine, genou, tibia).
+
+### v1 (remplacée)
 
 **Identité conservée** (projet Godot) :
 - cheveux bruns en épis, yeux gris ;
