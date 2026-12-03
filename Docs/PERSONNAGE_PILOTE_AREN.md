@@ -157,3 +157,10 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 - les rendus VRoid ne peuvent pas égaler les illustrations de dialogue visées (Final Fantasy Resonance, Epic Seven).
 
 **Décision :** on n'investit pas davantage dans VRoid pour Aren. La base reste disponible (proportions, PNJ éventuels).
+
+## 8. Nouvelle voie (3 décembre 2026) : génération 2D, puis pixelisation
+
+- **Référence prioritaire** pour le design, le combat et les décors : **Final Fantasy Resonance** (créateur, 3 décembre 2026).
+- Les sources d'Aren v2 sont générées dans une conversation disposant d'un outil d'images, à partir du brief [BRIEF_GENERATION_AREN_V2.md](BRIEF_GENERATION_AREN_V2.md) :
+  illustration maîtresse, fiche de rotation, dialogues, planches de sprites.
+- Le laboratoire Unreal prend en charge la pixelisation, l'intégration et le système de dialogue.
