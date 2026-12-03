@@ -258,13 +258,24 @@ namespace VSSpriteLibrary
 			A.Add(FName(*(FString(TEXT("idle")) + Dir)), Idle);
 			A.Add(FName(*(FString(TEXT("walk")) + Dir)), Walk);
 		}
+		// Planche à six rangées : 2-3 = face (marche, attente), 4-5 = dos. Sinon toutes les vues gardent le profil.
+		const bool bFourViews = bIdleRow && SheetRows >= 6;
+		if (bFourViews)
+		{
+			const int32 NIdle = FMath::Clamp(IdleFrames, 1, SheetCols);
+			A.Add(TEXT("walk_down"), FVSSpriteAnimDef(2, 0, Frames, Fps, true));
+			A.Add(TEXT("idle_down"), FVSSpriteAnimDef(3, 0, NIdle, IdleFps, true));
+			A.Add(TEXT("walk_up"), FVSSpriteAnimDef(4, 0, Frames, Fps, true));
+			A.Add(TEXT("idle_up"), FVSSpriteAnimDef(5, 0, NIdle, IdleFps, true));
+		}
 		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(0, 0, Frames, Fps * 1.6f, true));
 		for (const TCHAR* Name : {TEXT("attack_side"), TEXT("hurt_side"), TEXT("guard_side"), TEXT("victory"), TEXT("ko")})
 		{
 			A.Add(Name, Idle);
 		}
-		UE_LOG(LogTemp, Display, TEXT("[ValSerra] planche de héros d'essai : %s, %dx%d cellules de %d px, marche %d images, attente %s, %.1f cm/px"),
-			*SheetPath, SheetCols, SheetRows, Cell, Frames, bIdleRow ? TEXT("animée") : TEXT("image fixe"), PixelCm);
+		UE_LOG(LogTemp, Display, TEXT("[ValSerra] planche de héros d'essai : %s, %dx%d cellules de %d px, marche %d images, attente %s, vues %s, %.1f cm/px"),
+			*SheetPath, SheetCols, SheetRows, Cell, Frames, bIdleRow ? TEXT("animée") : TEXT("image fixe"),
+			bFourViews ? TEXT("profil + face + dos") : TEXT("profil seul"), PixelCm);
 		return true;
 	}
 }

@@ -131,6 +131,15 @@ Leçons du profil, à répéter dans chaque demande :
 
 ### Vues de face et de dos
 
+Face et dos : **faits et validés** (3 décembre 2026 ; marche en 8 images et attente en une image pour chaque vue).
+
+Leçon des vues de face et de dos : ChatGPT inverse facilement les jambes d'une image à l'autre. Ajouter à la demande de dos (et à toute nouvelle vue de face) la phrase qui a réglé le problème :
+
+```
+In frames 1 to 4 the bright leading leg is on the RIGHT side of the image,
+in frames 5 to 8 it is on the LEFT side of the image; the back leg is drawn darker.
+```
+
 Joindre la planche de marche de profil validée et l'image d'attente de profil.
 
 ```

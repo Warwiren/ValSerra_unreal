@@ -47,8 +47,9 @@ namespace VSSpriteLibrary
 	 *   [-VSHeroPixelCm=4] [-VSHeroFps=12] [-VSHeroIdleFrame=2]
 	 *   [-VSHeroIdleRow=1] [-VSHeroIdleFrames=4] [-VSHeroIdleFps=4]
 	 * Planche de Tools/pixelise : rangée 0 = marche de profil ; rangée 1 = attente animée si la
-	 * planche en a une (compose_sheet.py), sinon image fixe de la marche. Toutes les directions
-	 * utilisent le profil. Colonnes et rangées sont déduites de la taille de la texture.
+	 * planche en a une (compose_sheet.py), sinon image fixe de la marche. Avec six rangées :
+	 * 2 = marche de face, 3 = attente de face, 4 = marche de dos, 5 = attente de dos ; sinon toutes
+	 * les directions utilisent le profil. Colonnes et rangées sont déduites de la taille de la texture.
 	 * Renvoie false sans option.
 	 */
 	VALSERRAHD2D_API bool ApplyHeroSheetOverride(UVSSpriteComponent* Sprite);

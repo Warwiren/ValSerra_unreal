@@ -328,7 +328,7 @@ void AVSPlayerController::TickAutoPilot()
 		NextStepAt = Now + 2.5;
 		auto Add = [](double Delay, TFunction<void()> Fn) { Steps.Add({Delay, MoveTemp(Fn)}); };
 		// Mode « sprite » (-VSAutoPilotMode=sprite) : essai d'une planche de héros (-VSHeroSheet=...),
-		// captures pendant la marche (droite, gauche = miroir, bas) puis fin, sans réglages ni combat.
+		// captures pendant la marche (droite, gauche = miroir, bas, haut) et à l'arrêt, puis fin, sans réglages ni combat.
 		FString PilotMode;
 		FParse::Value(FCommandLine::Get(), TEXT("VSAutoPilotMode="), PilotMode);
 		const bool bSpriteMode = PilotMode.Equals(TEXT("sprite"), ESearchCase::IgnoreCase);
@@ -363,10 +363,27 @@ void AVSPlayerController::TickAutoPilot()
 			Add(0.3, Walk(FVector2D(-1.f, 0.f), TEXT("gauche")));
 			Add(1.2, [this]() { AutoShot(TEXT("sprite_06_walk_left")); });
 			Add(0.6, StopAndMeasure(TEXT("gauche")));
+			// Vues de face et de dos : l'animation jouée et l'image de planche sont notées à chaque capture.
+			auto ShotAnim = [this, Hero](const TCHAR* Name)
+			{
+				return [this, Hero, Name]()
+				{
+					AutoLog(FString::Printf(TEXT("%s : anim=%s, image de planche %d"), Name,
+						Hero->Sprite ? *Hero->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+						Hero->Sprite ? Hero->Sprite->GetCurrentSheetFrame() : -1));
+					AutoShot(Name);
+				};
+			};
 			Add(0.3, Walk(FVector2D(0.f, -1.f), TEXT("bas (vers la caméra)")));
-			Add(1.0, [this]() { AutoShot(TEXT("sprite_07_walk_down")); });
+			Add(1.0, ShotAnim(TEXT("sprite_07_walk_down_a")));
+			Add(0.13, ShotAnim(TEXT("sprite_08_walk_down_b")));
 			Add(0.6, StopAndMeasure(TEXT("bas")));
-			Add(0.8, [this]() { AutoShot(TEXT("sprite_08_idle_end")); });
+			Add(0.8, ShotAnim(TEXT("sprite_09_idle_down")));
+			Add(0.3, Walk(FVector2D(0.f, 1.f), TEXT("haut (vers le fond)")));
+			Add(1.0, ShotAnim(TEXT("sprite_10_walk_up_a")));
+			Add(0.13, ShotAnim(TEXT("sprite_11_walk_up_b")));
+			Add(0.6, StopAndMeasure(TEXT("haut")));
+			Add(0.8, ShotAnim(TEXT("sprite_12_idle_up")));
 			Add(0.5, [this]() { AutoLog(TEXT("mode sprite : fin")); AutoFinish(true); });
 		}
 		if (!bSpriteMode)

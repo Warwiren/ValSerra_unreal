@@ -268,5 +268,44 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 Non-régression : 8/8 tests, démo complète PASS.
 
 **Reste ouvert :**
-- vues de face et de dos (marche et attente), dont les prompts sont dans le brief, lot 4 ;
+- ~~vues de face et de dos (marche et attente)~~ : faites, voir § 17 ;
 - confirmation dans un décor au niveau visé.
+
+## 17. Vues de face et de dos (3 décembre 2026)
+
+**Sources ChatGPT, validées par le créateur** (dans `lot4_exploration/`) :
+- `Aren_marche_face.png` : troisième essai. Les deux premiers inversaient les jambes d'une image à l'autre ; corrigé en précisant de quel côté de l'image est la jambe claire (images 1-4 à droite, 5-8 à gauche) ;
+- `Aren_marche_dos.png` : bon du premier coup avec cette consigne ;
+- `Aren_attente_face.png` et `Aren_attente_dos.png` : une image chacune, respiration générée par l'outil.
+
+Contrôles **vérifiés hors moteur** avant intégration :
+- fond vraiment transparent (77 à 80 %) ;
+- tête dans l'axe à 1 px près ;
+- alternance des jambes mesurée par la luminosité de part et d'autre de l'axe ;
+- étoile sur l'épaulière à gauche de l'image de face, à droite de dos ; épée en miroir ;
+- à 64 px, mêmes proportions que le profil (57 px de haut, même largeur à 1 px près).
+
+**Planche** `T_Aren_Hero_64` (8 × 6 cellules de 64 px, même palette que la marche de profil, contour 0,55) :
+
+| Rangée | Contenu | Images de planche |
+|---|---|---|
+| 0 | marche de profil | 0-7 |
+| 1 | attente de profil | 8-11 |
+| 2 | marche de face | 16-23 |
+| 3 | attente de face | 24-27 |
+| 4 | marche de dos | 32-39 |
+| 5 | attente de dos | 40-43 |
+
+`ApplyHeroSheetOverride` associe `walk_down`, `idle_down`, `walk_up` et `idle_up` aux rangées 2 à 5 quand la planche en a six ; la gauche reste le miroir du profil.
+
+**Vérifié dans Unreal** (village du pack Fab, pilote automatique en mode sprite, PASS) :
+- le rapport note l'animation jouée et l'image de planche : marche de face 19, attente de face 26, marche de dos 35, attente de dos 42 ;
+- sur les captures, Aren est vu de face en descendant et de dos en montant, à la même échelle que le profil ;
+- le fantôme d'occultation fonctionne aussi de face (derrière un poteau).
+
+Non-régression : 8/8 tests, démo complète avec combat PASS.
+
+**Reste ouvert :**
+- confirmation dans un décor au niveau visé ;
+- teinte jaune et surexposition du village d'essai (réglage de la scène, pas d'Aren) ;
+- lot 5 : sprites de combat.
