@@ -339,3 +339,5 @@ La variante A régénérée est identique octet pour octet à la planche en jeu 
 - B divise l'épaisseur du noir par deux et garde un dessin net ;
 - C est plus doux mais se fond davantage dans l'herbe ;
 - sous la lanterne jaune du village, B et C perdent en lisibilité : la surexposition de la scène pèse plus que le contour. Choix à confirmer par le créateur, et à revoir une fois la scène étalonnée.
+
+**Validé par le créateur : variante B.** La planche par défaut `T_Aren_Hero_64` est refaite sans contour ajouté (toutes les rangées, même palette ; la marche de profil devient `T_Aren_Walk_64_Trait`). La variante A reste dans `pixel/essais_contour/Actuel`. **Vérifié dans Unreal** : essai d'Aren dans le village PASS, bord de 1 px sur la capture. La lisibilité sous les lumières fortes sera revue après l'étalonnage de la scène.

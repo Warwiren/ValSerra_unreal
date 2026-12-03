@@ -97,7 +97,7 @@ Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement
 3. Import : `Scripts\Windows\RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`, vers `/Game/ArtLocal/<Personnage>`. `Content/ArtLocal` n'est pas versionné.
 4. Jeu réel : `set VS_EXTRA_ARGS=-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_64 -VSHeroCell=64 -VSHeroFrames=8 -VSHeroPixelCm=3` puis `Scripts\Windows\AutoPlay.bat /Game/ValSerra/Maps/L_Exploration sprite`. Captures `sprite_*.png` pendant la marche.
 Attente animée et planche complète :
-- `pixelise_sheet.py <attente.png> --frames 1 --cell 64 --height 57 --outline 0.55 --palette-from <marche>.json --breath 0,0,1,1 --out ... --name T_Aren_Idle_64` : même palette que la marche ; le buste descend d'1 px ;
+- `pixelise_sheet.py <attente.png> --frames 1 --cell 64 --height 57 --palette-from <marche>.json --breath 0,0,1,1 --out ... --name T_Aren_Idle_64` : même palette que la marche ; le buste descend d'1 px ;
 - `compose_sheet.py --cell 64 --out .../T_Aren_Hero_64.png <marche profil> <attente profil> <marche face> <attente face> <marche dos> <attente dos>` : rangées 0-1 = profil, 2-3 = face, 4-5 = dos (marche puis attente). Avec deux rangées seulement, toutes les directions utilisent le profil ;
 - en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture : l'attente animée est jouée si la rangée 1 existe, les vues de face et de dos si la planche a six rangées ;
 - essai : `set VS_EXTRA_ARGS=...` puis `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest sprite` : captures en marche et à l'arrêt dans les quatre directions, avec l'animation et l'image de planche notées dans le rapport.
