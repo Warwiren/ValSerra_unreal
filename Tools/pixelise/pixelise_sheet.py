@@ -100,7 +100,7 @@ def reduce_frame(rgba: np.ndarray, mask: np.ndarray, box, anchor_x: float, scale
 
 def grid_anchors(mask: np.ndarray, boxes, grid: str, ref: int) -> list[tuple[float, float]]:
     """Ancrage par case de la grille source (poses de combat) : chaque image garde, dans sa case,
-    la position horizontale de la tête et la ligne des pieds de l'image de référence. Un pied planté
+    la position horizontale de la tête de l'image de référence, et la ligne de sol de sa rangée. Un pied planté
     reste ainsi immobile pendant une fente, et un personnage couché garde le niveau du sol."""
     cols, rows = (int(v) for v in grid.lower().split('x'))
     h, w = mask.shape
@@ -112,8 +112,13 @@ def grid_anchors(mask: np.ndarray, boxes, grid: str, ref: int) -> list[tuple[flo
     r = boxes[ref]
     rc, rr = cell_of(r)
     dx = head_center_x(mask, r) - rc * cw
-    dy = (r[3] + 1) - rr * ch
-    return [(c * cw + dx, rw * ch + dy) for c, rw in (cell_of(b) for b in boxes)]
+    # Ligne de sol propre à chaque rangée (ChatGPT ne la place pas toujours au même niveau d'une rangée à l'autre) :
+    # le plus bas des pieds de la rangée.
+    ground = {}
+    for bx in boxes:
+        row = cell_of(bx)[1]
+        ground[row] = max(ground.get(row, 0), bx[3] + 1)
+    return [(c * cw + dx, ground[rw]) for c, rw in (cell_of(bx) for bx in boxes)]
 
 
 def kmeans_palette(colors: np.ndarray, k: int, iters: int = 30, seed: int = 7) -> np.ndarray:
@@ -239,7 +244,13 @@ def main() -> None:
         anchors = grid_anchors(mask, boxes, a.grid, ref)
     else:
         anchors = [(head_center_x(mask, b), b[3] + 1) for b in boxes]
-    frames = [reduce_frame(rgba, mask, b, ax, scale, a.cell, pivot_x, pivot_y, a.dark_luma, a.dark_share, feet=fy)
+    def own_mask(b):
+        """Masque réduit à ce personnage : une grande case (combat) ne doit pas attraper ses voisins de planche."""
+        m = np.zeros_like(mask)
+        m[b[1]:b[3] + 1, b[0]:b[2] + 1] = mask[b[1]:b[3] + 1, b[0]:b[2] + 1]
+        return m
+
+    frames = [reduce_frame(rgba, own_mask(b), b, ax, scale, a.cell, pivot_x, pivot_y, a.dark_luma, a.dark_share, feet=fy)
               for b, (ax, fy) in zip(boxes, anchors)]
     sheet = np.concatenate(frames, axis=1)
     opaque = sheet[..., 3] > 0
