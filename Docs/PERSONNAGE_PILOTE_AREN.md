@@ -141,3 +141,19 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
    - télécharger **VRM4U**, à placer dans le dossier `Plugins/`, non versionné ;
    - un compte Adobe si l'on prend les animations Mixamo (les animations Quaternius, en CC0, n'en demandent pas).
 3. Méthode A : choisir qui dessine l'illustration de référence et les sprites.
+
+## 7. Bilan de la voie VRoid (3 décembre 2026) : arrêtée pour Aren
+
+**Ce qui a été fait :**
+- base d'Aren v2 montée dans VRoid Studio 2.17 : visage, yeux gris, cheveux bruns, tunique à capuche retexturée en gambison anthracite, pantalon brun ample, bottes ;
+- export en VRM 1.0, conservé hors du dépôt public dans `ArtSource/Characters/Aren/`.
+
+**Constat :**
+- **la ressemblance avec la référence est insuffisante.** Les vêtements fournis avec VRoid sont modernes : sans armure, le personnage se lit comme un garçon en sweat, pas comme un chevalier ;
+- **aucune armure masculine légère, gratuite et utilisable commercialement** n'a été trouvée pour VRoid :
+  - « Trinity » (Fox Corp, téléchargée) est une armure-léotard féminine, avec jupe et talons ;
+  - « Testament » (même créateur, 930 JPY) est une armure dorée très ornée, loin de l'armure légère visée, et sa version gratuite porte un filigrane ;
+- les vêtements VRoid épousent le corps : sans pièces 3D, pas de silhouette de plaques (épaulières saillantes), qui est pourtant ce qui reste lisible à 64 px ;
+- les rendus VRoid ne peuvent pas égaler les illustrations de dialogue visées (Final Fantasy Resonance, Epic Seven).
+
+**Décision :** on n'investit pas davantage dans VRoid pour Aren. La base reste disponible (proportions, PNJ éventuels).
