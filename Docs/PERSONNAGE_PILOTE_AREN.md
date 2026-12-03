@@ -202,3 +202,14 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
   - signes de bande dessinée autour de « surpris ».
 - Suite : une image par expression, en pied, fond transparent, en joignant cette planche comme référence de visage.
 - Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot3_dialogues/`.
+
+## 12. Lot 3 validé : pose « repos », sept expressions (3 décembre 2026)
+
+- Une image par expression, en pied, avec pose, cadrage et échelle identiques. Le changement d'expression dans un dialogue ne fait donc pas sauter le personnage.
+- Expressions : neutre, sourire, déterminé, surpris, colère, triste, douleur.
+- « Triste » et « colère » ont été **refaits par retouche ciblée** : yeux bruns ou ambre et cheveux trop roux dans la première version. Les cheveux restent légèrement plus cuivrés que sur « neutre » : écart jugé acceptable, à revoir à l'affichage dans Unreal.
+- La goutte de sueur de « douleur » est conservée : discrète.
+- PNG originaux de ChatGPT en 1024×1536 RGBA, **fond réellement transparent** (vérifié hors moteur : coins alpha 0, environ 68 % de pixels transparents). Aucun détourage n'est nécessaire.
+- Fichiers locaux, non publiés : `ArtSource/Characters/Aren/v2/lot3_dialogues/Aren_repos_<expression>.png`. Au moment de la validation, `triste` n'était pas encore dans le dossier.
+- Leçon : une retouche « change seulement l'expression » peut aussi décaler les couleurs. Comparer chaque image à « neutre » avant de valider.
+- Suite : pose « combat » (image 3b) avec les mêmes expressions, puis intégration au système de dialogue dans Unreal.
