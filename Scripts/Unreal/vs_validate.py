@@ -38,6 +38,26 @@ def _count(actors, cls):
     return sum(1 for a in actors if isinstance(a, cls))
 
 
+def _texture_size(tex):
+    """Taille importée. Juste après l'ouverture, la texture peut encore être en compilation
+    (taille provisoire 32x32) : on attend sa fin, puis on lit l'étiquette « Dimensions » au besoin."""
+    try:
+        unreal.AssetCompilingManager.get().finish_all_compilation()
+    except Exception:
+        pass
+    size = (tex.blueprint_get_size_x(), tex.blueprint_get_size_y())
+    if size == (32, 32):
+        try:
+            data = unreal.AssetRegistryHelpers.get_asset_registry().get_asset_by_object_path(tex.get_path_name())
+            dims = str(data.get_tag_value('Dimensions') or '')
+            if 'x' in dims:
+                a, b = dims.split('x')[:2]
+                size = (int(a), int(b))
+        except Exception as e:  # noqa: BLE001
+            unreal.log_warning(f'[ValSerra] Dimensions de {tex.get_name()} illisibles : {e}')
+    return size
+
+
 def run():
     m = load_manifest()
     r = Report()
@@ -50,8 +70,8 @@ def run():
         r.check(f'{name} filtrage Nearest', tex.get_editor_property('filter') == unreal.TextureFilter.TF_NEAREST)
         if d['kind'] == 'sprite':
             w, h = d['size']
-            r.check(f'{name} dimensions {w}x{h}', tex.blueprint_get_size_x() == w and tex.blueprint_get_size_y() == h,
-                    f'{tex.blueprint_get_size_x()}x{tex.blueprint_get_size_y()}')
+            size = _texture_size(tex)
+            r.check(f'{name} dimensions {w}x{h}', size == (w, h), f'{size[0]}x{size[1]}')
             r.check(f'{name} sans mipmaps', tex.get_editor_property('mip_gen_settings') == unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
 
     for mat in ('M_VSSprite', 'M_VSFX', 'M_VSBlobShadow', 'M_VSEnvironment', 'M_VSFoliage'):

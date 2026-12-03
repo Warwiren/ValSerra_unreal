@@ -17,28 +17,31 @@ namespace VSSpriteLibrary
 		{
 			return;
 		}
+		// Aren, planche T_Aren_Hero_64 (compose_sheet.py) : 8 x 6 cellules de 64 px, 3 cm par pixel.
+		// Rangées : 0 marche de profil, 1 attente de profil, 2 marche de face, 3 attente de face,
+		// 4 marche de dos, 5 attente de dos. Le profil regarde à droite ; la gauche est son miroir.
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroSheet));
 		Sprite->Columns = 8;
-		Sprite->Rows = 8;
-		Sprite->FramePixels = FIntPoint(48, 48);
-		Sprite->PivotPixels = FVector2D(24.f, 45.f);
-		Sprite->PixelSizeCm = 4.f;
+		Sprite->Rows = 6;
+		Sprite->FramePixels = FIntPoint(64, 64);
+		Sprite->PivotPixels = FVector2D(32.f, 61.f);
+		Sprite->PixelSizeCm = 3.f;
 		Sprite->DefaultAnimation = TEXT("idle_down");
 
 		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
 		A.Reset();
-		A.Add(TEXT("idle_down"), FVSSpriteAnimDef(0, 0, 4, 4.f, true));
-		A.Add(TEXT("idle_up"), FVSSpriteAnimDef(1, 0, 4, 4.f, true));
-		A.Add(TEXT("idle_side"), FVSSpriteAnimDef(2, 0, 4, 4.f, true));
-		A.Add(TEXT("walk_down"), FVSSpriteAnimDef(3, 0, 6, 10.f, true));
-		A.Add(TEXT("walk_up"), FVSSpriteAnimDef(4, 0, 6, 10.f, true));
-		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(5, 0, 6, 10.f, true));
-		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(5, 0, 6, 16.f, true));
-		A.Add(TEXT("attack_side"), FVSSpriteAnimDef(6, 0, 6, 14.f, false));
-		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(7, 0, 3, 10.f, false));
-		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(7, 3, 2, 4.f, true));
-		A.Add(TEXT("victory"), FVSSpriteAnimDef(7, 5, 3, 6.f, true));
-		A.Add(TEXT("ko"), FVSSpriteAnimDef(7, 2, 1, 1.f, false));
+		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(0, 0, 8, 12.f, true));
+		A.Add(TEXT("idle_side"), FVSSpriteAnimDef(1, 0, 4, 4.f, true));
+		A.Add(TEXT("walk_down"), FVSSpriteAnimDef(2, 0, 8, 12.f, true));
+		A.Add(TEXT("idle_down"), FVSSpriteAnimDef(3, 0, 4, 4.f, true));
+		A.Add(TEXT("walk_up"), FVSSpriteAnimDef(4, 0, 8, 12.f, true));
+		A.Add(TEXT("idle_up"), FVSSpriteAnimDef(5, 0, 4, 4.f, true));
+		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(0, 0, 8, 19.f, true));
+		// Poses de combat en attente du lot 5 : l'attente de profil les remplace.
+		for (const TCHAR* Name : {TEXT("attack_side"), TEXT("hurt_side"), TEXT("guard_side"), TEXT("victory"), TEXT("ko")})
+		{
+			A.Add(Name, FVSSpriteAnimDef(1, 0, 4, 4.f, true));
+		}
 	}
 
 	void ConfigureRonceux(UVSSpriteComponent* Sprite)

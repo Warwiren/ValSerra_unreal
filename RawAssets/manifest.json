@@ -110,14 +110,6 @@
         256
       ]
     },
-    "T_Hero_Sheet": {
-      "file": "Sprites/T_Hero_Sheet.png",
-      "kind": "sprite",
-      "size": [
-        384,
-        384
-      ]
-    },
     "T_Ronceux_Sheet": {
       "file": "Sprites/T_Ronceux_Sheet.png",
       "kind": "sprite",

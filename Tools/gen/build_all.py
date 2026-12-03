@@ -16,7 +16,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import gen_enemy_fx  # noqa: E402
-import gen_hero  # noqa: E402
 import gen_meshes  # noqa: E402
 import gen_textures  # noqa: E402
 import layouts  # noqa: E402
@@ -49,7 +48,6 @@ def main():
         os.makedirs(os.path.join(RAW, sub), exist_ok=True)
 
     sprites = {
-        'T_Hero_Sheet': gen_hero.build_sheet(),
         'T_Ronceux_Sheet': gen_enemy_fx.build_ronceux(),
         'T_FX_Sheet': gen_enemy_fx.build_fx(),
     }

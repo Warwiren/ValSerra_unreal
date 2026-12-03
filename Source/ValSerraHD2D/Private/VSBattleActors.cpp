@@ -102,7 +102,7 @@ void AVSBattleCombatant::Tick(float DeltaSeconds)
 AVSHeroCombatant::AVSHeroCombatant()
 {
 	CombatRole = EVSCombatRole::Hero;
-	DisplayName = NSLOCTEXT("ValSerra", "HeroName", "Voyageuse");
+	DisplayName = NSLOCTEXT("ValSerra", "HeroName", "Aren");
 	MaxHP = 100;
 	bFaceLeft = true;
 	HitHeight = 80.f;

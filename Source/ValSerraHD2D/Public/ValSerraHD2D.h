@@ -7,7 +7,9 @@ VALSERRAHD2D_API DECLARE_LOG_CATEGORY_EXTERN(LogValSerra, Log, All);
 /** Chemins des assets générés par Scripts/Unreal/vs_setup.py (voir CLAUDE.md). */
 namespace VSAssetPaths
 {
-	inline const TCHAR* const HeroSheet = TEXT("/Game/ValSerra/Sprites/T_Hero_Sheet.T_Hero_Sheet");
+	// Planche d'Aren (Tools/pixelise) : ressource LOCALE, hors du dépôt public (Content/ArtLocal est ignoré par Git).
+	// Importée par Scripts/Unreal/vs_import_local_sprites.py. Sans elle, le héros n'a pas de sprite.
+	inline const TCHAR* const HeroSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Hero_64.T_Aren_Hero_64");
 	inline const TCHAR* const RonceuxSheet = TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet.T_Ronceux_Sheet");
 	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
 	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");

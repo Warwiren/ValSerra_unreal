@@ -7,12 +7,13 @@ Licence : **CC0 1.0** (domaine public). Ils sont redistribuables sur ce dépôt 
 
 | Asset | Fichier source | Générateur | Ce qu'il permet de valider | Ce qu'il ne valide PAS |
 |---|---|---|---|---|
-| Héroïne provisoire « La Voyageuse » (48×48, 8×8 cellules) | `RawAssets/Sprites/T_Hero_Sheet.png` | `gen_hero.py` | pivot, échelle (4 cm/px), 3 vues + miroir, filtrage, éclairage et ombre d'un sprite, lisibilité à la distance caméra, enchaînement des animations | la qualité artistique visée : anatomie simplifiée, peu d'images, aucune retouche manuelle |
 | Ronceux (64×64, 6×4) | `T_Ronceux_Sheet.png` | `gen_enemy_fx.py` | lecture d'un adversaire plus grand, réaction, dissolution au KO | le design d'un vrai bestiaire |
 | Effets (64×64, 8×3) : éclat, entaille, griffes | `T_FX_Sheet.png` | `gen_enemy_fx.py` | matériau additif, teinte, rendu après la profondeur de champ, éclair lumineux | la richesse des effets Octopath (particules, distorsions) |
 | 11 textures de décor (pavés, pierre, enduit, colombage, tuiles, planches, vitrail, métal, herbe, terre, toile) | `RawAssets/Textures/` | `gen_textures.py` | densité de 32 texels/m, cohabitation avec les sprites, matériaux non réalistes | la finition d'un artiste |
 | Atlas de végétation (buissons, houppier, lierre, herbes, fleurs) | `T_FoliageAtlas.png` | `gen_textures.py` | cartes alpha masquées, balancement | des arbres de qualité production |
 | 20 maillages `.glb` : 3 façades, puits, tonneau, caisse, lanterne, étal, banc, muret, marches, arbre, buissons, herbes, lierre, sols | `RawAssets/Meshes/` | `gen_meshes.py` + `meshkit.py` | proportions, silhouettes, embrasures réelles, encorbellement, toitures épaisses, collisions | la modélisation d'un artiste 3D |
+
+L'héroïne provisoire « La Voyageuse » (`gen_hero.py`, `T_Hero_Sheet`) a été retirée le 3 décembre 2026 : le héros est désormais Aren, dont les illustrations générées restent **locales** et ne sont pas publiées ici (voir `Docs/PERSONNAGE_PILOTE_AREN.md`).
 
 Contrôle des maillages : les 20 fichiers passent le validateur officiel Khronos glTF (0 erreur, 0 avertissement).
 

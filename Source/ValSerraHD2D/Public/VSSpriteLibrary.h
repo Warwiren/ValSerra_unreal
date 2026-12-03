@@ -1,7 +1,7 @@
-﻿// Val'Serra HD-2D — descriptions des planches de sprites provisoires.
+﻿// Val'Serra HD-2D — descriptions des planches de sprites.
 //
-// Ces tables DOIVENT rester alignées avec Tools/gen/sheets.py (générateur des PNG).
-// Le test d'automatisation ValSerra.Assets.SheetLayout vérifie les dimensions des textures.
+// Aren : planche locale de Tools/pixelise (compose_sheet.py). Ronceux et effets : Tools/gen/gen_enemy_fx.py.
+// Ces tables DOIVENT rester alignées avec leurs générateurs ; le test ValSerra.Assets.SheetLayout vérifie les tailles.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -11,7 +11,7 @@ class UDecalComponent;
 
 namespace VSSpriteLibrary
 {
-	// Héros provisoire : cellules 48x48, 8 colonnes x 8 lignes (texture 384x384).
+	// Aren : cellules 64x64, 8 colonnes x 6 rangées (texture 512x384) ; profil, face et dos, marche et attente.
 	VALSERRAHD2D_API void ConfigureHero(UVSSpriteComponent* Sprite);
 
 	// « Ronceux » (adversaire) : cellules 64x64, 6 colonnes x 4 lignes (texture 384x256).

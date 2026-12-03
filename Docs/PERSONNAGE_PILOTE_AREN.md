@@ -309,3 +309,13 @@ Non-régression : 8/8 tests, démo complète avec combat PASS.
 - confirmation dans un décor au niveau visé ;
 - teinte jaune et surexposition du village d'essai (réglage de la scène, pas d'Aren) ;
 - lot 5 : sprites de combat.
+
+## 18. Aren devient le héros par défaut (3 décembre 2026)
+
+À la demande du créateur, l'ancienne héroïne provisoire est **supprimée** (générateur `gen_hero.py`, planche `T_Hero_Sheet`). Aren la remplace partout, sans option de ligne de commande :
+- en exploration : profil, face et dos, marche et attente ;
+- dans le combat de démonstration, gardé comme base du lot 5 : Aren y joue son attente de profil (et sa marche pour les déplacements) en attendant ses poses de combat. Il fait face au Ronceux et son nom s'affiche.
+
+Le combat sort des essais de routine : `AutoPlay.bat` joue l'essai d'Aren dans le village, `AutoPlay.bat demo` la démo complète.
+
+**Vérifié dans Unreal** : essai d'Aren dans le village PASS (attente de face, image 26 ; marche de dos, image 35) ; démo complète avec combat PASS, captures du combat regardées ; 8/8 tests ; validation 140/140.

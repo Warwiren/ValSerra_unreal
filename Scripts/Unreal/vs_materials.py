@@ -143,7 +143,7 @@ def build_sprite_material():
     g = Graph(m)
     uvn = _sheet_uv(g)
     g.x += 350
-    tex = g.texture('SpriteSheet', _load_tex(SPRITES_PKG, 'T_Hero_Sheet'), 0, uvn)
+    tex = g.texture('SpriteSheet', _load_tex(SPRITES_PKG, 'T_Ronceux_Sheet'), 0, uvn)
     tint = g.vector('Tint', (1, 1, 1, 1), 300)
     flash = g.scalar('FlashAmount', 0, 380)
     flash_col = g.vector('FlashColor', (1, 1, 1, 1), 460)
@@ -215,7 +215,7 @@ def build_sprite_xray_material():
     g = Graph(m)
     uvn = _sheet_uv(g)
     g.x += 350
-    tex = g.texture('SpriteSheet', _load_tex(SPRITES_PKG, 'T_Hero_Sheet'), 0, uvn)
+    tex = g.texture('SpriteSheet', _load_tex(SPRITES_PKG, 'T_Ronceux_Sheet'), 0, uvn)
     tint = g.vector('Tint', (0.55, 0.62, 0.75, 1), 300)
     strength = g.scalar('Opacity', 0.6, 380)
     bias = g.scalar('XRayDepthBias', 25, 460)

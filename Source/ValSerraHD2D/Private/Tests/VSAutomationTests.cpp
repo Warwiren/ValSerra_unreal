@@ -131,7 +131,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVSRequiredAssetsTest, "ValSerra.Assets.Require
 bool FVSRequiredAssetsTest::RunTest(const FString& Parameters)
 {
 	const TCHAR* Packages[] = {
-		TEXT("/Game/ValSerra/Sprites/T_Hero_Sheet"),
 		TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet"),
 		TEXT("/Game/ValSerra/Sprites/T_FX_Sheet"),
 		TEXT("/Game/ValSerra/Materials/M_VSSprite"),
@@ -152,14 +151,20 @@ bool FVSRequiredAssetsTest::RunTest(const FString& Parameters)
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVSSheetLayoutTest, "ValSerra.Assets.SheetLayout", VSTestFlags)
 bool FVSSheetLayoutTest::RunTest(const FString& Parameters)
 {
-	struct FExpect { const TCHAR* Path; int32 W; int32 H; };
+	struct FExpect { const TCHAR* Path; int32 W; int32 H; bool bLocal; };
 	const FExpect Sheets[] = {
-		{VSAssetPaths::HeroSheet, 384, 384},
-		{VSAssetPaths::RonceuxSheet, 384, 256},
-		{VSAssetPaths::FXSheet, 512, 192},
+		{VSAssetPaths::HeroSheet, 512, 384, true},
+		{VSAssetPaths::RonceuxSheet, 384, 256, false},
+		{VSAssetPaths::FXSheet, 512, 192, false},
 	};
 	for (const FExpect& E : Sheets)
 	{
+		// Planche d'Aren : locale (hors dépôt public). Absente d'un clone : signalée, sans échec.
+		if (E.bLocal && !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(FString(E.Path))))
+		{
+			AddWarning(FString::Printf(TEXT("planche locale absente : %s (Scripts/Unreal/vs_import_local_sprites.py)"), E.Path));
+			continue;
+		}
 		UTexture2D* Tex = LoadObject<UTexture2D>(nullptr, E.Path);
 		if (!TestNotNull(FString::Printf(TEXT("texture %s"), E.Path), Tex))
 		{

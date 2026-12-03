@@ -153,12 +153,9 @@ function addSprite(sheet, cols, rows, frame, cell, pivot, loc, flip) {
   s.scale.y = pitchScale;
   scene.add(s);
 }
-const ps = layout.actors.find(a => a.class === 'PlayerStart');
-if (ps) addSprite('T_Hero_Sheet', 8, 8, 0, [48, 48], [24, 45], [ps.loc[0], ps.loc[1], 0]);
+// Héros (Aren) : planche locale, hors du dépôt public, donc absente de l'aperçu.
 const enc = layout.actors.find(a => a.class.endsWith('VSEncounterActor'));
 if (enc) addSprite('T_Ronceux_Sheet', 6, 4, 0, [64, 64], [32, 61], enc.loc, true);
-const hero = layout.actors.find(a => a.class.endsWith('VSHeroCombatant'));
-if (hero) addSprite('T_Hero_Sheet', 8, 8, 2 * 8, [48, 48], [24, 45], hero.loc, true);
 const en = layout.actors.find(a => a.class.endsWith('VSRonceuxCombatant'));
 if (en) addSprite('T_Ronceux_Sheet', 6, 4, 0, [64, 64], [32, 61], en.loc, false);
 

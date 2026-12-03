@@ -9,6 +9,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
 
 AVSHeroCharacter::AVSHeroCharacter()
 {
@@ -81,6 +82,11 @@ void AVSHeroCharacter::BeginPlay()
 	if (VSSpriteLibrary::ApplyHeroSheetOverride(Sprite))
 	{
 		VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
+	}
+	else if (!FPackageName::DoesPackageExist(Sprite->SpriteSheet.ToSoftObjectPath().GetLongPackageName()))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[ValSerra] planche d'Aren absente (%s) : ressource locale, à importer avec Scripts/Unreal/vs_import_local_sprites.py"),
+			*Sprite->SpriteSheet.ToString());
 	}
 	VSSpriteLibrary::ConfigureOcclusionGhost(OcclusionGhost, Sprite);
 	if (FParse::Param(FCommandLine::Get(), TEXT("VSNoOcclusionGhost")))
