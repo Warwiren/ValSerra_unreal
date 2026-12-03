@@ -4,6 +4,9 @@
 #include "VSSpriteComponent.h"
 #include "Components/DecalComponent.h"
 #include "Materials/MaterialInterface.h"
+#include "Engine/Texture2D.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Paths.h"
 
 namespace VSSpriteLibrary
 {
@@ -153,5 +156,62 @@ namespace VSSpriteLibrary
 	{
 		static const TCHAR* Suffix[] = {TEXT("_down"), TEXT("_up"), TEXT("_side")};
 		return FName(*(FString(Prefix) + Suffix[Facing < 3 ? Facing : 0]));
+	}
+
+	bool ApplyHeroSheetOverride(UVSSpriteComponent* Sprite)
+	{
+		FString SheetPath;
+		if (!Sprite || !FParse::Value(FCommandLine::Get(), TEXT("VSHeroSheet="), SheetPath) || SheetPath.IsEmpty())
+		{
+			return false;
+		}
+		int32 Cell = 48;
+		int32 Frames = 8;
+		int32 IdleFrame = 2;
+		float PixelCm = 4.f;
+		float Fps = 12.f;
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroCell="), Cell);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroFrames="), Frames);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroIdleFrame="), IdleFrame);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroPixelCm="), PixelCm);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroFps="), Fps);
+		if (!SheetPath.Contains(TEXT(".")))
+		{
+			SheetPath += TEXT(".") + FPaths::GetBaseFilename(SheetPath);
+		}
+		const FSoftObjectPath Path(SheetPath);
+		if (!Path.TryLoad())
+		{
+			UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSHeroSheet introuvable : %s"), *SheetPath);
+			return false;
+		}
+		Frames = FMath::Max(Frames, 1);
+		IdleFrame = FMath::Clamp(IdleFrame, 0, Frames - 1);
+
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(Path);
+		Sprite->Columns = Frames;
+		Sprite->Rows = 1;
+		Sprite->FramePixels = FIntPoint(Cell, Cell);
+		Sprite->PivotPixels = FVector2D(Cell * 0.5f, Cell - 3.f);
+		Sprite->PixelSizeCm = PixelCm;
+		Sprite->DefaultAnimation = TEXT("idle_side");
+
+		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
+		A.Reset();
+		const FVSSpriteAnimDef Idle(0, IdleFrame, 1, 1.f, true);
+		const FVSSpriteAnimDef Walk(0, 0, Frames, Fps, true);
+		for (const TCHAR* Dir : {TEXT("_down"), TEXT("_up"), TEXT("_side")})
+		{
+			A.Add(FName(*(FString(TEXT("idle")) + Dir)), Idle);
+			A.Add(FName(*(FString(TEXT("walk")) + Dir)), Walk);
+		}
+		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(0, 0, Frames, Fps * 1.6f, true));
+		for (const TCHAR* Name : {TEXT("attack_side"), TEXT("hurt_side"), TEXT("guard_side"), TEXT("victory"), TEXT("ko")})
+		{
+			A.Add(Name, Idle);
+		}
+		UE_LOG(LogTemp, Display, TEXT("[ValSerra] planche de héros d'essai : %s, cellule %d px, %d images, %.1f cm/px"),
+			*SheetPath, Cell, Frames, PixelCm);
+		return true;
 	}
 }

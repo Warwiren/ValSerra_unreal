@@ -61,6 +61,11 @@ void AVSHeroCharacter::OnConstruction(const FTransform& Transform)
 
 void AVSHeroCharacter::BeginPlay()
 {
+	// Planche d'essai locale (-VSHeroSheet=...) : à appliquer avant le BeginPlay des composants.
+	if (VSSpriteLibrary::ApplyHeroSheetOverride(Sprite))
+	{
+		VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
+	}
 	Super::BeginPlay();
 	VSSpriteLibrary::ApplyBlobShadowMaterial(BlobShadow);
 	SetShadowProxyEnabled(bUseShadowProxy);

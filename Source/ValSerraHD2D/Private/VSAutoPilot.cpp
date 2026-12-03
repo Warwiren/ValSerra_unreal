@@ -327,6 +327,40 @@ void AVSPlayerController::TickAutoPilot()
 		Steps.Reset();
 		NextStepAt = Now + 2.5;
 		auto Add = [](double Delay, TFunction<void()> Fn) { Steps.Add({Delay, MoveTemp(Fn)}); };
+		// Mode « sprite » (-VSAutoPilotMode=sprite) : essai d'une planche de héros (-VSHeroSheet=...),
+		// captures pendant la marche (droite, gauche = miroir, bas) puis fin, sans réglages ni combat.
+		FString PilotMode;
+		FParse::Value(FCommandLine::Get(), TEXT("VSAutoPilotMode="), PilotMode);
+		const bool bSpriteMode = PilotMode.Equals(TEXT("sprite"), ESearchCase::IgnoreCase);
+		if (bSpriteMode)
+		{
+			Add(0.0, [this, Hero]()
+			{
+				FString Sheet = TEXT("planche par défaut");
+				FParse::Value(FCommandLine::Get(), TEXT("VSHeroSheet="), Sheet);
+				AutoLog(FString::Printf(TEXT("essai de sprite : %s, anim=%s, taille du quad %s cm"), *Sheet,
+					Hero->Sprite ? *Hero->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+					Hero->Sprite ? *Hero->Sprite->GetWorldSize().ToString() : TEXT("-")));
+				AutoShot(TEXT("sprite_00_idle"));
+			});
+			Add(0.5, Walk(FVector2D(1.f, 0.f), TEXT("droite")));
+			Add(1.2, [this]() { AutoShot(TEXT("sprite_01_walk_right_a")); });
+			Add(0.13, [this]() { AutoShot(TEXT("sprite_02_walk_right_b")); });
+			Add(0.13, [this]() { AutoShot(TEXT("sprite_03_walk_right_c")); });
+			Add(0.13, [this]() { AutoShot(TEXT("sprite_04_walk_right_d")); });
+			Add(0.6, StopAndMeasure(TEXT("droite")));
+			Add(0.8, [this]() { AutoShot(TEXT("sprite_05_idle_right")); });
+			Add(0.3, Walk(FVector2D(-1.f, 0.f), TEXT("gauche")));
+			Add(1.2, [this]() { AutoShot(TEXT("sprite_06_walk_left")); });
+			Add(0.6, StopAndMeasure(TEXT("gauche")));
+			Add(0.3, Walk(FVector2D(0.f, -1.f), TEXT("bas (vers la caméra)")));
+			Add(1.0, [this]() { AutoShot(TEXT("sprite_07_walk_down")); });
+			Add(0.6, StopAndMeasure(TEXT("bas")));
+			Add(0.8, [this]() { AutoShot(TEXT("sprite_08_idle_end")); });
+			Add(0.5, [this]() { AutoLog(TEXT("mode sprite : fin")); AutoFinish(true); });
+		}
+		if (!bSpriteMode)
+		{
 		Add(0.0, [this, Hero]()
 		{
 			UMaterialInterface* M = Hero->Sprite ? Hero->Sprite->GetMaterial(0) : nullptr;
@@ -385,6 +419,7 @@ void AVSPlayerController::TickAutoPilot()
 		else
 		{
 			Add(1.0, [this]() { AutoLog(TEXT("touche B : lancement du combat")); OnStartBattle(); });
+		}
 		}
 		AutoStep = 1;
 	}

@@ -213,3 +213,16 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 - Fichiers locaux, non publiés : `ArtSource/Characters/Aren/v2/lot3_dialogues/Aren_repos_<expression>.png`. Au moment de la validation, `triste` n'était pas encore dans le dossier.
 - Leçon : une retouche « change seulement l'expression » peut aussi décaler les couleurs. Comparer chaque image à « neutre » avant de valider.
 - Suite : pose « combat » (image 3b) avec les mêmes expressions, puis intégration au système de dialogue dans Unreal.
+## 13. Lot 4 : marche de profil, premier essai dans Unreal (3 décembre 2026)
+
+- Planche ChatGPT validée après deux retouches : enchaînement en 8 images, jambe et bras de l'arrière-plan plus sombres, fond transparent. Fichier local : `lot4_exploration/Aren_marche_profile.png`.
+- Pixelisation par `Tools/pixelise/pixelise_sheet.py` en deux tailles (sorties locales dans `lot4_exploration/pixel/`, avec aperçus PNG et GIF) :
+  - **48 px**, personnage de 44 px, pixels de 4 cm (grain actuel des sprites) ;
+  - **64 px**, personnage de 58 px, pixels de 3 cm (proche du grain du décor, 3,1 cm par texel).
+- Import hors dépôt public dans `/Game/ArtLocal/Aren`, puis jeu réel avec `-VSHeroSheet` et le mode `sprite` du pilote automatique dans `L_Exploration`. **Vérifié dans Unreal** (captures réelles, PASS) : animation jouée, pieds ancrés, miroir vers la gauche correct, 8/8 tests toujours verts.
+- Constats sur les captures :
+  - **64 px se lit un peu mieux** : étoile de l'épaulière et visage discernables, grain proche de celui du décor ;
+  - **lisibilité insuffisante dans les deux tailles** : sous la lumière chaude du village, le brun, l'ocre et les cheveux roux se fondent dans les pavés. L'ancien héros d'essai, avec sa cape turquoise, ressort nettement mieux ;
+  - le contour sombre extérieur se perd en partie à la réduction ;
+  - léger flou de traînée sur les pieds pendant la marche (anti-crénelage temporel), aussi visible sur l'ancien héros.
+- Limites de l'essai : seule la marche de profil existe ; marcher vers le haut ou le bas montre aussi le profil, et l'attente est une image fixe.

@@ -84,3 +84,10 @@ Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement
 | Maillages « introuvables » après import | Interchange range le maillage dans `<nom>/<nom>/StaticMeshes/<nom>` | déplacement vers `<nom>/<nom>` + suppression des matériaux glTF inutilisés |
 | `Texture2D::GetSizeX()` = 0 en test | `-NullRHI` : pas de données de plateforme | taille de la source (`Tex->Source.GetSizeX()`) dans l'éditeur |
 | Écran blanc à l'impact | éclair à 2 500 cd dans une scène à 6 lux | 120 cd, émissif de l'effet ×3 |
+
+## Essai d'une planche de personnage générée (sources non publiées)
+
+1. Environnement Python local (une fois) : `"<UE>\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -m venv .venv` puis `.venv\Scripts\python -m pip install numpy pillow` (`.venv/` est ignoré).
+2. Pixelisation : `.venv\Scripts\python Tools\pixelise\pixelise_sheet.py <planche.png> --frames 8 --cell 64 --height 58 --out <dossier>\pixel --name T_Aren_Walk_64`. Sorties : planche, aperçus PNG et GIF, JSON de paramètres.
+3. Import : `Scripts\Windows\RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`, vers `/Game/ArtLocal/<Personnage>`. `Content/ArtLocal` n'est pas versionné.
+4. Jeu réel : `set VS_EXTRA_ARGS=-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_64 -VSHeroCell=64 -VSHeroFrames=8 -VSHeroPixelCm=3` puis `Scripts\Windows\AutoPlay.bat /Game/ValSerra/Maps/L_Exploration sprite`. Captures `sprite_*.png` pendant la marche.
