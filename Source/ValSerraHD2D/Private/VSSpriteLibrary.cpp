@@ -210,17 +210,37 @@ namespace VSSpriteLibrary
 			SheetPath += TEXT(".") + FPaths::GetBaseFilename(SheetPath);
 		}
 		const FSoftObjectPath Path(SheetPath);
-		if (!Path.TryLoad())
+		UTexture2D* Tex = Cast<UTexture2D>(Path.TryLoad());
+		if (!Tex)
 		{
 			UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSHeroSheet introuvable : %s"), *SheetPath);
 			return false;
 		}
-		Frames = FMath::Max(Frames, 1);
+		// Planche composée (Tools/pixelise/compose_sheet.py) : rangée 0 = marche, rangée 1 = attente si présente.
+		// Taille de la source (éditeur) : les données de plateforme peuvent ne pas être prêtes au BeginPlay.
+		int32 TexW = Tex->GetSizeX();
+		int32 TexH = Tex->GetSizeY();
+#if WITH_EDITORONLY_DATA
+		if (Tex->Source.IsValid())
+		{
+			TexW = Tex->Source.GetSizeX();
+			TexH = Tex->Source.GetSizeY();
+		}
+#endif
+		const int32 SheetCols = FMath::Max(TexW / FMath::Max(Cell, 1), 1);
+		const int32 SheetRows = FMath::Max(TexH / FMath::Max(Cell, 1), 1);
+		int32 IdleRow = SheetRows > 1 ? 1 : -1;
+		int32 IdleFrames = 4;
+		float IdleFps = 4.f;
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroIdleRow="), IdleRow);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroIdleFrames="), IdleFrames);
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroIdleFps="), IdleFps);
+		Frames = FMath::Clamp(Frames, 1, SheetCols);
 		IdleFrame = FMath::Clamp(IdleFrame, 0, Frames - 1);
 
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(Path);
-		Sprite->Columns = Frames;
-		Sprite->Rows = 1;
+		Sprite->Columns = SheetCols;
+		Sprite->Rows = SheetRows;
 		Sprite->FramePixels = FIntPoint(Cell, Cell);
 		Sprite->PivotPixels = FVector2D(Cell * 0.5f, Cell - 3.f);
 		Sprite->PixelSizeCm = PixelCm;
@@ -228,7 +248,10 @@ namespace VSSpriteLibrary
 
 		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
 		A.Reset();
-		const FVSSpriteAnimDef Idle(0, IdleFrame, 1, 1.f, true);
+		const bool bIdleRow = IdleRow >= 0 && IdleRow < SheetRows;
+		const FVSSpriteAnimDef Idle = bIdleRow
+			? FVSSpriteAnimDef(IdleRow, 0, FMath::Clamp(IdleFrames, 1, SheetCols), IdleFps, true)
+			: FVSSpriteAnimDef(0, IdleFrame, 1, 1.f, true);
 		const FVSSpriteAnimDef Walk(0, 0, Frames, Fps, true);
 		for (const TCHAR* Dir : {TEXT("_down"), TEXT("_up"), TEXT("_side")})
 		{
@@ -240,8 +263,8 @@ namespace VSSpriteLibrary
 		{
 			A.Add(Name, Idle);
 		}
-		UE_LOG(LogTemp, Display, TEXT("[ValSerra] planche de héros d'essai : %s, cellule %d px, %d images, %.1f cm/px"),
-			*SheetPath, Cell, Frames, PixelCm);
+		UE_LOG(LogTemp, Display, TEXT("[ValSerra] planche de héros d'essai : %s, %dx%d cellules de %d px, marche %d images, attente %s, %.1f cm/px"),
+			*SheetPath, SheetCols, SheetRows, Cell, Frames, bIdleRow ? TEXT("animée") : TEXT("image fixe"), PixelCm);
 		return true;
 	}
 }

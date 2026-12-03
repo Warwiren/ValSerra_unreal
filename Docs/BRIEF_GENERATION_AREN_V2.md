@@ -121,9 +121,39 @@ height, feet on the same baseline in every frame. Crisp pixel art with a limited
 consistent outline, same colors as the master illustration. TRANSPARENT background, no grid lines, no text.
 ```
 
-Puis, sur le même modèle :
-- `IDLE` : 8 images de respiration, pieds immobiles ;
-- vues `FRONT` et `BACK`, pour la marche et pour l'attente.
+Profil droit : **fait et validé** (marche en 8 images ; attente en une image, la respiration est générée par notre outil).
+
+Leçons du profil, à répéter dans chaque demande :
+- donner l'enchaînement image par image (contact, appui, passage, élan), sans image « pieds joints » ;
+- membres de l'arrière-plan plus sombres que ceux du premier plan ;
+- vrai fond transparent, sans damier peint ;
+- joindre la planche de profil validée pour garder la même taille et le même style.
+
+### Vues de face et de dos
+
+Joindre la planche de marche de profil validée et l'image d'attente de profil.
+
+```
+Image 4F — HD-2D pixel-art sprite sheet of the SAME Aren, WALK cycle, FRONT view (walking toward the viewer).
+Same style, colors, outline and character size as the attached right-profile sheet. Landscape 1536x1024,
+8 frames in a 4x2 grid, feet on the same baseline in every frame, character centered in each frame.
+Frames: 1 contact (right foot forward), 2 down, 3 passing, 4 up, 5 contact (left foot forward), 6 down,
+7 passing, 8 up. No frame with both feet together. Arms swing opposite to the legs. Head and torso stay centered.
+Sword sheathed at his left hip as in the profile sheet. Real TRANSPARENT background, no checkerboard,
+no grid lines, no text. No blue.
+```
+
+Puis la même chose pour le dos : `Image 4B`, `BACK view (walking away from the viewer)`. Ajouter : on voit l'arrière de la capuche et l'écharpe, l'étoile reste sur l'épaulière droite, donc à droite de l'image vue de dos.
+
+Attente, une image par vue :
+
+```
+Image 4G — ONE single image of the SAME Aren standing still, FRONT view, relaxed idle pose, arms along the body,
+feet slightly apart. Same pixel-art style, colors, outline and character size as the attached profile images.
+Real TRANSPARENT background, no text.
+```
+
+Même chose pour le dos (`BACK view`).
 
 ## Lot 5 : sprites de combat (profil droit)
 

@@ -247,3 +247,26 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 
   Non-régression : 8/8 tests, validation 144/144, démo complète avec combat PASS.
 - Ce n'est qu'un filet de sécurité. Les cartes du jeu seront conçues pour limiter les occultations dès la conception : axes de circulation dégagés face à la caméra, bâtiments hauts au fond, pas de toit entre la caméra et un passage. `L_VillageTest` n'est qu'un banc d'essai.
+## 16. Validé par le créateur : format des sprites et attente de profil (3 décembre 2026)
+
+**Validé comme base de travail :**
+- sprites de personnages en **64 px**, pixels de **3 cm** (personnage de 57 px) ;
+- **contour sélectif 0,55** ;
+- **fantôme d'occultation** comme filet de sécurité, avec des cartes conçues pour limiter les occultations ;
+- marche de profil en 8 images.
+
+**Attente de profil**, ajoutée le même jour :
+- une seule image ChatGPT (`lot4_exploration/Aren_attente_profile.png`), pixelisée avec la **palette de la marche** (`--palette-from`) et à la même hauteur ;
+- respiration de 4 images générée par l'outil (`--breath 0,0,1,1`) : le buste descend d'1 pixel au-dessus de la mi-hauteur, les pieds restent immobiles ;
+- planche composée `T_Aren_Hero_64` (`compose_sheet.py`) : rangée 0 = marche, rangée 1 = attente.
+
+**Vérifié dans Unreal**, dans le village du pack Fab :
+- l'attente défile (images 8 à 11 de la planche) ;
+- même échelle que la marche ;
+- le fantôme fonctionne aussi à l'arrêt.
+
+Non-régression : 8/8 tests, démo complète PASS.
+
+**Reste ouvert :**
+- vues de face et de dos (marche et attente), dont les prompts sont dans le brief, lot 4 ;
+- confirmation dans un décor au niveau visé.

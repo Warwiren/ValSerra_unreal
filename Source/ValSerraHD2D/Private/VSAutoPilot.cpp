@@ -350,6 +350,16 @@ void AVSPlayerController::TickAutoPilot()
 			Add(0.13, [this]() { AutoShot(TEXT("sprite_04_walk_right_d")); });
 			Add(0.6, StopAndMeasure(TEXT("droite")));
 			Add(0.8, [this]() { AutoShot(TEXT("sprite_05_idle_right")); });
+			// Attente animée : l'image de planche doit changer au fil du temps.
+			for (int32 i = 0; i < 4; ++i)
+			{
+				Add(i == 0 ? 0.1 : 0.27, [this, Hero, i]()
+				{
+					AutoLog(FString::Printf(TEXT("attente %d : anim=%s, image de planche %d"), i,
+						Hero->Sprite ? *Hero->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+						Hero->Sprite ? Hero->Sprite->GetCurrentSheetFrame() : -1));
+				});
+			}
 			Add(0.3, Walk(FVector2D(-1.f, 0.f), TEXT("gauche")));
 			Add(1.2, [this]() { AutoShot(TEXT("sprite_06_walk_left")); });
 			Add(0.6, StopAndMeasure(TEXT("gauche")));

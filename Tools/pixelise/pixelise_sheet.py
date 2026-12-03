@@ -137,18 +137,38 @@ def add_outline(sheet: np.ndarray, factor: float) -> np.ndarray:
     return out
 
 
+def breath_frames(frame: np.ndarray, pivot_y: int, height: int, split: float, pattern: list[int]) -> list[np.ndarray]:
+    """Respiration d'attente : le haut du corps (au-dessus de `split` x hauteur, mesuré depuis les pieds)
+    descend de `pattern[i]` pixels ; les jambes ne bougent pas. Technique classique du pixel art."""
+    cut = pivot_y - int(round(split * height))
+    out = []
+    for k in pattern:
+        f = frame.copy()
+        if k > 0:
+            f[k:cut] = frame[0:cut - k]
+            f[:k] = 0
+        out.append(f)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('input')
-    ap.add_argument('--frames', type=int, required=True)
+    ap.add_argument('--frames', type=int, required=True, help='nombre de personnages dans la planche source')
     ap.add_argument('--cell', type=int, default=48, help='taille de la cellule carrée (px)')
     ap.add_argument('--height', type=int, default=44, help='hauteur du plus grand personnage (px)')
     ap.add_argument('--pivot-y', type=int, default=None, help='ligne des pieds dans la cellule (défaut : cell - 3)')
     ap.add_argument('--colors', type=int, default=32)
+    ap.add_argument('--palette-from', default=None,
+                    help="JSON d'une autre planche : réutilise sa palette (cohérence entre animations)")
     ap.add_argument('--dark-luma', type=float, default=55.0)
     ap.add_argument('--dark-share', type=float, default=0.3)
     ap.add_argument('--outline', type=float, default=0.0,
                     help='contour extérieur de 1 px, couleur des voisins assombrie (0 = aucun, 0.3 = contour sombre teinté)')
+    ap.add_argument('--breath', default=None,
+                    help='respiration générée depuis une seule image : décalages du buste, ex. « 0,0,1,1 »')
+    ap.add_argument('--breath-split', type=float, default=0.5,
+                    help='hauteur de la coupe buste/jambes, en fraction de la hauteur du personnage depuis les pieds')
     ap.add_argument('--preview-scale', type=int, default=6)
     ap.add_argument('--fps', type=float, default=10.0)
     ap.add_argument('--out', required=True)
@@ -167,13 +187,27 @@ def main() -> None:
                            a.dark_luma, a.dark_share) for b in boxes]
     sheet = np.concatenate(frames, axis=1)
     opaque = sheet[..., 3] > 0
-    pal = kmeans_palette(sheet[opaque][:, :3], a.colors)
+    if a.palette_from:
+        with open(a.palette_from, encoding='utf-8') as f:
+            pal = np.array(json.load(f)['palette'], np.float32)
+    else:
+        pal = kmeans_palette(sheet[opaque][:, :3], a.colors)
     rgb = sheet[..., :3].reshape(-1, 3).astype(np.float32)
     idx = np.argmin(((rgb[:, None, :] - pal[None]) ** 2).sum(-1), axis=1)
     sheet[..., :3] = pal[idx].reshape(sheet.shape[0], sheet.shape[1], 3).astype(np.uint8)
     sheet[~opaque] = 0
+
+    cells = [sheet[:, i * a.cell:(i + 1) * a.cell] for i in range(a.frames)]
+    pattern = None
+    if a.breath:
+        if a.frames != 1:
+            raise SystemExit('--breath attend une seule image source (--frames 1)')
+        pattern = [int(v) for v in a.breath.split(',')]
+        cells = breath_frames(cells[0], pivot_y, a.height, a.breath_split, pattern)
     if a.outline > 0:
-        sheet = add_outline(sheet, a.outline)
+        cells = [add_outline(c, a.outline) for c in cells]
+    sheet = np.concatenate(cells, axis=1)
+    n_out = len(cells)
 
     os.makedirs(a.out, exist_ok=True)
     base = os.path.join(a.out, a.name)
@@ -187,17 +221,19 @@ def main() -> None:
     alpha = big[..., 3:4] > 0
     canvas = np.where(alpha, big, canvas)
     Image.fromarray(canvas, 'RGBA').convert('RGB').save(base + '_apercu.png')
-    gif = [Image.fromarray(canvas[:, i * a.cell * s:(i + 1) * a.cell * s], 'RGBA').convert('RGB') for i in range(a.frames)]
+    gif = [Image.fromarray(canvas[:, i * a.cell * s:(i + 1) * a.cell * s], 'RGBA').convert('RGB') for i in range(n_out)]
     gif[0].save(base + '_apercu.gif', save_all=True, append_images=gif[1:], duration=int(1000 / a.fps), loop=0)
 
     info = {
-        'source': os.path.basename(a.input), 'frames': a.frames, 'cell': a.cell, 'pivot': [pivot_x, pivot_y],
+        'source': os.path.basename(a.input), 'frames': n_out, 'cell': a.cell, 'pivot': [pivot_x, pivot_y],
         'character_height_px': a.height, 'scale_source_px_per_px': round(scale, 3),
-        'colors': int(len(pal)), 'source_heights': heights,
+        'colors': int(len(pal)), 'source_heights': heights, 'outline': a.outline,
+        'breath': pattern, 'breath_split': a.breath_split if pattern else None,
+        'palette': [[int(round(c)) for c in col] for col in pal],
     }
     with open(base + '.json', 'w', encoding='utf-8') as f:
-        json.dump(info, f, indent=2, ensure_ascii=False)
-    print(json.dumps(info, ensure_ascii=False))
+        json.dump(info, f, indent=1, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in info.items() if k != 'palette'}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

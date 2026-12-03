@@ -91,3 +91,7 @@ Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement
 2. Pixelisation : `.venv\Scripts\python Tools\pixelise\pixelise_sheet.py <planche.png> --frames 8 --cell 64 --height 58 --out <dossier>\pixel --name T_Aren_Walk_64`. Sorties : planche, aperçus PNG et GIF, JSON de paramètres.
 3. Import : `Scripts\Windows\RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`, vers `/Game/ArtLocal/<Personnage>`. `Content/ArtLocal` n'est pas versionné.
 4. Jeu réel : `set VS_EXTRA_ARGS=-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_64 -VSHeroCell=64 -VSHeroFrames=8 -VSHeroPixelCm=3` puis `Scripts\Windows\AutoPlay.bat /Game/ValSerra/Maps/L_Exploration sprite`. Captures `sprite_*.png` pendant la marche.
+Attente animée et planche complète :
+- `pixelise_sheet.py <attente.png> --frames 1 --cell 64 --height 57 --outline 0.55 --palette-from <marche>.json --breath 0,0,1,1 --out ... --name T_Aren_Idle_64` : même palette que la marche ; le buste descend d'1 px ;
+- `compose_sheet.py --cell 64 --out .../T_Aren_Hero_64.png <marche>.png <attente>.png` : rangée 0 = marche, rangée 1 = attente ;
+- en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture, et l'attente animée est jouée si la rangée 1 existe.

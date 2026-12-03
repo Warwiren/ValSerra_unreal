@@ -45,8 +45,11 @@ namespace VSSpriteLibrary
 	 * Essai d'une planche de héros locale (non publiée), choisie en ligne de commande :
 	 *   -VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_48 -VSHeroCell=48 -VSHeroFrames=8
 	 *   [-VSHeroPixelCm=4] [-VSHeroFps=12] [-VSHeroIdleFrame=2]
-	 * Planche d'une seule rangée (marche de profil, sortie de Tools/pixelise) : toutes les
-	 * directions utilisent le profil, l'attente est une image fixe. Renvoie false sans option.
+	 *   [-VSHeroIdleRow=1] [-VSHeroIdleFrames=4] [-VSHeroIdleFps=4]
+	 * Planche de Tools/pixelise : rangée 0 = marche de profil ; rangée 1 = attente animée si la
+	 * planche en a une (compose_sheet.py), sinon image fixe de la marche. Toutes les directions
+	 * utilisent le profil. Colonnes et rangées sont déduites de la taille de la texture.
+	 * Renvoie false sans option.
 	 */
 	VALSERRAHD2D_API bool ApplyHeroSheetOverride(UVSSpriteComponent* Sprite);
 }
