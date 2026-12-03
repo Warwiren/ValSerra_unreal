@@ -381,3 +381,49 @@ Les planches d'exploration se régénèrent à l'identique.
 **Point faible connu :** la frappe se lit comme une estocade vers l'avant et le bas. Aucune image intermédiaire entre l'épée armée au-dessus de la tête et la frappe.
 
 **Validé par le créateur** (3 décembre 2026) : garde et attaque gardées telles quelles, sans image intermédiaire. Reste du lot 5 : coup reçu (5C), parade (5D), victoire (5E), K.O. (5F).
+
+## 21. Lot 5, suite : coup reçu, parade, victoire, K.O. et attaque v2 (3 décembre 2026)
+
+**Sources** (`lot5_combat/`, copies des images du fil, comme au § 20) :
+- `Aren_combat_attaque_v2.png` : grille 4 × 2 avec référence ;
+- `Aren_combat_attaque_v3.png` : écartée, sans image entre l'armé et la frappe ;
+- `Aren_combat_coup.png`, `_parade.png`, `_victoire.png`, `_ko.png` : une seule rangée, sans grille 4 × 2 ni image de référence debout.
+
+**Échelle sans image de référence** (vérifié hors moteur) :
+- la pose poings serrés mesure 0,916 fois la hauteur debout (mesuré sur l'attaque v2), soit 52,2 px ;
+- le recul du K.O. est calé sur celui du coup reçu ;
+- largeur de tête égale à 1 px près sur toutes les planches.
+
+**Outil :** ancrage par les pieds (`--anchor feet --feet-x 45.5`). L'ancrage par la tête coupait la seconde image de la parade.
+
+**Écarts au brief** (ChatGPT n'a pas suivi le texte) :
+- coup reçu, victoire et K.O. sont dessinés **épée au fourreau, poings serrés** ;
+- au combat, Aren a l'épée en main : **l'épée disparaît pendant le coup reçu**, puis revient ;
+- c'est acceptable pour la victoire et le K.O., à juger par le créateur.
+
+**Planche de combat** `T_Aren_Battle_96` (8 × 8 cases de 96 px) :
+
+| Rangée | Contenu | Images de planche | Animation |
+|---|---|---|---|
+| 0 | garde de combat | 0-3 | `idle_side` |
+| 1 | attaque v1 (validée) | 8-13 | `attack_side`, 10 images/s |
+| 2 | marche de profil | 16-23 | `walk_side`, `dash_side` |
+| 3 | coup reçu (pose, recul, reprise) | 24-26 | `hurt_side` : 25-26, 6 images/s, tenu |
+| 4 | parade (mise en garde, blocage) | 32-33 | `guard_side` : 6 images/s, tenu ; à l'impact, le blocage est gardé |
+| 5 | victoire | 40-43 | `victory` : 3,5 images/s, tenu |
+| 6 | K.O. | 48-50 | `ko` : 4 images/s, tenu |
+| 7 | attaque v2 (essai) | 56-61 | `attack_side` avec `-VSHeroAttack=v2`, 14 images/s |
+
+**Vérifié dans Unreal** (deux démos complètes PASS, 8/8 tests) :
+- attaque v1 : images 8 à 13, la frappe (11) à 0,30 s ;
+- attaque v2 : images 56 à 61, la lame horizontale (60) à 0,30 s ;
+- victoire : images 40, 41, 42, 43 ;
+- K.O. (défaite forcée) : images 48, 49, 50 ;
+- parade : blocage tenu après l'impact ;
+- coup reçu : reprise visible après l'impact, épée absente.
+
+Captures : `Saved/ValSerra/SpriteTest/Lot5/jeu_montage.png`, avec les dossiers `jeu_v1` et `jeu_v2_ko`.
+
+**À décider par le créateur :**
+- attaque v1 ou v2 : la v1 reste celle du jeu ;
+- coup reçu à refaire épée en main, ou à garder.

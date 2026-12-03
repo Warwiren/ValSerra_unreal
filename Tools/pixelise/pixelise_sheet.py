@@ -59,6 +59,32 @@ def head_center_x(mask: np.ndarray, box) -> float:
     return float(x0 + xs.mean())
 
 
+def feet_center_x(mask: np.ndarray, box) -> float:
+    """Milieu des pieds : bande du bas du personnage (6 % de sa hauteur), du pied arrière au pied avant."""
+    x0, y0, x1, y1 = box
+    band = mask[max(y0, y1 - max(3, int((y1 - y0) * 0.06))):y1 + 1, x0:x1 + 1]
+    xs = np.nonzero(band)[1]
+    return float(x0 + (xs.min() + xs.max()) / 2)
+
+
+def feet_anchors(mask: np.ndarray, boxes, ref: int, scale: float, pivot_x: float,
+                 feet_x: float | None) -> list[tuple[float, float]]:
+    """Ancrage par les pieds (planches d'une rangée où ChatGPT ne place pas les personnages au même endroit de
+    leur case) : les pieds restent immobiles d'une image à l'autre. Par défaut l'image de référence garde la place
+    qu'elle aurait avec l'ancrage par la tête ; --feet-x place le milieu des pieds à une colonne donnée de la case,
+    pour aligner plusieurs planches. Sol commun aux personnages d'une même rangée (le plus bas des pieds)."""
+    fx = [feet_center_x(mask, b) for b in boxes]
+    if feet_x is None:
+        offset = head_center_x(mask, boxes[ref]) - fx[ref]
+    else:
+        offset = (pivot_x - feet_x) * scale
+    out = []
+    for b, f in zip(boxes, fx):
+        ground = max(o[3] + 1 for o in boxes if o[1] <= b[3] and b[1] <= o[3])
+        out.append((f + offset, ground))
+    return out
+
+
 def luma(rgb: np.ndarray) -> np.ndarray:
     return rgb[..., 0] * 0.299 + rgb[..., 1] * 0.587 + rgb[..., 2] * 0.114
 
@@ -205,13 +231,19 @@ def main() -> None:
     ap.add_argument('input')
     ap.add_argument('--frames', type=int, required=True, help='nombre de personnages dans la planche source')
     ap.add_argument('--cell', type=int, default=48, help='taille de la cellule carrée (px)')
-    ap.add_argument('--height', type=int, default=44, help='hauteur du plus grand personnage (px)')
+    ap.add_argument('--height', type=float, default=44, help="hauteur du plus grand personnage, ou de l'image de référence (px)")
     ap.add_argument('--pivot-y', type=int, default=None, help='ligne des pieds dans la cellule (défaut : cell - 3)')
     ap.add_argument('--ref-frame', type=int, default=0,
                     help="image de référence (1 = première) : sa hauteur fixe l'échelle (défaut : la plus grande image)")
     ap.add_argument('--drop-ref', action='store_true', help="retire l'image de référence de la planche produite")
+    ap.add_argument('--keep', default=None,
+                    help='images gardées, numérotées depuis 1 dans la planche source, ex. « 3-8 » ou « 2,3 » (remplace --drop-ref)')
     ap.add_argument('--grid', default=None,
                     help='grille de la planche source, ex. « 4x2 » : ancrage par case (pied planté immobile) au lieu de la tête')
+    ap.add_argument('--anchor', choices=['head', 'feet'], default='head',
+                    help="sans --grid : axe de chaque image, centre de la tête (défaut) ou milieu des pieds (pieds immobiles)")
+    ap.add_argument('--feet-x', type=float, default=None,
+                    help='avec --anchor feet : colonne du milieu des pieds dans la case produite (aligne plusieurs planches)')
     ap.add_argument('--colors', type=int, default=32)
     ap.add_argument('--palette-from', default=None,
                     help="JSON d'une autre planche : réutilise sa palette (cohérence entre animations)")
@@ -242,6 +274,8 @@ def main() -> None:
 
     if a.grid:
         anchors = grid_anchors(mask, boxes, a.grid, ref)
+    elif a.anchor == 'feet':
+        anchors = feet_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x)
     else:
         anchors = [(head_center_x(mask, b), b[3] + 1) for b in boxes]
     def own_mask(b):
@@ -265,7 +299,13 @@ def main() -> None:
     sheet[~opaque] = 0
 
     cells = [sheet[:, i * a.cell:(i + 1) * a.cell] for i in range(a.frames)]
-    if a.drop_ref and a.ref_frame > 0:
+    if a.keep:
+        keep = []
+        for part in a.keep.split(','):
+            lo, _, hi = part.partition('-')
+            keep += list(range(int(lo), int(hi or lo) + 1))
+        cells = [cells[i - 1] for i in keep]
+    elif a.drop_ref and a.ref_frame > 0:
         del cells[ref]
     pattern = None
     if a.breath:
@@ -300,7 +340,8 @@ def main() -> None:
         'character_height_px': a.height, 'scale_source_px_per_px': round(scale, 3),
         'colors': int(len(pal)), 'source_heights': heights, 'outline': a.outline,
         'line_tint': a.line_tint, 'dark_share': a.dark_share,
-        'ref_frame': a.ref_frame or None, 'drop_ref': a.drop_ref, 'grid': a.grid,
+        'ref_frame': a.ref_frame or None, 'drop_ref': a.drop_ref, 'grid': a.grid, 'keep': a.keep,
+        'anchor': a.anchor if not a.grid else None, 'feet_x': a.feet_x,
         'breath': pattern, 'breath_split': a.breath_split if pattern else None,
         'palette': [[int(round(c)) for c in col] for col in pal],
     }

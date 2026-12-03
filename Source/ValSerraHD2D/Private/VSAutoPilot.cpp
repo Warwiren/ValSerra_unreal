@@ -222,20 +222,20 @@ void AVSPlayerController::TickAutoPilot()
 			break;
 		case VSLogic::EBattlePhase::HeroStrike:
 		{
-			// Premier tour : une capture toutes les 0,1 s pendant la frappe (animation d'attaque image par image).
-			// Chaque capture fige le jeu un instant : la frappe est jouée au ralenti (x0,2) pour n'en manquer aucune image.
-			// Bits 0-7 : prochaine capture de la série ; bit 8 : capture de l'impact faite.
+			// Premier tour : une capture toutes les 0,05 s pendant la frappe (animation d'attaque image par image,
+			// jusqu'à 14 images/s). Chaque capture fige le jeu un instant : la frappe est jouée au ralenti (x0,2)
+			// pour n'en manquer aucune image. Bits 0-7 : prochaine capture de la série ; bit 8 : capture de l'impact faite.
 			const int32 K = AutoStep & 0xFF;
-			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && K <= 6) ? 0.2f : 1.f);
-			if (AutoTurn == 1 && K <= 6 && PT >= K * 0.1f)
+			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && K <= 12) ? 0.2f : 1.f);
+			if (AutoTurn == 1 && K <= 12 && PT >= K * 0.05f)
 			{
 				AVSBattleCombatant* H = Dir->GetHero();
 				AutoLog(FString::Printf(TEXT("frappe t=%.2f s : anim=%s, image de planche %d"), PT,
 					H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
 					H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
-				if (K != 3) // à 0,3 s : capture de l'impact ci-dessous (une seule capture par image)
+				if (K != 6) // à 0,3 s : capture de l'impact ci-dessous (une seule capture par image)
 				{
-					AutoShot(FString::Printf(TEXT("battle_03_strike_t%02d"), K));
+					AutoShot(FString::Printf(TEXT("battle_03_strike_%03dms"), K * 50));
 				}
 				AutoStep = (AutoStep & ~0xFF) | (K + 1);
 			}
@@ -255,24 +255,52 @@ void AVSPlayerController::TickAutoPilot()
 				AutoShot(FString::Printf(TEXT("battle_04_enemy_impact_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
 				AutoStep = 1;
 			}
-			break;
-		case VSLogic::EBattlePhase::Victory:
-			if (AutoStep == 0 && PT > 1.0f)
+			else if (AutoStep == 1 && PT >= L.GetTuning().HitMoment + 0.3f && AutoTurn <= 2)
 			{
-				AutoShot(TEXT("battle_05_victory"));
-				AutoStep = 1;
-			}
-			else if (AutoStep == 1 && PT > 1.8f)
-			{
-				AutoLog(TEXT("victoire : retour à l'exploration"));
-				OnConfirm();
+				// Suite du coup reçu (reprise) ou de la parade (blocage tenu).
+				AutoShot(FString::Printf(TEXT("battle_04_enemy_after_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
 				AutoStep = 2;
 			}
 			break;
+		case VSLogic::EBattlePhase::Victory:
 		case VSLogic::EBattlePhase::Defeat:
-			AutoLog(TEXT("ÉCHEC : défaite inattendue"));
-			AutoFinish(false);
+		{
+			// Série de captures de l'animation de fin (victoire, ou K.O. si -VSBattleHeroHP force la défaite),
+			// au ralenti comme la frappe, puis la pose tenue à 1,2 s.
+			const bool bWin = Phase == VSLogic::EBattlePhase::Victory;
+			if (!bWin && !FCString::Strifind(FCommandLine::Get(), TEXT("VSBattleHeroHP=")))
+			{
+				AutoLog(TEXT("ÉCHEC : défaite inattendue"));
+				AutoFinish(false);
+				break;
+			}
+			static const float Times[] = {0.1f, 0.4f, 0.7f, 1.2f};
+			UGameplayStatics::SetGlobalTimeDilation(this, AutoStep < 4 ? 0.25f : 1.f);
+			if (AutoStep < 4 && PT >= Times[AutoStep])
+			{
+				AVSBattleCombatant* H = Dir->GetHero();
+				AutoLog(FString::Printf(TEXT("%s t=%.2f s : anim=%s, image de planche %d"), bWin ? TEXT("victoire") : TEXT("K.O."), PT,
+					H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+					H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
+				AutoShot(FString::Printf(TEXT("battle_05_%s_%04dms"), bWin ? TEXT("victory") : TEXT("ko"), FMath::RoundToInt(Times[AutoStep] * 1000.f)));
+				++AutoStep;
+			}
+			else if (AutoStep == 4 && PT > 1.8f)
+			{
+				if (bWin)
+				{
+					AutoLog(TEXT("victoire : retour à l'exploration"));
+					OnConfirm();
+				}
+				else
+				{
+					AutoLog(TEXT("défaite forcée (-VSBattleHeroHP) : K.O. capturé"));
+					AutoFinish(true);
+				}
+				AutoStep = 5;
+			}
 			break;
+		}
 		default:
 			break;
 		}

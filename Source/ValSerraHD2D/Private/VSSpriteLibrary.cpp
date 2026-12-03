@@ -199,26 +199,38 @@ namespace VSSpriteLibrary
 			return false;
 		}
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroBattleSheet));
+		// Planche composée (ArtSource/.../lot5_combat/pixel/T_Aren_Battle_96.json) : 0 garde, 1 attaque, 2 marche,
+		// 3 coup reçu, 4 parade, 5 victoire, 6 K.O., 7 attaque (variante v2).
 		Sprite->Columns = 8;
-		Sprite->Rows = 3;
+		Sprite->Rows = 8;
 		Sprite->FramePixels = FIntPoint(96, 96);
 		Sprite->PivotPixels = FVector2D(48.f, 93.f);
 		Sprite->PixelSizeCm = 3.f;
 		Sprite->DefaultAnimation = TEXT("idle_side");
 
+		// Essai de la variante d'attaque : -VSHeroAttack=v2.
+		FString AttackVariant;
+		FParse::Value(FCommandLine::Get(), TEXT("VSHeroAttack="), AttackVariant);
+		const bool bAttackV2 = AttackVariant.Equals(TEXT("v2"), ESearchCase::IgnoreCase);
+
 		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
 		A.Reset();
 		A.Add(TEXT("idle_side"), FVSSpriteAnimDef(0, 0, 4, 4.f, true));
-		// 10 images/s : la frappe (image 4) s'affiche à 0,30 s, l'instant de l'impact (HitMoment).
-		A.Add(TEXT("attack_side"), FVSSpriteAnimDef(1, 0, 6, 10.f, false));
+		// La frappe doit s'afficher à 0,30 s, l'instant de l'impact (HitMoment) :
+		// v1, image 4 (index 3) à 10 images/s ; v2, image 5 (index 4, lame horizontale) à 14 images/s.
+		A.Add(TEXT("attack_side"), bAttackV2 ? FVSSpriteAnimDef(7, 0, 6, 14.f, false) : FVSSpriteAnimDef(1, 0, 6, 10.f, false));
 		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(2, 0, 8, 12.f, true));
 		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(2, 0, 8, 19.f, true));
-		// Coup reçu, parade, victoire, K.O. : suite du lot 5 ; la garde de combat les remplace en attendant.
-		for (const TCHAR* Name : {TEXT("hurt_side"), TEXT("guard_side"), TEXT("victory"), TEXT("ko")})
-		{
-			A.Add(Name, FVSSpriteAnimDef(0, 0, 4, 4.f, true));
-		}
-		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s"), VSAssetPaths::HeroBattleSheet);
+		// Coup reçu : recul puis reprise (l'image 1 de la planche, pose de départ, n'est pas jouée).
+		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 1, 2, 6.f, false));
+		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
+		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(4, 0, 2, 6.f, false));
+		// Victoire : poing levé puis pose calme, tenue.
+		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 4, 3.5f, false));
+		// K.O. : chancelle, à genoux, au sol (tenu).
+		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 0, 3, 4.f, false));
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), VSAssetPaths::HeroBattleSheet,
+			bAttackV2 ? TEXT("v2") : TEXT("v1"));
 		return true;
 	}
 

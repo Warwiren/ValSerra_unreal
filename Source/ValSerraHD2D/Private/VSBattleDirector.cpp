@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
 
 using namespace VSLogic;
 
@@ -77,7 +78,10 @@ void AVSBattleDirector::BeginPlay()
 		UE_LOG(LogValSerra, Error, TEXT("AVSBattleDirector : héros ou ennemi introuvable dans le niveau."));
 	}
 
-	Logic = FBattleLogic(FBattleTuning(), Hero ? Hero->MaxHP : 100, Enemy ? Enemy->MaxHP : 100);
+	// Essai de la défaite (animation de K.O.) : -VSBattleHeroHP=1.
+	int32 HeroHP = Hero ? Hero->MaxHP : 100;
+	FParse::Value(FCommandLine::Get(), TEXT("VSBattleHeroHP="), HeroHP);
+	Logic = FBattleLogic(FBattleTuning(), FMath::Max(1, HeroHP), Enemy ? Enemy->MaxHP : 100);
 	LastRealTime = GetWorld()->GetRealTimeSeconds();
 	OnPhaseEntered(Logic.GetPhase());
 	UpdateCamera(0.f);
@@ -225,7 +229,8 @@ void AVSBattleDirector::HandleEvents(uint32 Events)
 		SpawnImpact(TEXT("claw"), P, FLinearColor(0.75f, 1.f, 0.55f), 1.8f, ImpactLightCandelas * 0.6f);
 		Hero->Flash(bGuard ? FLinearColor(0.6f, 0.8f, 1.f) : FLinearColor(1.f, 0.35f, 0.3f), 0.85f);
 		Hero->AddKnockback(Dir * (bGuard ? 350.f : 700.f));
-		Hero->PlayAnim(bGuard ? TEXT("guard_side") : TEXT("hurt_side"), true);
+		// En parade, le blocage déjà en place est tenu (pas de retour à la mise en garde).
+		Hero->PlayAnim(bGuard ? TEXT("guard_side") : TEXT("hurt_side"), !bGuard);
 		Popups.Add({Hero->GetHitPoint() + FVector(0.f, 0.f, 60.f), Logic.GetLastDamage(), 0.f, true});
 		StartHitStop(HitStopSeconds * 0.8f);
 		AddShake(bGuard ? 0.4f : 0.8f);
