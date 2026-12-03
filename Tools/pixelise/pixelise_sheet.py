@@ -137,6 +137,30 @@ def add_outline(sheet: np.ndarray, factor: float) -> np.ndarray:
     return out
 
 
+def tint_edge_line(sheet: np.ndarray, factor: float, dark_luma: float, radius: int = 3) -> np.ndarray:
+    """Trait du bord teinté (« sel-out ») : les pixels sombres du trait source situés au bord de la
+    silhouette (voisins transparents) prennent la couleur claire la plus proche vers l'intérieur,
+    multipliée par `factor`. Le bord reste d'1 px et lisible, mais coloré au lieu de noir."""
+    op = sheet[..., 3] > 0
+    lum = luma(sheet[..., :3].astype(np.float32))
+    light = op & (lum >= dark_luma)
+    trans = np.zeros(op.shape, bool)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        trans |= np.roll(~op, (dy, dx), axis=(0, 1))
+    edge = op & trans & (lum < dark_luma)
+    out = sheet.copy()
+    h, w = op.shape
+    for y, x in zip(*np.nonzero(edge)):
+        for r in range(1, radius + 1):
+            y0, y1, x0, x1 = max(y - r, 0), min(y + r + 1, h), max(x - r, 0), min(x + r + 1, w)
+            m = light[y0:y1, x0:x1]
+            if m.any():
+                col = sheet[y0:y1, x0:x1, :3][m].astype(np.float32).mean(0)
+                out[y, x, :3] = np.clip(col * factor, 0, 255).astype(np.uint8)
+                break
+    return out
+
+
 def breath_frames(frame: np.ndarray, pivot_y: int, height: int, split: float, pattern: list[int]) -> list[np.ndarray]:
     """Respiration d'attente : le haut du corps (au-dessus de `split` x hauteur, mesuré depuis les pieds)
     descend de `pattern[i]` pixels ; les jambes ne bougent pas. Technique classique du pixel art."""
@@ -165,6 +189,8 @@ def main() -> None:
     ap.add_argument('--dark-share', type=float, default=0.3)
     ap.add_argument('--outline', type=float, default=0.0,
                     help='contour extérieur de 1 px, couleur des voisins assombrie (0 = aucun, 0.3 = contour sombre teinté)')
+    ap.add_argument('--line-tint', type=float, default=0.0,
+                    help='teinte le trait sombre du bord (couleur intérieure voisine x facteur, ex. 0.45) ; 0 = trait source inchangé')
     ap.add_argument('--breath', default=None,
                     help='respiration générée depuis une seule image : décalages du buste, ex. « 0,0,1,1 »')
     ap.add_argument('--breath-split', type=float, default=0.5,
@@ -204,6 +230,8 @@ def main() -> None:
             raise SystemExit('--breath attend une seule image source (--frames 1)')
         pattern = [int(v) for v in a.breath.split(',')]
         cells = breath_frames(cells[0], pivot_y, a.height, a.breath_split, pattern)
+    if a.line_tint > 0:
+        cells = [tint_edge_line(c, a.line_tint, a.dark_luma) for c in cells]
     if a.outline > 0:
         cells = [add_outline(c, a.outline) for c in cells]
     sheet = np.concatenate(cells, axis=1)
@@ -228,6 +256,7 @@ def main() -> None:
         'source': os.path.basename(a.input), 'frames': n_out, 'cell': a.cell, 'pivot': [pivot_x, pivot_y],
         'character_height_px': a.height, 'scale_source_px_per_px': round(scale, 3),
         'colors': int(len(pal)), 'source_heights': heights, 'outline': a.outline,
+        'line_tint': a.line_tint, 'dark_share': a.dark_share,
         'breath': pattern, 'breath_split': a.breath_split if pattern else None,
         'palette': [[int(round(c)) for c in col] for col in pal],
     }

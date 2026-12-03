@@ -319,3 +319,22 @@ Non-régression : 8/8 tests, démo complète avec combat PASS.
 Le combat sort des essais de routine : `AutoPlay.bat` joue l'essai d'Aren dans le village, `AutoPlay.bat demo` la démo complète.
 
 **Vérifié dans Unreal** : essai d'Aren dans le village PASS (attente de face, image 26 ; marche de dos, image 35) ; démo complète avec combat PASS, captures du combat regardées ; 8/8 tests ; validation 140/140.
+## 19. Essai d'un bord plus fin (3 décembre 2026)
+
+Remarque du créateur : la bordure noire est trop épaisse. **Vérifié hors moteur** : le bord de la planche faisait 2 px presque noirs (luminance moyenne 7 puis 17 sur 255), parce que le contour ajouté (`--outline 0.55`) assombrit les pixels voisins, qui sont déjà le trait noir de l'illustration. Le « contour sélectif » ne pouvait donc pas être coloré.
+
+Variantes (dossier local `pixel/essais_contour/`, toutes les rangées, même palette) :
+
+| Variante | Réglage | Bord |
+|---|---|---|
+| A, actuelle | `--outline 0.55` | 2 px noirs |
+| B | aucun contour ajouté | 1 px, trait noir de l'illustration |
+| C | `--line-tint 0.45` (nouvelle option) | 1 px, trait du bord teinté par la couleur voisine |
+| D | C + `--dark-share 0.5` | traits intérieurs amincis aussi : yeux et visage perdus, écartée |
+
+La variante A régénérée est identique octet pour octet à la planche en jeu : le procédé est reproductible.
+
+**Vérifié dans Unreal** (village, pilote automatique en mode sprite, PASS pour A, B et C ; comparaison `Saved/ValSerra/SpriteTest/Contour/comparaison_en_jeu.png`) :
+- B divise l'épaisseur du noir par deux et garde un dessin net ;
+- C est plus doux mais se fond davantage dans l'herbe ;
+- sous la lanterne jaune du village, B et C perdent en lisibilité : la surexposition de la scène pèse plus que le contour. Choix à confirmer par le créateur, et à revoir une fois la scène étalonnée.
