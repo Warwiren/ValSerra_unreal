@@ -64,9 +64,11 @@ def luma(rgb: np.ndarray) -> np.ndarray:
 
 
 def reduce_frame(rgba: np.ndarray, mask: np.ndarray, box, anchor_x: float, scale: float,
-                 cell: int, pivot_x: float, pivot_y: int, dark_luma: float, dark_share: float) -> np.ndarray:
+                 cell: int, pivot_x: float, pivot_y: int, dark_luma: float, dark_share: float,
+                 feet: float | None = None) -> np.ndarray:
     out = np.zeros((cell, cell, 4), np.uint8)
-    feet = box[3] + 1  # bord inférieur exclusif du personnage
+    if feet is None:
+        feet = box[3] + 1  # bord inférieur exclusif du personnage
     h, w = mask.shape
     for oy in range(cell):
         sy0 = feet - (pivot_y - oy) * scale
@@ -94,6 +96,24 @@ def reduce_frame(rgba: np.ndarray, mask: np.ndarray, box, anchor_x: float, scale
             out[oy, ox, :3] = pick.astype(np.uint8)
             out[oy, ox, 3] = 255
     return out
+
+
+def grid_anchors(mask: np.ndarray, boxes, grid: str, ref: int) -> list[tuple[float, float]]:
+    """Ancrage par case de la grille source (poses de combat) : chaque image garde, dans sa case,
+    la position horizontale de la tête et la ligne des pieds de l'image de référence. Un pied planté
+    reste ainsi immobile pendant une fente, et un personnage couché garde le niveau du sol."""
+    cols, rows = (int(v) for v in grid.lower().split('x'))
+    h, w = mask.shape
+    cw, ch = w / cols, h / rows
+
+    def cell_of(b):
+        return int(((b[0] + b[2]) / 2) // cw), int(((b[1] + b[3]) / 2) // ch)
+
+    r = boxes[ref]
+    rc, rr = cell_of(r)
+    dx = head_center_x(mask, r) - rc * cw
+    dy = (r[3] + 1) - rr * ch
+    return [(c * cw + dx, rw * ch + dy) for c, rw in (cell_of(b) for b in boxes)]
 
 
 def kmeans_palette(colors: np.ndarray, k: int, iters: int = 30, seed: int = 7) -> np.ndarray:
@@ -182,6 +202,11 @@ def main() -> None:
     ap.add_argument('--cell', type=int, default=48, help='taille de la cellule carrée (px)')
     ap.add_argument('--height', type=int, default=44, help='hauteur du plus grand personnage (px)')
     ap.add_argument('--pivot-y', type=int, default=None, help='ligne des pieds dans la cellule (défaut : cell - 3)')
+    ap.add_argument('--ref-frame', type=int, default=0,
+                    help="image de référence (1 = première) : sa hauteur fixe l'échelle (défaut : la plus grande image)")
+    ap.add_argument('--drop-ref', action='store_true', help="retire l'image de référence de la planche produite")
+    ap.add_argument('--grid', default=None,
+                    help='grille de la planche source, ex. « 4x2 » : ancrage par case (pied planté immobile) au lieu de la tête')
     ap.add_argument('--colors', type=int, default=32)
     ap.add_argument('--palette-from', default=None,
                     help="JSON d'une autre planche : réutilise sa palette (cohérence entre animations)")
@@ -205,12 +230,17 @@ def main() -> None:
     mask = rgba[..., 3] > 128
     boxes = find_frames(mask, a.frames)
     heights = [int(b[3] - b[1] + 1) for b in boxes]
-    scale = max(heights) / a.height
+    ref = a.ref_frame - 1 if a.ref_frame > 0 else int(np.argmax(heights))
+    scale = heights[ref] / a.height
     pivot_y = a.pivot_y if a.pivot_y is not None else a.cell - 3
     pivot_x = a.cell / 2
 
-    frames = [reduce_frame(rgba, mask, b, head_center_x(mask, b), scale, a.cell, pivot_x, pivot_y,
-                           a.dark_luma, a.dark_share) for b in boxes]
+    if a.grid:
+        anchors = grid_anchors(mask, boxes, a.grid, ref)
+    else:
+        anchors = [(head_center_x(mask, b), b[3] + 1) for b in boxes]
+    frames = [reduce_frame(rgba, mask, b, ax, scale, a.cell, pivot_x, pivot_y, a.dark_luma, a.dark_share, feet=fy)
+              for b, (ax, fy) in zip(boxes, anchors)]
     sheet = np.concatenate(frames, axis=1)
     opaque = sheet[..., 3] > 0
     if a.palette_from:
@@ -224,10 +254,12 @@ def main() -> None:
     sheet[~opaque] = 0
 
     cells = [sheet[:, i * a.cell:(i + 1) * a.cell] for i in range(a.frames)]
+    if a.drop_ref and a.ref_frame > 0:
+        del cells[ref]
     pattern = None
     if a.breath:
-        if a.frames != 1:
-            raise SystemExit('--breath attend une seule image source (--frames 1)')
+        if len(cells) != 1:
+            raise SystemExit('--breath attend une seule image (--frames 1, ou --frames 2 --ref-frame 1 --drop-ref)')
         pattern = [int(v) for v in a.breath.split(',')]
         cells = breath_frames(cells[0], pivot_y, a.height, a.breath_split, pattern)
     if a.line_tint > 0:
@@ -257,6 +289,7 @@ def main() -> None:
         'character_height_px': a.height, 'scale_source_px_per_px': round(scale, 3),
         'colors': int(len(pal)), 'source_heights': heights, 'outline': a.outline,
         'line_tint': a.line_tint, 'dark_share': a.dark_share,
+        'ref_frame': a.ref_frame or None, 'drop_ref': a.drop_ref, 'grid': a.grid,
         'breath': pattern, 'breath_split': a.breath_split if pattern else None,
         'palette': [[int(round(c)) for c in col] for col in pal],
     }

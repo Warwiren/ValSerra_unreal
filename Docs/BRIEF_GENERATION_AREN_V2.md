@@ -166,14 +166,76 @@ Même chose pour le dos (`BACK view`).
 
 ## Lot 5 : sprites de combat (profil droit)
 
-Même prompt que le lot 4. Remplacer l'animation et le nombre d'images, en gardant la grille 4×2 et en laissant les cases vides au besoin :
-- `BATTLE IDLE` 8 ;
-- `DASH FORWARD` 4 ;
-- `SWORD ATTACK` 6, avec la frappe au milieu ;
-- `HIT REACTION` 3 ;
-- `GUARD` 2 ;
-- `VICTORY` 4 ;
-- `KNOCKED OUT` 4.
+**À joindre à chaque demande :**
+- la planche de marche de profil validée ;
+- l'image d'attente de profil ;
+- l'illustration maîtresse.
+
+**Une animation par demande**, dans l'ordre ci-dessous. Toutes les demandes suivent le même format :
+
+- **Grille 4 × 2 de cases égales.** L'**image 1** est toujours Aren debout, au repos, exactement comme l'attente d'exploration jointe. Elle sert de **référence de taille** : l'outil s'en sert pour garder Aren à la même échelle qu'en exploration, puis la retire.
+- **Aren plus petit dans sa case** (environ 60 % de la hauteur), pour laisser de la place à l'épée et aux bras levés.
+- **Pied arrière planté :** le pied arrière ne bouge pas d'une image à l'autre, sur la même ligne de sol. L'outil aligne les images sur la grille : si le pied reste en place, Aren ne glisse pas pendant la frappe.
+- **Aucun effet dessiné** (traînée d'épée, étincelles, poussière, traits de vitesse) : Unreal les ajoute, avec la lumière de l'impact.
+- Aren regarde **vers la droite**. En combat, le jeu le retourne pour qu'il fasse face à l'ennemi.
+
+Texte commun, à coller au début de chaque demande :
+
+```
+HD-2D pixel-art sprite sheet of the SAME Aren (attached), RIGHT PROFILE view (facing right), BATTLE animation.
+Same pixel-art style, colors, outline and proportions as the attached exploration sprites. No blue.
+Landscape 1536x1024, a 4x2 grid of 8 equal cells, read left to right then top to bottom. Every frame at the same
+scale; the character is about 60% of the cell height, leaving room for the sword. Feet on the same ground line in
+every cell, and his BACK foot stays planted at exactly the same spot in every cell.
+Frame 1 is a SIZE REFERENCE only: Aren standing relaxed, sword sheathed, exactly as the attached idle image.
+Sword drawn in the other frames. No slash trails, no sparks, no speed lines, no dust, no effects of any kind.
+Limbs on the far side are drawn darker. Real TRANSPARENT background, no checkerboard, no grid lines, no text.
+Unused cells stay empty.
+```
+
+Puis ajouter **une** des lignes suivantes, une demande à la fois :
+
+```
+Image 5A — BATTLE STANCE. Frame 2: ready stance, sword drawn and held in front, knees slightly bent,
+weight on both feet, determined look. Frames 3 to 8 empty.
+```
+(La respiration est générée par l'outil, comme pour l'attente d'exploration.)
+
+```
+Image 5B — SWORD ATTACK, frames 2 to 7. 2: ready stance. 3: wind-up, sword pulled back over the rear shoulder.
+4: front foot steps forward, body leaning in. 5: horizontal slash at full reach, arm extended, sword pointing forward.
+6: follow-through, sword low in front. 7: recovering toward the ready stance. Frame 8 empty.
+```
+
+```
+Image 5C — HIT REACTION, frames 2 to 4. 2: recoil, head and torso thrown back, eyes shut. 3: stagger, front foot
+slides back. 4: recovering toward the ready stance. Frames 5 to 8 empty.
+```
+
+```
+Image 5D — GUARD, frames 2 and 3. 2: braced block, sword held across in front of the body, knees bent.
+3: same pose pushed back slightly by an impact. Frames 4 to 8 empty.
+```
+
+```
+Image 5E — VICTORY, frames 2 to 5. 2: sword swung upward. 3: sword raised high, confident smile.
+4: sheathing the sword. 5: relaxed proud pose, sword sheathed. Frames 6 to 8 empty.
+```
+
+```
+Image 5F — KNOCKED OUT, frames 2 to 4. 2: knees buckle. 3: kneeling, sword planted in the ground.
+4: lying face down on the same ground line. Frames 5 to 8 empty.
+```
+
+**Élan vers l'ennemi :** la marche de profil accélérée suffit pour l'instant, rien à générer.
+
+Rangement : `ArtSource/Characters/Aren/v2/lot5_combat/Aren_combat_<garde|attaque|coup|parade|victoire|ko>.png`.
+
+**À vérifier sur chaque planche avant de l'envoyer :**
+- pied arrière immobile ;
+- épée entièrement dans la case ;
+- pas d'effet dessiné ;
+- fond vraiment transparent.
 
 ---
 

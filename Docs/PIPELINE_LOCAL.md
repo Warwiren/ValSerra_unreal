@@ -100,6 +100,12 @@ Premier audit (28 novembre 2026) : 8 packs, 937 assets, **0 échec de chargement
 Attente animée et planche complète :
 - `pixelise_sheet.py <attente.png> --frames 1 --cell 64 --height 57 --palette-from <marche>.json --breath 0,0,1,1 --out ... --name T_Aren_Idle_64` : même palette que la marche ; le buste descend d'1 px ;
 - `compose_sheet.py --cell 64 --out .../T_Aren_Hero_64.png <marche profil> <attente profil> <marche face> <attente face> <marche dos> <attente dos>` : rangées 0-1 = profil, 2-3 = face, 4-5 = dos (marche puis attente). Avec deux rangées seulement, toutes les directions utilisent le profil ;
+
+Poses de combat (lot 5 : brief dans `Docs/BRIEF_GENERATION_AREN_V2.md`), cases de 96 px à la même échelle (3 cm par pixel) :
+- `pixelise_sheet.py <planche.png> --frames N --cell 96 --height 57 --ref-frame 1 --drop-ref --grid 4x2 --palette-from <marche profil>.json --out ... --name ...` ;
+- `--ref-frame 1` : l'image 1 (Aren debout, comme en exploration) fixe l'échelle ; elle est retirée par `--drop-ref` ;
+- `--grid 4x2` : ancrage par case de la grille source au lieu de la tête. Le pied planté reste immobile pendant une fente, et un personnage couché garde le niveau du sol. **Vérifié hors moteur** sur la marche de profil : tête à 1 px près, pieds sur la même ligne ;
+- garde de combat : `--frames 2 --ref-frame 1 --drop-ref --breath 0,0,1,1` (respiration générée).
 - en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture : l'attente animée est jouée si la rangée 1 existe, les vues de face et de dos si la planche a six rangées ;
 - essai : `set VS_EXTRA_ARGS=...` puis `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest sprite` : captures en marche et à l'arrêt dans les quatre directions, avec l'animation et l'image de planche notées dans le rapport.
 
