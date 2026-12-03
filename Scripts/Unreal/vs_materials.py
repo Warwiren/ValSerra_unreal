@@ -194,6 +194,47 @@ def build_fx_material():
     _finish(m, 'M_VSFX')
 
 
+XRAY_OPACITY_HLSL = """
+// Héros caché par le décor : visible seulement là où la scène opaque est plus proche que le sprite.
+float hidden = step(SceneZ + Bias, PixelZ);
+return step(0.5, A) * hidden * saturate(Strength);
+"""
+
+
+def build_sprite_xray_material():
+    """M_VSSpriteXRay : double translucide du héros, sans test de profondeur, n'apparaissant
+    que derrière les objets qui le masquent (silhouette « à travers les murs »)."""
+    m = _new_material('M_VSSpriteXRay')
+    if m is None:
+        return
+    m.set_editor_property('blend_mode', unreal.BlendMode.BLEND_TRANSLUCENT)
+    m.set_editor_property('shading_model', unreal.MaterialShadingModel.MSM_UNLIT)
+    m.set_editor_property('two_sided', True)
+    m.set_editor_property('disable_depth_test', True)
+    m.set_editor_property('translucency_pass', unreal.MaterialTranslucencyPass.MTP_AFTER_DOF)
+    g = Graph(m)
+    uvn = _sheet_uv(g)
+    g.x += 350
+    tex = g.texture('SpriteSheet', _load_tex(SPRITES_PKG, 'T_Hero_Sheet'), 0, uvn)
+    tint = g.vector('Tint', (0.55, 0.62, 0.75, 1), 300)
+    strength = g.scalar('Opacity', 0.6, 380)
+    bias = g.scalar('XRayDepthBias', 25, 460)
+    for unused in ('FlashAmount', 'AmbientFloor', 'EmissiveBoost'):
+        g.scalar(unused, 0, 560)  # paramètres attendus par VSSpriteComponent (sans effet ici)
+    g.vector('FlashColor', (1, 1, 1, 1), 640)
+    scene_z = g.node(unreal.MaterialExpressionSceneDepth, 720)
+    pixel_z = g.node(unreal.MaterialExpressionPixelDepth, 800)
+    g.x += 350
+    emis = g.custom("return C * Tint;", unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                    [('C', (tex, 'RGB')), ('Tint', (tint, ''))], 0, 'XRayColor')
+    op = g.custom(XRAY_OPACITY_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+                  [('A', (tex, 'A')), ('Strength', (strength, '')), ('Bias', (bias, '')),
+                   ('SceneZ', (scene_z, '')), ('PixelZ', (pixel_z, ''))], 250, 'XRayOpacity')
+    MEL.connect_material_property(emis, '', MP.MP_EMISSIVE_COLOR)
+    MEL.connect_material_property(op, '', MP.MP_OPACITY)
+    _finish(m, 'M_VSSpriteXRay')
+
+
 def build_blob_material():
     m = _new_material('M_VSBlobShadow')
     if m is None:
@@ -302,6 +343,7 @@ def run(manifest):
     ensure_dir(MATERIALS_PKG)
     build_sprite_material()
     build_fx_material()
+    build_sprite_xray_material()
     build_blob_material()
     build_environment_material()
     build_foliage_material()

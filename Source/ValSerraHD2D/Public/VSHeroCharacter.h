@@ -27,8 +27,19 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "ValSerra")
 	TObjectPtr<UDecalComponent> BlobShadow;
 
+	/** Double translucide du sprite, visible seulement là où le décor cache le héros (M_VSSpriteXRay). */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "ValSerra")
+	TObjectPtr<UVSSpriteComponent> OcclusionGhost;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ValSerra")
 	bool bUseShadowProxy = false;
+
+	/** Affiche la silhouette du héros à travers les objets qui le masquent (-VSNoOcclusionGhost pour comparer). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ValSerra")
+	bool bShowOcclusionGhost = true;
+
+	UFUNCTION(BlueprintCallable, Category = "ValSerra")
+	void SetOcclusionGhostEnabled(bool bEnabled);
 
 	/** Vitesse en dessous de laquelle on joue l'attente. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "ValSerra")

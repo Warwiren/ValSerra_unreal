@@ -237,3 +237,13 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
     - **occultation** : maisons et charrettes cachent le héros, entièrement sur une partie de la marche vers la droite. Dans un décor dense, il faut estomper les objets qui le masquent, ou afficher sa silhouette à travers ;
     - **dominante jaune et surexposition** de l'éclairage de cette copie de niveau : l'étalonnage reste à régler.
 - Choix proposé : sprites en **64 px, pixels de 3 cm, avec contour**. Validation finale quand un décor au niveau visé existera.
+## 15. Contour allégé et héros caché par le décor (3 décembre 2026)
+
+- Contour ramené de 0,3 à **0,55** (`--outline 0.55`, planche `T_Aren_Walk_64_ContourLeger`) : la silhouette reste détachée, avec un bord moins noir.
+- **Fantôme d'occultation** (`OcclusionGhost` du héros, matériau `M_VSSpriteXRay`) : double translucide du sprite, teinte froide et atténuée, dessiné sans test de profondeur, mais seulement là où le décor est plus proche de la caméra que le héros. Il ne touche à aucun matériau du décor, et fonctionne donc avec n'importe quel pack. Désactivable avec `-VSNoOcclusionGhost`.
+- **Vérifié dans Unreal** (village du pack Fab, avec et sans fantôme) :
+  - à découvert, rien ne change ;
+  - derrière un toit ou une charrette, Aren reste visible en bleu-gris translucide.
+
+  Non-régression : 8/8 tests, validation 144/144, démo complète avec combat PASS.
+- Ce n'est qu'un filet de sécurité. Les cartes du jeu seront conçues pour limiter les occultations dès la conception : axes de circulation dégagés face à la caméra, bâtiments hauts au fond, pas de toit entre la caméra et un passage. `L_VillageTest` n'est qu'un banc d'essai.

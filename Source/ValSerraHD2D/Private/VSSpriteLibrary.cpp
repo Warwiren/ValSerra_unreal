@@ -7,6 +7,7 @@
 #include "Engine/Texture2D.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
+#include "Engine/World.h"
 
 namespace VSSpriteLibrary
 {
@@ -137,6 +138,35 @@ namespace VSSpriteLibrary
 		Proxy->SetRenderInMainPass(false);
 		Proxy->SetRenderInDepthPass(false);
 		Proxy->bCastHiddenShadow = true;
+	}
+
+	void ConfigureOcclusionGhost(UVSSpriteComponent* Ghost, UVSSpriteComponent* LeaderSprite)
+	{
+		if (!Ghost || !LeaderSprite)
+		{
+			return;
+		}
+		Ghost->SpriteSheet = LeaderSprite->SpriteSheet;
+		Ghost->Columns = LeaderSprite->Columns;
+		Ghost->Rows = LeaderSprite->Rows;
+		Ghost->FramePixels = LeaderSprite->FramePixels;
+		Ghost->PivotPixels = LeaderSprite->PivotPixels;
+		Ghost->PixelSizeCm = LeaderSprite->PixelSizeCm;
+		Ghost->Animations = LeaderSprite->Animations;
+		Ghost->DefaultAnimation = LeaderSprite->DefaultAnimation;
+		Ghost->FacingMode = LeaderSprite->FacingMode;
+		Ghost->bCompensateCameraPitch = LeaderSprite->bCompensateCameraPitch;
+		Ghost->Leader = LeaderSprite;
+		// Teinte froide et atténuée : se lit comme « derrière », sans concurrencer le sprite visible.
+		Ghost->Tint = FLinearColor(0.55f, 0.62f, 0.78f, 1.f);
+		Ghost->SetCastShadow(false);
+		Ghost->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Ghost->TranslucencySortPriority = 10;
+
+		const FSoftObjectPath MatPath(VSAssetPaths::SpriteXRayMaterial);
+		UMaterialInterface* Mat = (Ghost->GetWorld() && Ghost->GetWorld()->IsGameWorld()) ? Cast<UMaterialInterface>(MatPath.TryLoad()) : nullptr;
+		Ghost->SpriteMaterial = TSoftObjectPtr<UMaterialInterface>(MatPath);
+		Ghost->SetHiddenInGame(Mat == nullptr);
 	}
 
 	void SetShadowProxyEnabled(UVSSpriteComponent* Sprite, UVSSpriteComponent* Proxy, bool bEnabled)

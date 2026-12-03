@@ -12,6 +12,7 @@ namespace VSAssetPaths
 	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
 	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");
 	inline const TCHAR* const FXMaterial = TEXT("/Game/ValSerra/Materials/M_VSFX.M_VSFX");
+	inline const TCHAR* const SpriteXRayMaterial = TEXT("/Game/ValSerra/Materials/M_VSSpriteXRay.M_VSSpriteXRay");
 	inline const TCHAR* const BlobShadowMaterial = TEXT("/Game/ValSerra/Materials/M_VSBlobShadow.M_VSBlobShadow");
 	inline const TCHAR* const ExplorationMap = TEXT("/Game/ValSerra/Maps/L_Exploration");
 	inline const TCHAR* const BattleMap = TEXT("/Game/ValSerra/Maps/L_Battle");

@@ -28,6 +28,8 @@ Les environnements cloud de Claude n'ont **ni Unreal ni GPU**. Le moteur ne s'y 
 | Décor | Maillages générés (`Tools/gen/gen_meshes.py`, `.glb`), textures à 32 texels/m, couleur de sommet = occlusion | Grain de pixel proche de celui des sprites (4 cm/pixel). |
 | Caméra d'exploration | `AVSExplorationCamera` placée dans le niveau : plongée 28°, FOV 26°, distance 50 m, zone morte, boîte de limites | Perspective écrasée « maquette » ; ne reprend pas les 11° du projet Godot. |
 | Éclairage | Lumen + ombres virtuelles, aucun éclairage précalculé | Pas de « Build Lighting » à faire. |
+| Occultation du héros | Fantôme translucide M_VSSpriteXRay (composant OcclusionGhost), visible seulement derrière le décor ; cartes conçues pour limiter les occultations | Fonctionne avec tout pack sans toucher à ses matériaux ; le world building reste la vraie solution. |
+| Sprites de personnages | 64 px, pixels de 3 cm, contour sélectif 0,55 (Tools/pixelise) | Choix issu des essais d'Aren (Docs/PERSONNAGE_PILOTE_AREN.md § 13-15), à confirmer dans un décor du niveau visé. |
 | Git | LFS pour `.uasset`, `.umap` et les sources lourdes ; petites ressources générées (`RawAssets`, `Docs/images`) hors LFS | Le proxy de l'environnement cloud refuse `lfs.github.com`, et cela ménage le quota LFS du dépôt public. |
 
 ## Commandes utiles

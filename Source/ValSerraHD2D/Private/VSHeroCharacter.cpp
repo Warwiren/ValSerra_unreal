@@ -8,6 +8,7 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "Misc/CommandLine.h"
 
 AVSHeroCharacter::AVSHeroCharacter()
 {
@@ -45,6 +46,10 @@ AVSHeroCharacter::AVSHeroCharacter()
 	ShadowProxy->SetupAttachment(GetCapsuleComponent());
 	ShadowProxy->SetRelativeLocation(FVector(0.f, 0.f, -HalfHeight));
 
+	OcclusionGhost = CreateDefaultSubobject<UVSSpriteComponent>(TEXT("OcclusionGhost"));
+	OcclusionGhost->SetupAttachment(GetCapsuleComponent());
+	OcclusionGhost->SetRelativeLocation(FVector(0.f, 0.f, -HalfHeight));
+
 	BlobShadow = CreateDefaultSubobject<UDecalComponent>(TEXT("BlobShadow"));
 	BlobShadow->SetupAttachment(GetCapsuleComponent());
 	VSSpriteLibrary::ConfigureBlobShadow(BlobShadow, 30.f);
@@ -56,7 +61,18 @@ void AVSHeroCharacter::OnConstruction(const FTransform& Transform)
 	Super::OnConstruction(Transform);
 	VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
 	VSSpriteLibrary::SetShadowProxyEnabled(Sprite, ShadowProxy, bUseShadowProxy);
+	VSSpriteLibrary::ConfigureOcclusionGhost(OcclusionGhost, Sprite);
+	OcclusionGhost->SetVisibility(bShowOcclusionGhost);
 	VSSpriteLibrary::ApplyBlobShadowMaterial(BlobShadow);
+}
+
+void AVSHeroCharacter::SetOcclusionGhostEnabled(bool bEnabled)
+{
+	bShowOcclusionGhost = bEnabled;
+	if (OcclusionGhost)
+	{
+		OcclusionGhost->SetVisibility(bEnabled);
+	}
 }
 
 void AVSHeroCharacter::BeginPlay()
@@ -66,6 +82,12 @@ void AVSHeroCharacter::BeginPlay()
 	{
 		VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
 	}
+	VSSpriteLibrary::ConfigureOcclusionGhost(OcclusionGhost, Sprite);
+	if (FParse::Param(FCommandLine::Get(), TEXT("VSNoOcclusionGhost")))
+	{
+		bShowOcclusionGhost = false;
+	}
+	OcclusionGhost->SetVisibility(bShowOcclusionGhost);
 	Super::BeginPlay();
 	VSSpriteLibrary::ApplyBlobShadowMaterial(BlobShadow);
 	SetShadowProxyEnabled(bUseShadowProxy);

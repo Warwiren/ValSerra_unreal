@@ -35,6 +35,13 @@ namespace VSSpriteLibrary
 	VALSERRAHD2D_API FName FacingAnim(const TCHAR* Prefix, uint8 Facing);
 
 	/**
+	 * Double « fantôme » du sprite meneur (M_VSSpriteXRay) : translucide, dessiné sans test de
+	 * profondeur, mais n'apparaît que là où le décor est plus proche de la caméra que le héros.
+	 * Masqué si le matériau n'existe pas encore (Setup.bat le génère).
+	 */
+	VALSERRAHD2D_API void ConfigureOcclusionGhost(UVSSpriteComponent* Ghost, UVSSpriteComponent* LeaderSprite);
+
+	/**
 	 * Essai d'une planche de héros locale (non publiée), choisie en ligne de commande :
 	 *   -VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_48 -VSHeroCell=48 -VSHeroFrames=8
 	 *   [-VSHeroPixelCm=4] [-VSHeroFps=12] [-VSHeroIdleFrame=2]
