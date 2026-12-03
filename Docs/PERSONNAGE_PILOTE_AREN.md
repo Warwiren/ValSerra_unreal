@@ -175,3 +175,16 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 - **Règle** : tous les lots suivants se font dans **la même conversation ChatGPT**, avec cette illustration jointe. On ne mélange pas les générateurs, car leurs styles diffèrent.
 - Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot1_illustration/`. La copie actuelle est le WebP compressé du chat ; y déposer le **PNG original** téléchargé depuis ChatGPT.
 - Brief mis à jour : écharpe, liserés et gemme du pommeau ajoutés au message 0.
+
+## 10. Lot 2 validé : fiche de rotation (3 décembre 2026)
+
+- Face, profil droit et dos, à la même échelle et sur la même ligne de sol.
+- Validée **après une retouche ciblée** : l'écharpe ocre et la gemme du pommeau, absentes de la première version, ont été ajoutées.
+- Contrôles réussis dans les trois vues :
+  - épaulière à l'étoile sur l'épaule droite ;
+  - épée au fourreau sur la hanche gauche ;
+  - gemme cyan sur la boucle et le pommeau ;
+  - écharpe et liserés ocre ;
+  - aucun bleu.
+- Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot2_rotation/`. Copie WebP du chat ; y déposer le PNG original.
+- Leçon : ChatGPT peut perdre un détail validé (ici l'écharpe) d'un lot à l'autre. Toujours vérifier la liste de contrôle avant de valider.
