@@ -7,6 +7,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
+#include "Engine/Texture2D.h"
 
 // ---------------------------------------------------------------------------
 // Modes de jeu
@@ -92,6 +93,48 @@ void AVSHUD::DrawExploration()
 		M, Canvas->ClipY - M - 24.f * UIScale, Small, 1.25f, FLinearColor(1.f, 1.f, 1.f, 0.9f));
 }
 
+void AVSHUD::DrawVictoryPortrait(const AVSBattleDirector* Dir, float A, UFont* Large, UFont* Medium, UFont* Small)
+{
+	const float W = Canvas->ClipX;
+	const float H = Canvas->ClipY;
+	const float M = 28.f * UIScale;
+	const float Ease = 1.f - FMath::Square(1.f - A);
+
+	const float BH = 150.f * UIScale;
+	const float BX = M, BY = H - M - BH, BW = W - 2.f * M;
+
+	// Portrait en pied à gauche, glissé depuis le bord, coupé au ras de la boîte de dialogue.
+	if (UTexture2D* Tex = Dir->GetVictoryPortrait())
+	{
+		const float DH = H * 1.06f;
+		const float DW = DH * Tex->GetSizeX() / FMath::Max(1, Tex->GetSizeY());
+		const float X = W * 0.03f - (1.f - Ease) * 90.f * UIScale;
+		const float Y = H - DH + H * 0.08f;
+		const float Visible = FMath::Clamp((BY - Y) / DH, 0.f, 1.f);
+		DrawTexture(Tex, X, Y, DW, DH * Visible, 0.f, 0.f, 1.f, Visible, FLinearColor(1.f, 1.f, 1.f, A), BLEND_Translucent);
+	}
+
+	// Boîte de dialogue : nom, puis réplique affichée lettre à lettre.
+	DrawRect(FLinearColor(0.03f, 0.03f, 0.06f, 0.82f * A), BX, BY, BW, BH);
+	const FLinearColor Edge(0.85f, 0.72f, 0.45f, 0.9f * A);
+	const float B = 2.f * UIScale;
+	DrawRect(Edge, BX, BY, BW, B);
+	DrawRect(Edge, BX, BY + BH - B, BW, B);
+	DrawShadowedText(Dir->VictorySpeaker.ToString(), BX + 30.f * UIScale, BY + 12.f * UIScale, Large, 1.6f, FLinearColor(1.f, 0.85f, 0.5f, A));
+	const FString Line = Dir->VictoryLine.ToString();
+	const int32 Shown = FMath::Clamp(FMath::FloorToInt((Dir->GetVictoryPortraitTime() - 0.25f) * 40.f), 0, Line.Len());
+	DrawShadowedText(Line.Left(Shown), BX + 30.f * UIScale, BY + 64.f * UIScale, Large, 2.f, FLinearColor(0.97f, 0.97f, 1.f, A));
+	if (Shown == Line.Len())
+	{
+		const FText Hint = Dir->GetHintText();
+		float TW = 0.f, TH = 0.f;
+		GetTextSize(Hint.ToString(), TW, TH, Small, 1.2f * UIScale);
+		DrawShadowedText(Hint.ToString(), BX + BW - TW - 24.f * UIScale, BY + BH - TH - 14.f * UIScale, Small, 1.2f, FLinearColor(1.f, 1.f, 1.f, 0.85f * A));
+	}
+	DrawShadowedText(TEXT("Prototype C : présentation de combat NON validée (sprites et effets provisoires)"),
+		W * 0.5f, M, Small, 1.1f, FLinearColor(1.f, 0.75f, 0.5f, 0.85f));
+}
+
 void AVSHUD::DrawBattle()
 {
 	const AVSPlayerController* PC = Cast<AVSPlayerController>(GetOwningPlayerController());
@@ -107,6 +150,14 @@ void AVSHUD::DrawBattle()
 	const float W = Canvas->ClipX;
 	const float H = Canvas->ClipY;
 	const float M = 28.f * UIScale;
+
+	// Victoire : le portrait et la réplique remplacent les panneaux du combat.
+	const float PortraitA = Dir->GetVictoryPortraitAlpha();
+	if (PortraitA > 0.f)
+	{
+		DrawVictoryPortrait(Dir, PortraitA, Large, Medium, Small);
+		return;
+	}
 
 	// --- Ennemi (haut gauche) ---
 	if (const AVSBattleCombatant* Enemy = Dir->GetEnemy())

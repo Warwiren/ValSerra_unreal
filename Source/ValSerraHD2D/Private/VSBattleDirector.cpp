@@ -8,8 +8,10 @@
 #include "Camera/CameraComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Engine/Texture2D.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
 
 using namespace VSLogic;
 
@@ -20,6 +22,10 @@ AVSBattleDirector::AVSBattleDirector()
 
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SetRootComponent(Root);
+
+	VictorySpeaker = NSLOCTEXT("ValSerra", "VictorySpeaker", "Aren");
+	// Réplique provisoire, à remplacer par le texte du créateur.
+	VictoryLine = NSLOCTEXT("ValSerra", "VictoryLine", "Et voilà ! On peut reprendre la route.");
 
 	BattleCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("BattleCamera"));
 	BattleCamera->SetupAttachment(Root);
@@ -82,6 +88,18 @@ void AVSBattleDirector::BeginPlay()
 	int32 HeroHP = Hero ? Hero->MaxHP : 100;
 	FParse::Value(FCommandLine::Get(), TEXT("VSBattleHeroHP="), HeroHP);
 	Logic = FBattleLogic(FBattleTuning(), FMath::Max(1, HeroHP), Enemy ? Enemy->MaxHP : 100);
+
+	// Portrait de victoire : texture locale (hors dépôt public) ; sans elle, la victoire garde le seul gros plan.
+	if (VictoryPortrait.IsNull())
+	{
+		VictoryPortrait = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroVictoryPortrait));
+	}
+	const FString PortraitPackage = VictoryPortrait.ToSoftObjectPath().GetLongPackageName();
+	if (FPackageName::DoesPackageExist(PortraitPackage))
+	{
+		LoadedVictoryPortrait = VictoryPortrait.LoadSynchronous();
+	}
+	UE_LOG(LogValSerra, Log, TEXT("Portrait de victoire : %s"), LoadedVictoryPortrait ? *LoadedVictoryPortrait->GetName() : TEXT("absent"));
 	LastRealTime = GetWorld()->GetRealTimeSeconds();
 	OnPhaseEntered(Logic.GetPhase());
 	UpdateCamera(0.f);
@@ -140,6 +158,20 @@ FText AVSBattleDirector::GetBannerText() const
 	case EBattlePhase::Defeat: return NSLOCTEXT("ValSerra", "BannerLose", "Défaite…");
 	default: return FText::GetEmpty();
 	}
+}
+
+float AVSBattleDirector::GetVictoryPortraitAlpha() const
+{
+	if (!LoadedVictoryPortrait || Logic.GetPhase() != EBattlePhase::Victory)
+	{
+		return 0.f;
+	}
+	return FMath::Clamp((VictoryClock - VictoryPortraitDelay) / 0.25f, 0.f, 1.f);
+}
+
+float AVSBattleDirector::GetVictoryPortraitTime() const
+{
+	return GetVictoryPortraitAlpha() > 0.f ? VictoryClock - VictoryPortraitDelay : 0.f;
 }
 
 FText AVSBattleDirector::GetHintText() const
@@ -333,6 +365,18 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 		{
 			Focus = FMath::Lerp(Focus, Hero->GetHitPoint(), StrikePushIn * 0.7f);
 			FOV = CameraFieldOfView * 0.92f;
+		}
+		else if (Phase == EBattlePhase::Victory)
+		{
+			// Gros plan : la caméra se rapproche du héros et le place à droite, la gauche reste au portrait.
+			const float A = EaseInOutCubic(FMath::Clamp(VictoryClock / FMath::Max(VictoryCloseUpTime, 0.01f), 0.f, 1.f));
+			const float CloseFOV = CameraFieldOfView * VictoryCloseUpFOVScale;
+			const FVector Right = FRotationMatrix(FRotator(CameraPitch, CameraYaw, 0.f)).GetUnitAxis(EAxis::Y);
+			const float HalfWidth = CameraDistance * FMath::Tan(FMath::DegreesToRadians(CloseFOV * 0.5f));
+			const FVector HeroFocus = Hero->GetActorLocation() + FVector(0.f, 0.f, VictoryHeroFocusHeight)
+				- Right * (VictoryHeroScreenX - 0.5f) * 2.f * HalfWidth;
+			Focus = FMath::Lerp(Focus, HeroFocus, A);
+			FOV = FMath::Lerp(CameraFieldOfView, CloseFOV, A);
 		}
 	}
 

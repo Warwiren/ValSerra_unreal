@@ -36,6 +36,7 @@ public:
 private:
 	void DrawExploration();
 	void DrawBattle();
+	void DrawVictoryPortrait(const class AVSBattleDirector* Dir, float Alpha, UFont* Large, UFont* Medium, UFont* Small);
 	void DrawShadowedText(const FString& Text, float X, float Y, UFont* Font, float Scale, const FLinearColor& Color);
 	void DrawPanel(float X, float Y, float W, float H);
 	void DrawBar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color);

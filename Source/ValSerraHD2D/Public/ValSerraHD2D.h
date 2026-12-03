@@ -12,6 +12,8 @@ namespace VSAssetPaths
 	inline const TCHAR* const HeroSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Hero_64.T_Aren_Hero_64");
 	// Planche de combat d'Aren (lot 5, Tools/pixelise, cases de 96 px) : locale aussi. Sans elle, le combat utilise HeroSheet.
 	inline const TCHAR* const HeroBattleSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Battle_96.T_Aren_Battle_96");
+	/** Portrait de victoire (lot 3, sourire), local comme les planches d'Aren. */
+	inline const TCHAR* const HeroVictoryPortrait = TEXT("/Game/ArtLocal/Aren/T_Aren_Portrait_Sourire.T_Aren_Portrait_Sourire");
 	inline const TCHAR* const RonceuxSheet = TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet.T_Ronceux_Sheet");
 	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
 	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");

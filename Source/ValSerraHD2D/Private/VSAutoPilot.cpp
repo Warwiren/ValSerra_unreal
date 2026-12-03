@@ -265,8 +265,9 @@ void AVSPlayerController::TickAutoPilot()
 		case VSLogic::EBattlePhase::Victory:
 		case VSLogic::EBattlePhase::Defeat:
 		{
-			// Série de captures de l'animation de fin (victoire, ou K.O. si -VSBattleHeroHP force la défaite),
-			// au ralenti comme la frappe, puis la pose tenue à 1,2 s.
+			// Série de captures de l'animation de fin (victoire, ou K.O. si -VSBattleHeroHP force la défaite) :
+			// les trois premières au ralenti comme la frappe, puis 1,45 s (arrivée du portrait) et 2,9 s (portrait et
+			// réplique entière, en victoire).
 			const bool bWin = Phase == VSLogic::EBattlePhase::Victory;
 			if (!bWin && !FCString::Strifind(FCommandLine::Get(), TEXT("VSBattleHeroHP=")))
 			{
@@ -274,9 +275,10 @@ void AVSPlayerController::TickAutoPilot()
 				AutoFinish(false);
 				break;
 			}
-			static const float Times[] = {0.1f, 0.4f, 0.7f, 1.2f};
-			UGameplayStatics::SetGlobalTimeDilation(this, AutoStep < 4 ? 0.25f : 1.f);
-			if (AutoStep < 4 && PT >= Times[AutoStep])
+			static const float Times[] = {0.1f, 0.5f, 1.0f, 1.45f, 2.9f};
+			constexpr int32 NumTimes = UE_ARRAY_COUNT(Times);
+			UGameplayStatics::SetGlobalTimeDilation(this, AutoStep < 3 ? 0.25f : 1.f);
+			if (AutoStep < NumTimes && PT >= Times[AutoStep])
 			{
 				AVSBattleCombatant* H = Dir->GetHero();
 				AutoLog(FString::Printf(TEXT("%s t=%.2f s : anim=%s, image de planche %d"), bWin ? TEXT("victoire") : TEXT("K.O."), PT,
@@ -285,7 +287,7 @@ void AVSPlayerController::TickAutoPilot()
 				AutoShot(FString::Printf(TEXT("battle_05_%s_%04dms"), bWin ? TEXT("victory") : TEXT("ko"), FMath::RoundToInt(Times[AutoStep] * 1000.f)));
 				++AutoStep;
 			}
-			else if (AutoStep == 4 && PT > 1.8f)
+			else if (AutoStep == NumTimes && PT > Times[NumTimes - 1] + 0.4f)
 			{
 				if (bWin)
 				{
@@ -297,7 +299,7 @@ void AVSPlayerController::TickAutoPilot()
 					AutoLog(TEXT("défaite forcée (-VSBattleHeroHP) : K.O. capturé"));
 					AutoFinish(true);
 				}
-				AutoStep = 5;
+				AutoStep = NumTimes + 1;
 			}
 			break;
 		}

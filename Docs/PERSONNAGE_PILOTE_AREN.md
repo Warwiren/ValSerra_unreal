@@ -439,3 +439,27 @@ Captures : `Saved/ValSerra/SpriteTest/Lot5/jeu_montage.png`, avec les dossiers `
   - retouche à la main des yeux, image par image.
 
 Captures : `Saved/ValSerra/SpriteTest/Visage/`.
+
+## 22. Victoire : gros plan et portrait (3 décembre 2026)
+
+Choix du créateur : gros plan et portrait, plutôt que la retouche des yeux.
+
+**Déroulé :**
+- **0 à 0,9 s :** la caméra se rapproche d'Aren (champ de vision × 0,55) et le place aux 70 % de la largeur de l'écran ;
+- **même temps :** Aren joue sa victoire à 2,5 images/s ; le cri (poing levé) tombe entre 0,8 et 1,2 s, gros plan en place ;
+- **dès 1,3 s :** le portrait « sourire » du lot 3 glisse depuis la gauche, coupé au ras d'une boîte de dialogue ;
+- **ensuite :** le nom, puis la réplique lettre à lettre ; les panneaux du combat sont masqués.
+
+**Réglages :** `AVSBattleDirector`, catégorie « Battle|Victory ». La réplique « Et voilà ! On peut reprendre la route. » est **provisoire**. La défaite est inchangée. Sans la texture locale, il ne reste que le gros plan.
+
+**Vérifié dans Unreal :**
+- démo complète PASS et combat seul PASS ; 8/8 tests ;
+- captures à 0,1 ; 0,5 ; 1,0 ; 1,45 et 2,9 s : images de planche 40, 41, 42, 43, puis 43 tenue ;
+- portrait chargé, coupé net, réplique entière ;
+- texte lisible en 1600 × 900. Les polices sont celles du moteur, provisoires.
+
+Captures : `Saved/ValSerra/SpriteTest/Visage/victoire_portrait/`.
+
+**Limites :**
+- le portrait est une illustration éclairée en studio, posée sur une scène ensoleillée ;
+- le sprite garde son visage de 4 × 3 pixels : c'est le portrait qui porte l'expression.

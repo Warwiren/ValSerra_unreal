@@ -13,6 +13,7 @@
 class UCameraComponent;
 class AVSBattleCombatant;
 class AVSImpactEffect;
+class UTexture2D;
 
 struct FVSDamagePopup
 {
@@ -90,6 +91,37 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Feel")
 	float ImpactLightCandelas = 120.f; // échelle de la scène : soleil 6 lux, lanternes 40 cd
 
+	// --- Victoire : gros plan sur le héros, puis portrait et réplique (façon Epic Seven) ---
+	/** Durée du rapprochement de la caméra (s). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryCloseUpTime = 0.9f;
+
+	/** Champ de vision du gros plan, en fraction de celui du combat. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryCloseUpFOVScale = 0.55f;
+
+	/** Place du héros dans la largeur de l'écran pendant le gros plan (0 = bord gauche, 1 = bord droit) :
+	 *  à droite, pour laisser la gauche au portrait. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryHeroScreenX = 0.7f;
+
+	/** Hauteur visée sur le héros (cm au-dessus des pieds). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryHeroFocusHeight = 95.f;
+
+	/** Arrivée du portrait après le début de la victoire (s). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryPortraitDelay = 1.3f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	TSoftObjectPtr<UTexture2D> VictoryPortrait;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	FText VictorySpeaker;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	FText VictoryLine;
+
 	// --- API pour le contrôleur et le HUD ---
 	void Confirm();
 	void Cancel();
@@ -104,6 +136,12 @@ public:
 	static TArray<FText> GetCommandLabels();
 	AVSBattleCombatant* GetHero() const;
 	AVSBattleCombatant* GetEnemy() const;
+	/** Portrait de victoire chargé (nul si la texture locale est absente). */
+	UTexture2D* GetVictoryPortrait() const { return LoadedVictoryPortrait; }
+	/** Apparition du portrait, 0 à 1 (0 hors victoire). */
+	float GetVictoryPortraitAlpha() const;
+	/** Temps écoulé depuis l'arrivée du portrait (s), pour l'affichage progressif de la réplique. */
+	float GetVictoryPortraitTime() const;
 
 	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
@@ -127,6 +165,9 @@ private:
 	float ShakeStrength = 0.f;
 	float LastRealTime = 0.f;
 	float VictoryClock = 0.f;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTexture2D> LoadedVictoryPortrait;
 	bool bDOF = true;
 	bool bLeaving = false;
 };

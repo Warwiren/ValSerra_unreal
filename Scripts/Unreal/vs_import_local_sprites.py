@@ -6,6 +6,8 @@ Content/ArtLocal (ignoré aussi, seul Content/ValSerra est versionné).
 
 Variable d'environnement VS_LOCAL_SPRITES : liste « fichier.png=/Game/ArtLocal/Dossier » séparée par « ; ».
 Par défaut : les planches pixelisées d'Aren (lot 4).
+Un fichier dont le nom contient « _Portrait_ » est une illustration d'interface (portrait de dialogue ou de
+victoire) : filtrage lissé et mips (texture en puissance de deux), au lieu du filtrage « pixel » des sprites.
 
   Scripts\\Windows\\RunPython.bat Scripts\\Unreal\\vs_import_local_sprites.py
 """
@@ -17,7 +19,7 @@ import os
 import unreal
 
 from vs_assets import _configure_texture
-from vs_common import import_file, log, error
+from vs_common import error, import_file, log, save
 
 PROJECT = os.path.abspath(unreal.Paths.project_dir())
 
@@ -40,6 +42,16 @@ def entries():
     return out
 
 
+def configure_portrait(tex):
+    tex.set_editor_property('filter', unreal.TextureFilter.TF_TRILINEAR)
+    tex.set_editor_property('compression_settings', unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    tex.set_editor_property('srgb', True)
+    tex.set_editor_property('lod_group', unreal.TextureGroup.TEXTUREGROUP_UI)
+    tex.set_editor_property('mip_gen_settings', unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE)
+    tex.set_editor_property('never_stream', True)
+    save(tex)
+
+
 def main():
     items = entries()
     if not items:
@@ -52,7 +64,10 @@ def main():
         if tex is None:
             error(f'Import échoué : {filename}')
             continue
-        _configure_texture(tex, 'sprite')
+        if '_Portrait_' in name:
+            configure_portrait(tex)
+        else:
+            _configure_texture(tex, 'sprite')
         log(f'Planche locale importée : {pkg}/{name} ({tex.blueprint_get_size_x()}x{tex.blueprint_get_size_y()})')
 
 
