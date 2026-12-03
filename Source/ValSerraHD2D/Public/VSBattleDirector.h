@@ -94,7 +94,7 @@ public:
 	// --- Victoire : gros plan sur le héros, puis portrait et réplique (façon Epic Seven) ---
 	/** Durée du rapprochement de la caméra (s). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	float VictoryCloseUpTime = 0.9f;
+	float VictoryCloseUpTime = 0.6f;
 
 	/** Champ de vision du gros plan, en fraction de celui du combat. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
@@ -111,7 +111,17 @@ public:
 
 	/** Arrivée du portrait après le début de la victoire (s). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	float VictoryPortraitDelay = 1.3f;
+	float VictoryPortraitDelay = 1.f;
+
+	/** Petit saut du héros pendant le cri de victoire (cm) et son moment (s). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryHopHeight = 14.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryHopStart = 0.22f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	float VictoryHopDuration = 0.28f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
 	TSoftObjectPtr<UTexture2D> VictoryPortrait;

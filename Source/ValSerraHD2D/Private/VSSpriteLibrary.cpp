@@ -225,8 +225,9 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 1, 2, 6.f, false));
 		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
 		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(4, 0, 2, 6.f, false));
-		// Victoire : poing levé, cri (0,8 à 1,2 s, gros plan en place), puis pose calme tenue à l'arrivée du portrait.
-		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 4, 2.5f, false));
+		// Victoire, rythmée par répétition d'images dans la planche (8 images/s) : pose, poing levé,
+		// cri tenu 0,5 s (de 0,25 à 0,75 s), puis pose calme tenue.
+		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 7, 8.f, false));
 		// K.O. : chancelle, à genoux, au sol (tenu).
 		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 0, 3, 4.f, false));
 		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), VSAssetPaths::HeroBattleSheet,

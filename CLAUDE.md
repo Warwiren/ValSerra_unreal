@@ -32,7 +32,7 @@ Les environnements cloud de Claude n'ont **ni Unreal ni GPU**. Le moteur ne s'y 
 | Éclairage | Lumen + ombres virtuelles, aucun éclairage précalculé ; soleil, ciel et brume dans les niveaux (valeurs dans `RawAssets/Layouts`, reportées par `vs_apply_lighting.py`) | Pas de « Build Lighting » à faire. |
 | Étalonnage | `FVSLook` (`VSLook.h`) porté par les caméras d'exploration et de combat : exposition fixe, couleurs, halo, vignette | Identique sur toutes les cartes, versionné. Réglages choisis sur captures : Docs/RENDU_HD2D.md. |
 | Occultation du héros | Fantôme translucide M_VSSpriteXRay (composant OcclusionGhost), visible seulement derrière le décor ; cartes conçues pour limiter les occultations | Fonctionne avec tout pack sans toucher à ses matériaux ; le world building reste la vraie solution. |
-| Sprites de personnages | 64 px, pixels de 3 cm, trait de 1 px de l'illustration sans contour ajouté (Tools/pixelise) | Choix issu des essais d'Aren (Docs/PERSONNAGE_PILOTE_AREN.md § 13-15, 19), à confirmer dans un décor du niveau visé. |
+| Sprites de personnages | 64 px, pixels de 3 cm, trait de 1 px de l'illustration sans contour ajouté (Tools/pixelise) ; en combat, passe « visage » (`face_pass.py`) qui redessine l'œil | Choix issu des essais d'Aren (Docs/PERSONNAGE_PILOTE_AREN.md § 13-15, 19), à confirmer dans un décor du niveau visé. |
 | Git | LFS pour `.uasset`, `.umap` et les sources lourdes ; petites ressources générées (`RawAssets`, `Docs/images`) hors LFS | Le proxy de l'environnement cloud refuse `lfs.github.com`, et cela ménage le quota LFS du dépôt public. |
 
 ## Commandes utiles

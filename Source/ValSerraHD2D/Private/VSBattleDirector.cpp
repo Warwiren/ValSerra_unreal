@@ -332,6 +332,13 @@ void AVSBattleDirector::UpdateCombatants()
 		break;
 	}
 
+	if (Logic.GetPhase() == EBattlePhase::Victory && VictoryHopDuration > 0.f)
+	{
+		// Petit saut au moment du cri : arc parabolique, retombée sur place.
+		const float H = FMath::Clamp((VictoryClock - VictoryHopStart) / VictoryHopDuration, 0.f, 1.f);
+		HeroPos.Z += 4.f * H * (1.f - H) * VictoryHopHeight;
+	}
+
 	Hero->SetBattleLocation(HeroPos);
 	Enemy->SetBattleLocation(EnemyPos);
 
@@ -373,7 +380,7 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 			const float CloseFOV = CameraFieldOfView * VictoryCloseUpFOVScale;
 			const FVector Right = FRotationMatrix(FRotator(CameraPitch, CameraYaw, 0.f)).GetUnitAxis(EAxis::Y);
 			const float HalfWidth = CameraDistance * FMath::Tan(FMath::DegreesToRadians(CloseFOV * 0.5f));
-			const FVector HeroFocus = Hero->GetActorLocation() + FVector(0.f, 0.f, VictoryHeroFocusHeight)
+			const FVector HeroFocus = Hero->GetHomeLocation() + FVector(0.f, 0.f, VictoryHeroFocusHeight)
 				- Right * (VictoryHeroScreenX - 0.5f) * 2.f * HalfWidth;
 			Focus = FMath::Lerp(Focus, HeroFocus, A);
 			FOV = FMath::Lerp(CameraFieldOfView, CloseFOV, A);

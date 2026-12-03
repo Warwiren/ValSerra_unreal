@@ -463,3 +463,34 @@ Captures : `Saved/ValSerra/SpriteTest/Visage/victoire_portrait/`.
 **Limites :**
 - le portrait est une illustration éclairée en studio, posée sur une scène ensoleillée ;
 - le sprite garde son visage de 4 × 3 pixels : c'est le portrait qui porte l'expression.
+
+**Validé par le créateur** (3 décembre 2026) : le système du portrait. Il demande en plus un visage lisible en combat, et une victoire plus rapide (§ 23).
+
+## 23. Visage lisible et victoire plus vive (3 décembre 2026)
+
+**Passe visage** (`Tools/pixelise/face_pass.py`, après la composition de la planche de combat). Elle fait ce que ferait un pixel artiste :
+- la peau claire du visage est repérée dans le haut du personnage ;
+- les pixels gris ou blancs de l'œil réduit redeviennent de la peau ;
+- l'œil est redessiné 2 pixels derrière le bord avant du visage :
+  - ouvert : trait sombre vertical de 1 × 2 px ;
+  - fermé : trait horizontal de 2 × 1 px ;
+  - bouche ouverte au cri : 1 px.
+
+**Cases traitées** (`lot5_combat/pixel/T_Aren_Battle_96_visage.json`, local) :
+- yeux ouverts : garde, attaque, marche, parade, début de victoire ;
+- yeux fermés : coup reçu, cri et fin de victoire, début du K.O. ;
+- non traités : K.O. au sol, attaque v2 (inutilisée).
+
+**Victoire :**
+- rythmée par répétition d'images, à 8 images/s : pose, poing levé, cri tenu 0,5 s, pose calme ;
+- petit saut de 14 cm pendant le cri ;
+- gros plan en 0,6 s (au lieu de 0,9) ; portrait à 1,0 s (au lieu de 1,3).
+
+**Vérifié dans Unreal :**
+- démo complète PASS, 8/8 tests ;
+- victoire : à 0,15 s, poing levé (image 41) ; à 0,4 s, cri (43) ; à 0,8 s, pose calme (46) ;
+- œil visible en garde de combat ; yeux fermés et bouche au cri.
+
+Comparaison : `Saved/ValSerra/SpriteTest/Visage/jeu_avant_apres.png`.
+
+**Pas encore fait :** les sprites d'exploration (`T_Aren_Hero_64`) n'ont pas reçu la passe visage.
