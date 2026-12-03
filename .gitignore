@@ -59,3 +59,8 @@ desktop.ini
 
 # Packs tiers non redistribués / sources locales (voir Docs/ASSETS_ET_LICENCES.md)
 ThirdPartyLocal/
+
+# ---- Sources de personnages (VRoid / VRM) : propriété du jeu, non publiées dans ce dépôt public ----
+ArtSource/**/*.vroid
+ArtSource/**/*.vrm
+
