@@ -341,3 +341,43 @@ La variante A régénérée est identique octet pour octet à la planche en jeu 
 - sous la lanterne jaune du village, B et C perdent en lisibilité : la surexposition de la scène pèse plus que le contour. Choix à confirmer par le créateur, et à revoir une fois la scène étalonnée.
 
 **Validé par le créateur : variante B.** La planche par défaut `T_Aren_Hero_64` est refaite sans contour ajouté (toutes les rangées, même palette ; la marche de profil devient `T_Aren_Walk_64_Trait`). La variante A reste dans `pixel/essais_contour/Actuel`. **Vérifié dans Unreal** : essai d'Aren dans le village PASS, bord de 1 px sur la capture. La lisibilité sous les lumières fortes sera revue après l'étalonnage de la scène.
+
+## 20. Lot 5 : garde de combat et attaque à l'épée (3 décembre 2026)
+
+**Sources ChatGPT** (`lot5_combat/`), générées avec le brief du lot 5 :
+- `Aren_combat_garde.png` (5A) ;
+- `Aren_combat_attaque.png` (5B).
+
+Ce sont pour l'instant des copies des images du fil de discussion (WebP converti en PNG) : à remplacer par les PNG téléchargés depuis ChatGPT, puis relancer la pixelisation.
+
+**Contrôles vérifiés hors moteur :**
+- fond vraiment transparent (85 et 96 %) ;
+- pied arrière planté au même endroit dans les six images de l'attaque, à 1 px près dans la source ;
+- même échelle que l'exploration, grâce à l'image de référence.
+
+**Outil corrigé grâce à ces planches :**
+- ligne de sol propre à chaque rangée : ChatGPT avait placé la seconde rangée 8 px plus haut ;
+- chaque image ne lit plus que son propre personnage : en cases de 96 px, elle attrapait ses voisines.
+
+Les planches d'exploration se régénèrent à l'identique.
+
+**Planche de combat** `T_Aren_Battle_96` (8 × 3 cases de 96 px, 3 cm par pixel, palette de l'exploration), locale :
+
+| Rangée | Contenu | Images de planche |
+|---|---|---|
+| 0 | garde de combat, respiration générée | 0-3 |
+| 1 | attaque à l'épée, 10 images/s, sans boucle | 8-13 |
+| 2 | marche de profil, refaite en cases de 96 px, pour l'élan | 16-23 |
+
+`ApplyHeroBattleSheet` la charge pour le héros du combat si elle a été importée. Sinon, le combat reprend la planche d'exploration. Coup reçu, parade, victoire et K.O. utilisent la garde en attendant la suite du lot 5.
+
+**Vérifié dans Unreal** (démo complète PASS) :
+- la frappe a été capturée toutes les 0,1 s, au ralenti pour la capture seulement : images de planche 8, 9, 10, 11, 12, 13 ;
+- **la frappe (image 11) s'affiche exactement à l'impact (0,30 s)** ;
+- l'épée touche le Ronceux ;
+- les arcs de l'effet d'entaille (provisoires) couvrent en partie le saut entre l'armé et la frappe ;
+- 8/8 tests ; essai d'Aren en exploration PASS.
+
+**Point faible connu :** la frappe se lit comme une estocade vers l'avant et le bas. Aucune image intermédiaire entre l'épée armée au-dessus de la tête et la frappe.
+
+À juger par le créateur sur les captures (`Saved/ValSerra/SpriteTest/Lot5/frappe_en_jeu.png`) avant de demander une retouche (épée à l'horizontale, à hauteur d'épaule).

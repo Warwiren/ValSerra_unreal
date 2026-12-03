@@ -105,7 +105,9 @@ Poses de combat (lot 5 : brief dans `Docs/BRIEF_GENERATION_AREN_V2.md`), cases d
 - `pixelise_sheet.py <planche.png> --frames N --cell 96 --height 57 --ref-frame 1 --drop-ref --grid 4x2 --palette-from <marche profil>.json --out ... --name ...` ;
 - `--ref-frame 1` : l'image 1 (Aren debout, comme en exploration) fixe l'échelle ; elle est retirée par `--drop-ref` ;
 - `--grid 4x2` : ancrage par case de la grille source au lieu de la tête. Le pied planté reste immobile pendant une fente, et un personnage couché garde le niveau du sol. **Vérifié hors moteur** sur la marche de profil : tête à 1 px près, pieds sur la même ligne ;
-- garde de combat : `--frames 2 --ref-frame 1 --drop-ref --breath 0,0,1,1` (respiration générée).
+- garde de combat : `--frames 2 --ref-frame 1 --drop-ref --breath 0,0,1,1` (respiration générée) ;
+- planche de combat : `compose_sheet.py --cell 96 --out .../T_Aren_Battle_96.png <garde> <attaque> <marche profil en 96>`. La marche est refaite avec `--cell 96`, pour l'élan. Import : `set VS_LOCAL_SPRITES=<png>=/Game/ArtLocal/Aren` puis `RunPython.bat Scripts\Unreal\vs_import_local_sprites.py` ;
+- la démo (`AutoPlay.bat demo`) capture la première frappe toutes les 0,1 s, au ralenti : `battle_03_strike_tNN.png`, et note l'image de planche affichée.
 - en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture : l'attente animée est jouée si la rangée 1 existe, les vues de face et de dos si la planche a six rangées ;
 - essai : `set VS_EXTRA_ARGS=...` puis `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest sprite` : captures en marche et à l'arrêt dans les quatre directions, avec l'animation et l'image de planche notées dans le rapport.
 
