@@ -188,3 +188,17 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
   - aucun bleu.
 - Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot2_rotation/`. Copie WebP du chat ; y déposer le PNG original.
 - Leçon : ChatGPT peut perdre un détail validé (ici l'écharpe) d'un lot à l'autre. Toujours vérifier la liste de contrôle avant de valider.
+
+## 11. Lot 3 : planche d'expressions (référence, pas un livrable)
+
+- ChatGPT a produit **une planche de 6 bustes**, avec titre, cadre et étiquettes de texte, au lieu d'images séparées en pied sur fond transparent.
+- **Retenue comme référence de visages** : identité constante (cheveux, yeux gris, écharpe ocre, épaulière à l'étoile du bon côté, gemme cyan) et expressions lisibles :
+  neutre, sourire, déterminé, surpris, colère, triste/inquiet. « Douleur » manque.
+- **Inutilisable telle quelle pour les dialogues** :
+  - texte incrusté ;
+  - cadrage en buste ;
+  - environ 480 px par visage, trop petit pour un affichage en 1080p sans flou ;
+  - fond blanc ;
+  - signes de bande dessinée autour de « surpris ».
+- Suite : une image par expression, en pied, fond transparent, en joignant cette planche comme référence de visage.
+- Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot3_dialogues/`.
