@@ -431,7 +431,7 @@ Captures : `Saved/ValSerra/SpriteTest/Lot5/jeu_montage.png`, avec les dossiers `
 **Visage peu lisible en combat** (remarque du créateur, 3 décembre 2026) :
 - **Vérifié hors moteur :**
   - le visage ne fait que 4 × 3 pixels de peau ;
-  - l'iris mesure environ 5 pixels dans l'illustration, contre 8 pixels source par pixel de sprite. La réduction le change en un pixel gris, et le texte ne peut rien y faire ;
+  - l'iris mesure environ 5 pixels dans l'illustration, contre 8 pixels source par pixel de sprite. La réduction le change en un pixel gris, et aucun réglage de l'outil ne peut le garder ;
   - une passe automatique ne trouve pas l'œil dans la source.
 - **Vérifié dans Unreal :** sans anticrénelage ni profondeur de champ, l'image n'est que très légèrement plus nette. Le rendu n'est donc pas en cause.
 - **Pistes :**
