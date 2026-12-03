@@ -19,7 +19,9 @@ Les environnements cloud de Claude n'ont **ni Unreal ni GPU**. Le moteur ne s'y 
 |---|---|---|
 | Version | UE 5.6 (`EngineAssociation` 5.6), C++ + Python | Le stub Python 5.6 sert à contrôler les scripts. |
 | Sprites | `UVSSpriteComponent` = quad `UProceduralMeshComponent` + matériau `M_VSSprite` découpant une planche par paramètre `Frame` | Éclairé (Lumen, ombres reçues), filtrage Nearest, aucune dépendance aux assets Paper2D (flipbooks binaires). Paper2D reste activé pour comparaison ; PaperZD est à évaluer (Docs/PIPELINE_PERSONNAGES.md). |
-| Tables d'animation | `VSSpriteLibrary.cpp` ↔ `Tools/gen/gen_hero.py` / `gen_enemy_fx.py` | Doivent rester alignées. Le test `ValSerra.Assets.SheetLayout` vérifie les tailles. |
+| Tables d'animation | `VSSpriteLibrary.cpp` ↔ planche d'Aren (`Tools/pixelise`, `compose_sheet.py`) / `Tools/gen/gen_enemy_fx.py` | Doivent rester alignées. Le test `ValSerra.Assets.SheetLayout` vérifie les tailles. |
+| Héros | Aren par défaut (exploration et combat) : `/Game/ArtLocal/Aren/T_Aren_Hero_64`, 8 × 6 cellules de 64 px (profil, face, dos ; marche et attente), **locale**, hors Git | Illustrations générées non publiables ; sans la planche, le héros n'a pas de sprite. L'ancienne héroïne provisoire est retirée. |
+| Carte de démarrage | `Config/UserEngine.ini` local (ignoré) : village d'essai sur le PC du créateur ; les outils ouvrent toujours `L_Exploration` (`TOOLS_MAP`) | Le village (pack Fab) n'existe pas dans un clone public. |
 | Orientation des sprites | Verticaux, tournés vers la caméra (lacet), quad étiré de 1/cos(plongée) | Pixels carrés à l'écran. Touche 3 pour comparer. |
 | Ombres des sprites | Ombre portée par le sprite + ombre de contact (décalque) ; silhouette tournée vers le soleil en option (touche 4) | La silhouette peut ombrer le sprite lui-même : à juger sur PC. |
 | Logique | `VSCoreLogic.h` en C++ standard (animation, orientation, automate de combat) | Testable hors moteur (`Tools/logic_tests`). |
@@ -61,7 +63,8 @@ Scripts\Windows\Build.bat                      compilation incrémentale (édite
 Scripts\Windows\Setup.bat quit                 génère ce qui manque puis ferme l'éditeur
 Scripts\Windows\RunPython.bat <script.py>      script d'éditeur quelconque puis fermeture
 Scripts\Windows\RunTests.bat                   8 tests ValSerra.*
-Scripts\Windows\AutoPlay.bat                   jeu réel + pilote automatique : Saved\ValSerra\AutoPilot\*.png + rapport PASS/FAIL
+Scripts\Windows\AutoPlay.bat                   jeu réel + pilote automatique, essai d'Aren (4 directions) : Saved\ValSerra\AutoPilot\*.png + rapport PASS/FAIL
+Scripts\Windows\AutoPlay.bat demo              démo complète : exploration, réglages, collisions, combat, retour
 ```
 
 Ne jamais affirmer qu'un rendu est vérifié sans avoir regardé une capture d'`AutoPlay.bat` (ou équivalent).

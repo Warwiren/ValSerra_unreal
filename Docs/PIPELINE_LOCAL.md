@@ -20,17 +20,22 @@ Chaque commande s'exécute sans fenêtre à fermer à la main et renvoie un code
 | Étape | Commande | Preuve produite | Durée typique |
 |---|---|---|---|
 | 1. Compiler | `Scripts\Windows\Build.bat` | `Result: Succeeded` | 10 s (incrémental) |
-| 2. Générer le contenu manquant | `Scripts\Windows\Setup.bat quit` | `Saved\ValSerra\setup_log.txt`, `validation_report.json` (144 contrôles) | 1 min |
+| 2. Générer le contenu manquant | `Scripts\Windows\Setup.bat quit` | `Saved\ValSerra\setup_log.txt`, `validation_report.json` (140 contrôles) | 1 min |
 | 3. Exécuter un script d'éditeur quelconque | `Scripts\Windows\RunPython.bat Scripts\Unreal\<script>.py` | `Saved\ValSerra\run_python_log.txt` | 1 min |
 | 4. Tests d'automatisation | `Scripts\Windows\RunTests.bat` | `Saved\Automation\ValSerra\index.json`, code 0 | 1 min |
-| 5. Jouer la démo (rendu réel) | `Scripts\Windows\AutoPlay.bat` | `Saved\ValSerra\AutoPilot\*.png` + `autopilot_report.txt`, code 0 = PASS | 1 min 15 |
+| 5. Essai d'Aren (rendu réel) | `Scripts\Windows\AutoPlay.bat` | `Saved\ValSerra\AutoPilot\sprite_*.png` + `autopilot_report.txt`, code 0 = PASS | 30 s |
+| 6. Démo complète avec combat | `Scripts\Windows\AutoPlay.bat demo` | `expl_*.png`, `battle_*.png` + rapport, code 0 = PASS | 1 min 15 |
 
 `Setup.bat` reste **idempotent** : il ne recrée que ce qui manque et ne touche pas aux niveaux existants.
 `Setup.bat force` régénère tout et **écrase les retouches manuelles** : à n'utiliser qu'en connaissance de cause.
 
 ## Pilote automatique (`-VSAutoPilot`)
 
-`AutoPlay.bat` lance le vrai jeu (`UnrealEditor.exe -game`, fenêtre 1600×900) avec le pilote de `Source/ValSerraHD2D/Private/VSAutoPilot.cpp` :
+`AutoPlay.bat` lance le vrai jeu (`UnrealEditor.exe -game`, fenêtre 1600×900) avec le pilote de `Source/ValSerraHD2D/Private/VSAutoPilot.cpp`.
+
+Sans argument, c'est l'**essai d'Aren** sur la carte de démarrage (le village d'essai sur ce PC) : marche et attente vers la droite, la gauche, le bas et le haut, avec l'animation et l'image de planche notées dans le rapport.
+
+`AutoPlay.bat demo` joue la **démo complète** sur `L_Exploration` :
 
 1. exploration : capture par défaut, puis une capture par réglage (touches 1 à 5 : AA aucun / FXAA / TAA, profondeur de champ, compensation de plongée, silhouette d'ombre, Lumen) ;
 2. collisions : 4 marches de 3 à 5 s, distance parcourue, vitesse finale, blocage, chute éventuelle ;
@@ -96,3 +101,17 @@ Attente animée et planche complète :
 - `compose_sheet.py --cell 64 --out .../T_Aren_Hero_64.png <marche profil> <attente profil> <marche face> <attente face> <marche dos> <attente dos>` : rangées 0-1 = profil, 2-3 = face, 4-5 = dos (marche puis attente). Avec deux rangées seulement, toutes les directions utilisent le profil ;
 - en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture : l'attente animée est jouée si la rangée 1 existe, les vues de face et de dos si la planche a six rangées ;
 - essai : `set VS_EXTRA_ARGS=...` puis `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest sprite` : captures en marche et à l'arrêt dans les quatre directions, avec l'animation et l'image de planche notées dans le rapport.
+
+## Héros par défaut et carte de démarrage locale (3 décembre 2026)
+
+- **Aren est le héros par défaut**, en exploration comme en combat (`VSSpriteLibrary::ConfigureHero`, planche `/Game/ArtLocal/Aren/T_Aren_Hero_64`). L'ancienne héroïne provisoire (`gen_hero.py`, `T_Hero_Sheet`) a été retirée.
+- La planche d'Aren est **locale** (hors du dépôt public). Sur un autre PC, il faut d'abord la produire (`Tools/pixelise`) puis l'importer : `Scripts\Windows\RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`. Sans elle, le héros n'a pas de sprite et le journal le signale.
+- **`Config/UserEngine.ini`** (ignoré par Git) fixe la carte de démarrage de ce PC : le village d'essai `L_VillageTest`, pour l'éditeur comme pour `Play.bat`. Le supprimer pour revenir à `L_Exploration`.
+- Les outils (`RunTests`, `RunPython`, `Setup`, `Capture`) ouvrent toujours `L_Exploration` (variable `TOOLS_MAP` de `_Env.bat`), quelle que soit la carte de démarrage locale : les tests restent reproductibles.
+
+## Tester soi-même
+
+1. Fermer tout éditeur ou jeu ouvert si l'on vient de modifier le code, puis `Scripts\Windows\Build.bat` (inutile si rien n'a changé).
+2. **Dans l'éditeur** : ouvrir `ValSerraHD2D.uproject` (ou le projet ValSerraHD2D du lanceur Epic, c'est le même dossier). Le village s'ouvre ; cliquer sur **Play** (ou Alt+P).
+3. **En fenêtre autonome**, sans éditeur : `Scripts\Windows\Play.bat`. Autre carte : `Scripts\Windows\Play.bat /Game/ValSerra/Maps/L_Exploration`.
+4. Touches : ZQSD / WASD / flèches / stick pour marcher ; B pour le combat de démonstration ; 1 à 5 pour les comparaisons de rendu. Dans l'éditeur, Échap arrête la partie ; le jeu autonome se ferme avec Alt+F4 ou la croix de la fenêtre.

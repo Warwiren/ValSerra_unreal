@@ -8,5 +8,5 @@ if "%~1"=="" (
   exit /b 1
 )
 set "VS_RUN_SCRIPT=%~f1"
-"%UE_EDITOR%" "%PROJ%" -ExecutePythonScript="%PROJ_DIR%Scripts\Unreal\vs_run_and_quit.py" -unattended -nosplash
+"%UE_EDITOR%" "%PROJ%" %TOOLS_MAP% -ExecutePythonScript="%PROJ_DIR%Scripts\Unreal\vs_run_and_quit.py" -unattended -nosplash
 exit /b %ERRORLEVEL%

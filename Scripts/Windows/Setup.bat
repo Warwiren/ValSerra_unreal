@@ -14,4 +14,4 @@ for %%A in (%*) do (
 )
 echo [ValSerra] Ouverture de l'editeur et execution de Scripts\Unreal\vs_setup.py (VS_FORCE=%VS_FORCE%, VS_QUIT=%VS_QUIT%)...
 echo [ValSerra] Resultats : Saved\ValSerra\setup_log.txt et Saved\ValSerra\validation_report.json
-"%UE_EDITOR%" "%PROJ%" -ExecutePythonScript="%PROJ_DIR%Scripts\Unreal\vs_setup.py" -unattended -nosplash
+"%UE_EDITOR%" "%PROJ%" %TOOLS_MAP% -ExecutePythonScript="%PROJ_DIR%Scripts\Unreal\vs_setup.py" -unattended -nosplash

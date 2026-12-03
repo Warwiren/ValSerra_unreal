@@ -5,6 +5,9 @@ rem ---------------------------------------------------------------------------
 set "PROJ_DIR=%~dp0..\..\"
 for %%I in ("%PROJ_DIR%") do set "PROJ_DIR=%%~fI"
 set "PROJ=%PROJ_DIR%ValSerraHD2D.uproject"
+rem Carte d'ouverture des outils (tests, scripts) : celle du depot, quelle que soit la carte de demarrage locale (Config\UserEngine.ini).
+set "TOOLS_MAP="
+if exist "%PROJ_DIR%Content\ValSerra\Maps\L_Exploration.umap" set "TOOLS_MAP=/Game/ValSerra/Maps/L_Exploration"
 
 if not defined UE_VERSION set "UE_VERSION=5.6"
 if defined UE_ROOT goto :check

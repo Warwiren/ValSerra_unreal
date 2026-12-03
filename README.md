@@ -65,6 +65,8 @@ Pour jouer :
 - dans l'éditeur, bouton Play, depuis `L_Exploration` ;
 - ou en fenêtre autonome avec `Scripts\Windows\Play.bat`.
 
+Le héros est Aren, dont la planche de sprites est une ressource **locale** non publiée ici : sans elle, le héros n'a pas de sprite. Voir `Docs/PIPELINE_LOCAL.md`, sections « Héros par défaut » et « Tester soi-même ».
+
 | Touche | Action |
 |---|---|
 | ZQSD / WASD / flèches / stick gauche | se déplacer |
@@ -81,7 +83,7 @@ Autres scripts :
 | Script | Rôle |
 |---|---|
 | `Scripts\Windows\RunTests.bat` | tests d'automatisation `ValSerra.*` |
-| `Scripts\Windows\AutoPlay.bat` | démonstration jouée sans intervention, captures et rapport (`Saved\ValSerra\AutoPilot`) |
+| `Scripts\Windows\AutoPlay.bat` | essai d'Aren joué sans intervention (marche et attente dans les 4 directions), captures et rapport (`Saved\ValSerra\AutoPilot`) ; `AutoPlay.bat demo` : démonstration complète avec combat |
 | `Scripts\Windows\RunPython.bat <script.py>` | exécute un script d'éditeur puis ferme l'éditeur |
 | `Scripts\Windows\Setup.bat quit` | génération sans surveillance (l'éditeur se ferme à la fin) |
 | `Scripts\Windows\Capture.bat` | capture du cadrage d'exploration |
