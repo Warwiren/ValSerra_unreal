@@ -10,6 +10,10 @@ Spécification de design : [PERSONNAGE_PILOTE_AREN.md](PERSONNAGE_PILOTE_AREN.md
 
 ## À coller
 
+**Ton rôle** : tu génères des images avec ton outil de génération. Si tu n'as pas d'outil de génération d'images, dis-le immédiatement et ne fais rien d'autre.
+Avance **un lot à la fois** et attends ma validation avant le lot suivant.
+Joins à ce message, s'ils existent : l'image de référence d'intention, puis l'illustration maîtresse validée (à partir du lot 2).
+
 **Projet** : Val'Serra, RPG HD-2D (personnages en pixel art dans des décors 3D éclairés).
 **Référence de qualité prioritaire** : Final Fantasy Resonance, en illustration et en sprites de combat.
 **Référence d'intention** (ne pas copier) : un jeune épéiste souriant, en armure légère sur une tunique à capuche, pantalon ample rentré dans des jambières, épée longue tenue basse.
