@@ -226,3 +226,14 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
   - le contour sombre extérieur se perd en partie à la réduction ;
   - léger flou de traînée sur les pieds pendant la marche (anti-crénelage temporel), aussi visible sur l'ancien héros.
 - Limites de l'essai : seule la marche de profil existe ; marcher vers le haut ou le bas montre aussi le profil, et l'attente est une image fixe.
+## 14. Lot 4 : essai dans un décor dense (village du pack Fab, 3 décembre 2026)
+
+- Le décor de `L_Exploration` n'est pas représentatif de la qualité visée (FF Resonance, Octopath Traveler 2). Essai refait dans `L_VillageTest` (Advanced Village Pack, local), avec trois passages comparés : ancien héros d'essai, Aren 64 px, Aren 64 px avec contour. **Vérifié dans Unreal** (captures réelles, PASS).
+- Nouvelle option `--outline 0.3` de `pixelise_sheet.py` : contour extérieur de 1 px, couleur des pixels voisins assombrie (contour sélectif, pas noir uniforme).
+- Constats :
+  - Aren se lit mieux sur l'herbe et les dalles grises que sur les pavés bruns de `L_Exploration` ;
+  - **le contour améliore nettement la silhouette**, surtout sur l'herbe et à côté des toits : retenu par défaut (`T_Aren_Walk_64_Contour`) ;
+  - les deux problèmes restants viennent de la scène, pas d'Aren :
+    - **occultation** : maisons et charrettes cachent le héros, entièrement sur une partie de la marche vers la droite. Dans un décor dense, il faut estomper les objets qui le masquent, ou afficher sa silhouette à travers ;
+    - **dominante jaune et surexposition** de l'éclairage de cette copie de niveau : l'étalonnage reste à régler.
+- Choix proposé : sprites en **64 px, pixels de 3 cm, avec contour**. Validation finale quand un décor au niveau visé existera.

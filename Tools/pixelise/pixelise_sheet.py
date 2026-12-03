@@ -117,6 +117,26 @@ def kmeans_palette(colors: np.ndarray, k: int, iters: int = 30, seed: int = 7) -
     return np.round(cent).clip(0, 255)
 
 
+def add_outline(sheet: np.ndarray, factor: float) -> np.ndarray:
+    """Contour extérieur « sélectif » : chaque pixel transparent touchant le personnage (4 voisins)
+    prend la moyenne des voisins opaques multipliée par `factor`. Détache la silhouette d'un décor
+    de même teinte sans la noircir uniformément."""
+    op = sheet[..., 3] > 0
+    rgb = sheet[..., :3].astype(np.float32)
+    acc = np.zeros_like(rgb)
+    cnt = np.zeros(op.shape, np.float32)
+    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        sh_op = np.roll(op, (dy, dx), axis=(0, 1))
+        sh_rgb = np.roll(rgb, (dy, dx), axis=(0, 1))
+        acc += sh_rgb * sh_op[..., None]
+        cnt += sh_op
+    edge = (~op) & (cnt > 0)
+    out = sheet.copy()
+    out[edge, :3] = np.clip(acc[edge] / cnt[edge][:, None] * factor, 0, 255).astype(np.uint8)
+    out[edge, 3] = 255
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('input')
@@ -127,6 +147,8 @@ def main() -> None:
     ap.add_argument('--colors', type=int, default=32)
     ap.add_argument('--dark-luma', type=float, default=55.0)
     ap.add_argument('--dark-share', type=float, default=0.3)
+    ap.add_argument('--outline', type=float, default=0.0,
+                    help='contour extérieur de 1 px, couleur des voisins assombrie (0 = aucun, 0.3 = contour sombre teinté)')
     ap.add_argument('--preview-scale', type=int, default=6)
     ap.add_argument('--fps', type=float, default=10.0)
     ap.add_argument('--out', required=True)
@@ -150,6 +172,8 @@ def main() -> None:
     idx = np.argmin(((rgb[:, None, :] - pal[None]) ** 2).sum(-1), axis=1)
     sheet[..., :3] = pal[idx].reshape(sheet.shape[0], sheet.shape[1], 3).astype(np.uint8)
     sheet[~opaque] = 0
+    if a.outline > 0:
+        sheet = add_outline(sheet, a.outline)
 
     os.makedirs(a.out, exist_ok=True)
     base = os.path.join(a.out, a.name)
