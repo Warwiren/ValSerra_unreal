@@ -164,3 +164,14 @@ Si de l'IA générative est utilisée pour des images livrées, Steam impose une
 - Les sources d'Aren v2 sont générées dans une conversation disposant d'un outil d'images, à partir du brief [BRIEF_GENERATION_AREN_V2.md](BRIEF_GENERATION_AREN_V2.md) :
   illustration maîtresse, fiche de rotation, dialogues, planches de sprites.
 - Le laboratoire Unreal prend en charge la pixelisation, l'intégration et le système de dialogue.
+
+## 9. Lot 1 validé : illustration maîtresse (3 décembre 2026)
+
+- **Retenue : l'illustration générée par ChatGPT.** Celle de Gemini est écartée : une seule épaulière, étoile du mauvais côté, plastron sommaire, rendu plus simple.
+- **Écarts acceptés par le créateur**, qui deviennent la référence :
+  - **écharpe ocre** courte autour du cou, sur la capuche, avec de fins liserés ocre à l'ourlet de la tunique : c'est la signature chaude d'Aren, lisible même en pixel art ;
+  - tunique matelassée un peu plus sombre et plus chaude que l'anthracite prévu ;
+  - seconde gemme d'Aether cyan sur le pommeau de l'épée.
+- **Règle** : tous les lots suivants se font dans **la même conversation ChatGPT**, avec cette illustration jointe. On ne mélange pas les générateurs, car leurs styles diffèrent.
+- Fichier local, non publié : `ArtSource/Characters/Aren/v2/lot1_illustration/`. La copie actuelle est le WebP compressé du chat ; y déposer le **PNG original** téléchargé depuis ChatGPT.
+- Brief mis à jour : écharpe, liserés et gemme du pommeau ajoutés au message 0.

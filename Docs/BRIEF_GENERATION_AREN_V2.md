@@ -39,7 +39,8 @@ CHARACTER — "Aren" (keep identical in every image):
 - Male hero, 19, 1.75 m, slim and athletic, about 7 heads tall. Approachable, confident, honest smile.
 - Hair: short, messy, spiky brown (#8A5A36, highlights #C08850, shadows #5A3A24), one cowlick.
 - Eyes: grey (#7E8FA0).
-- Hood folded around the neck and shoulders + long-sleeved quilted gambison tunic: CHARCOAL (#3E434A, shadows #2B2E33).
+- Hood folded around the neck and shoulders + long-sleeved quilted gambison tunic: CHARCOAL (#3E434A, shadows #2B2E33),
+  with a short OCHRE scarf (#C8742E) wrapped around the neck over the hood, and thin ochre trims on the tunic hem.
 - Light steel armor (#B9C2CC, shadows #7D8792, highlights #E8EEF2), clearly separate plates: short breastplate,
   two pauldrons (the RIGHT one larger and engraved with an eight-pointed star), vambraces, articulated gauntlets,
   knee guards, greaves, sabatons.
@@ -47,7 +48,7 @@ CHARACTER — "Aren" (keep identical in every image):
   two side pouches.
 - Brown trousers (#6B4F38), baggy and puffed above the knee guards.
 - Sword: longsword, bright blade, crossguard shaped like star branches, grip wrapped in OCHRE leather (#C8742E).
-  Ochre is his only warm accent; cyan is reserved for Aether magic.
+  A cyan Aether gem is set in the pommel. Ochre (scarf, trims, grip) is his only warm accent; cyan is reserved for Aether.
 FORBIDDEN: no blue or green on any fabric, no long cape or trailing cloth, no gold patterns on fabric,
 no firearms, no text, no labels, no logo, no watermark.
 
