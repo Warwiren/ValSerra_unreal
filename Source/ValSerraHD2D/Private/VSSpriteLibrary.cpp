@@ -200,7 +200,8 @@ namespace VSSpriteLibrary
 		}
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroBattleSheet));
 		// Planche composée (ArtSource/.../lot5_combat/pixel/T_Aren_Battle_96.json) : 0 garde, 1 attaque, 2 marche,
-		// 3 coup reçu, 4 parade, 5 victoire, 6 K.O., 7 attaque (variante v2).
+		// 3 coup reçu, 4 parade, 5 victoire (8 cases) suivie de la rangée 6 (3 cases), 6 K.O. (cases 3 à 5),
+		// 7 attaque (variante v2).
 		Sprite->Columns = 8;
 		Sprite->Rows = 8;
 		Sprite->FramePixels = FIntPoint(96, 96);
@@ -225,11 +226,12 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 1, 2, 6.f, false));
 		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
 		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(4, 0, 2, 6.f, false));
-		// Victoire, rythmée par répétition d'images dans la planche (8 images/s) : pose, poing levé,
-		// cri tenu 0,5 s (de 0,25 à 0,75 s), puis pose calme tenue.
-		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 7, 8.f, false));
+		// Victoire (8 dessins, rythmés par répétition dans la planche), 10 images/s : pose, bouche ouverte, poing
+		// à mi-hauteur, poing levé, cri alterné sur deux dessins (0,4 à 0,8 s), clin d'œil, pose calme tenue.
+		// Les 11 images continuent de la rangée 5 sur le début de la rangée 6 (index de planche 40 à 50).
+		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 11, 10.f, false));
 		// K.O. : chancelle, à genoux, au sol (tenu).
-		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 0, 3, 4.f, false));
+		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 3, 3, 4.f, false));
 		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), VSAssetPaths::HeroBattleSheet,
 			bAttackV2 ? TEXT("v2") : TEXT("v1"));
 		return true;

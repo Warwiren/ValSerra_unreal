@@ -494,3 +494,31 @@ Captures : `Saved/ValSerra/SpriteTest/Visage/victoire_portrait/`.
 Comparaison : `Saved/ValSerra/SpriteTest/Visage/jeu_avant_apres.png`.
 
 **Pas encore fait :** les sprites d'exploration (`T_Aren_Hero_64`) n'ont pas reçu la passe visage.
+
+## 24. Victoire : 8 images intermédiaires (3 décembre 2026)
+
+Nouvelle planche de victoire en 8 images (`lot5_combat/Aren_combat_victoire_v2.png`, local) : de la garde au poing levé, cri, puis clin d'œil et retour au calme.
+
+**Pixelisation :**
+- même réglage que la première victoire (`--ref-frame 1 --height 52.2 --anchor feet --feet-x 45.5`, palette de la marche) ;
+- nouvelle option `--keep-warm` : un pixel clair et chaud (peau) ne peut prendre qu'une couleur chaude de la palette. Sans elle, la peau de cette source (≈ fcdac2) tombait sur un gris (dfd9d9) et le visage devenait terne.
+
+**Rythme :** séquence 0, 1, 2, 3, 4, 5, 4, 5, 6, 6, 7 à 10 images/s (1,1 s). Le poing tenu oscille une fois ; la pose calme est tenue. La séquence déborde sur la rangée 6 ; le K.O. y occupe les colonnes 3 à 5.
+
+**Mise en scène :** saut à 0,38 s pendant 0,3 s (cri), portrait à 1,1 s.
+
+**Passe visage :**
+- yeux ouverts au début ;
+- yeux ouverts et bouche au poing levé ;
+- yeux fermés et bouche au cri ;
+- clin d'œil et pose calme les yeux fermés.
+
+**Vérifié dans Unreal :**
+- 8/8 tests ; démo complète PASS ;
+- images affichées : 41 à 0,15 s, 44 à 0,45 s, 48 à 0,85 s, 50 à 1,25 s et à 2,7 s ;
+- défaite forcée (`-VSBattleHeroHP=1`) : K.O. 51, 52, 53 puis tenu, PASS ;
+- peau chaude et visage lisible sur les captures.
+
+Captures : `Saved/ValSerra/SpriteTest/Visage/victoire_v2_jeu.png` et `victoire_v2/`.
+
+**À noter :** la source est une copie compressée (webp) de l'image envoyée dans la conversation. L'original PNG de ChatGPT donnerait des couleurs un peu plus franches.

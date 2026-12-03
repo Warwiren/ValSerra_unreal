@@ -111,17 +111,17 @@ public:
 
 	/** Arrivée du portrait après le début de la victoire (s). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	float VictoryPortraitDelay = 1.f;
+	float VictoryPortraitDelay = 1.1f;
 
 	/** Petit saut du héros pendant le cri de victoire (cm) et son moment (s). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
 	float VictoryHopHeight = 14.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	float VictoryHopStart = 0.22f;
+	float VictoryHopStart = 0.38f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	float VictoryHopDuration = 0.28f;
+	float VictoryHopDuration = 0.3f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
 	TSoftObjectPtr<UTexture2D> VictoryPortrait;

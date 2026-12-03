@@ -244,6 +244,8 @@ def main() -> None:
                     help="sans --grid : axe de chaque image, centre de la tête (défaut) ou milieu des pieds (pieds immobiles)")
     ap.add_argument('--feet-x', type=float, default=None,
                     help='avec --anchor feet : colonne du milieu des pieds dans la case produite (aligne plusieurs planches)')
+    ap.add_argument('--keep-warm', action='store_true',
+                    help='les pixels chauds et clairs (peau) ne prennent que des couleurs chaudes de la palette')
     ap.add_argument('--colors', type=int, default=32)
     ap.add_argument('--palette-from', default=None,
                     help="JSON d'une autre planche : réutilise sa palette (cohérence entre animations)")
@@ -294,7 +296,13 @@ def main() -> None:
     else:
         pal = kmeans_palette(sheet[opaque][:, :3], a.colors)
     rgb = sheet[..., :3].reshape(-1, 3).astype(np.float32)
-    idx = np.argmin(((rgb[:, None, :] - pal[None]) ** 2).sum(-1), axis=1)
+    dist = ((rgb[:, None, :] - pal[None]) ** 2).sum(-1)
+    if a.keep_warm:
+        # Peau claire : une couleur chaude (rouge > bleu) ne doit pas tomber sur un gris de l'armure.
+        warm_px = (rgb[:, 0] - rgb[:, 2] > 25) & (rgb[:, 0] > 180)
+        warm_pal = pal[:, 0] - pal[:, 2] > 20
+        dist[np.ix_(warm_px, ~warm_pal)] = np.inf
+    idx = np.argmin(dist, axis=1)
     sheet[..., :3] = pal[idx].reshape(sheet.shape[0], sheet.shape[1], 3).astype(np.uint8)
     sheet[~opaque] = 0
 
@@ -340,7 +348,7 @@ def main() -> None:
         'character_height_px': a.height, 'scale_source_px_per_px': round(scale, 3),
         'colors': int(len(pal)), 'source_heights': heights, 'outline': a.outline,
         'line_tint': a.line_tint, 'dark_share': a.dark_share,
-        'ref_frame': a.ref_frame or None, 'drop_ref': a.drop_ref, 'grid': a.grid, 'keep': a.keep,
+        'ref_frame': a.ref_frame or None, 'drop_ref': a.drop_ref, 'grid': a.grid, 'keep': a.keep, 'keep_warm': a.keep_warm,
         'anchor': a.anchor if not a.grid else None, 'feet_x': a.feet_x,
         'breath': pattern, 'breath_split': a.breath_split if pattern else None,
         'palette': [[int(round(c)) for c in col] for col in pal],

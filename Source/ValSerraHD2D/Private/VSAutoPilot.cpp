@@ -266,7 +266,7 @@ void AVSPlayerController::TickAutoPilot()
 		case VSLogic::EBattlePhase::Defeat:
 		{
 			// Série de captures de l'animation de fin (victoire, ou K.O. si -VSBattleHeroHP force la défaite) :
-			// les trois premières au ralenti comme la frappe, puis 1,15 s (arrivée du portrait) et 2,6 s (portrait et
+			// les trois premières au ralenti comme la frappe, puis 1,25 s (arrivée du portrait) et 2,7 s (portrait et
 			// réplique entière, en victoire).
 			const bool bWin = Phase == VSLogic::EBattlePhase::Victory;
 			if (!bWin && !FCString::Strifind(FCommandLine::Get(), TEXT("VSBattleHeroHP=")))
@@ -275,7 +275,7 @@ void AVSPlayerController::TickAutoPilot()
 				AutoFinish(false);
 				break;
 			}
-			static const float Times[] = {0.15f, 0.4f, 0.8f, 1.15f, 2.6f};
+			static const float Times[] = {0.15f, 0.45f, 0.85f, 1.25f, 2.7f};
 			constexpr int32 NumTimes = UE_ARRAY_COUNT(Times);
 			UGameplayStatics::SetGlobalTimeDilation(this, AutoStep < 3 ? 0.25f : 1.f);
 			if (AutoStep < NumTimes && PT >= Times[AutoStep])
