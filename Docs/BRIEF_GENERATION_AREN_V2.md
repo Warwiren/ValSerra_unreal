@@ -1,78 +1,150 @@
-# Brief de génération : Aren v2 (à coller dans la conversation qui génère les images)
+# Brief de génération : Aren v2 pour ChatGPT (génération d'images)
 
-Ce brief sert à produire, dans une conversation disposant d'un outil de génération d'images, les sources d'Aren v2.
+Ce document sert à produire les sources d'Aren v2 avec **ChatGPT Pro** (génération d'images d'OpenAI).
 La pixelisation, l'intégration dans Unreal et le système de dialogue sont faits dans le laboratoire Unreal (`claude/hd2d-lab`).
 Spécification de design : [PERSONNAGE_PILOTE_AREN.md](PERSONNAGE_PILOTE_AREN.md) § 3 et [images/aren_v2_fiche.svg](images/aren_v2_fiche.svg).
 
-> Steam impose de déclarer sur la page du jeu tout contenu généré par IA livré au joueur (images, sprites).
+## Mode d'emploi
+
+1. **Une seule conversation ChatGPT pour tout Aren.** La cohérence se garde mieux quand le personnage reste dans le fil.
+2. Coller d'abord le **message 0** (fiche du personnage), puis les prompts **un par un**, dans l'ordre.
+3. **Une image par demande.** ChatGPT réussit mal une grande planche d'un coup ; mieux vaut plusieurs petites demandes.
+4. Pour corriger une image, demander une **retouche ciblée** : « Garde exactement le même personnage, la même pose et le même cadrage ; change seulement… ».
+   C'est aussi la méthode pour les expressions : on garde la pose et on ne change que le visage.
+5. Joindre la référence d'intention au message 0, puis **l'illustration maîtresse validée** à chaque nouveau lot.
+6. Télécharger chaque image en PNG et la ranger dans `ArtSource/Characters/Aren/v2/<lot>/`, avec un nom explicite.
+7. Si ChatGPT refuse ou dévie (texte ajouté, couleurs changées, personnage différent), le dire tel quel et redemander : les prompts ci-dessous sont faits pour être répétés.
+
+Limites à connaître :
+- tailles disponibles : carré 1024×1024, portrait 1024×1536, paysage 1536×1024 ;
+- le « pixel art » de ChatGPT n'est pas toujours aligné sur une grille de pixels : notre outil de pixelisation le remet au propre (taille, palette, contour) ;
+- la cohérence d'une image d'animation à l'autre n'est jamais parfaite : on vise des poses clés propres, que la pixelisation harmonise ;
+- Steam impose de **déclarer** sur la page du jeu les images générées par IA livrées au joueur.
+
+Les prompts sont en anglais : le générateur y suit généralement plus fidèlement les détails. Les consignes autour sont en français.
 
 ---
 
-## À coller
+## Message 0 : fiche du personnage (à coller en premier, avec l'image de référence)
 
-**Ton rôle** : tu génères des images avec ton outil de génération. Si tu n'as pas d'outil de génération d'images, dis-le immédiatement et ne fais rien d'autre.
-Avance **un lot à la fois** et attends ma validation avant le lot suivant.
-Joins à ce message, s'ils existent : l'image de référence d'intention, puis l'illustration maîtresse validée (à partir du lot 2).
+```
+I am making Val'Serra, an original HD-2D JRPG: pixel-art characters in detailed, lit 3D environments.
+Quality target: high-end modern JRPG character art — clean confident anime lineart, painterly cel shading
+with soft gradients, rich costume detail, crisp metal highlights, warm light from the upper left.
 
-**Projet** : Val'Serra, RPG HD-2D (personnages en pixel art dans des décors 3D éclairés).
-**Référence de qualité prioritaire** : Final Fantasy Resonance, en illustration et en sprites de combat.
-**Référence d'intention** (ne pas copier) : un jeune épéiste souriant, en armure légère sur une tunique à capuche, pantalon ample rentré dans des jambières, épée longue tenue basse.
-Le personnage doit être **original**.
+The attached image is only a reference of INTENT (a young smiling swordsman in light armor over a hooded tunic,
+baggy trousers tucked into greaves, longsword held low). Do NOT copy that character: design an ORIGINAL one.
 
-### Le personnage : Aren
+CHARACTER — "Aren" (keep identical in every image):
+- Male hero, 19, 1.75 m, slim and athletic, about 7 heads tall. Approachable, confident, honest smile.
+- Hair: short, messy, spiky brown (#8A5A36, highlights #C08850, shadows #5A3A24), one cowlick.
+- Eyes: grey (#7E8FA0).
+- Hood folded around the neck and shoulders + long-sleeved quilted gambison tunic: CHARCOAL (#3E434A, shadows #2B2E33).
+- Light steel armor (#B9C2CC, shadows #7D8792, highlights #E8EEF2), clearly separate plates: short breastplate,
+  two pauldrons (the RIGHT one larger and engraved with an eight-pointed star), vambraces, articulated gauntlets,
+  knee guards, greaves, sabatons.
+- Wide leather belt (#6B4128 / #94603A) with a BRASS buckle (#C9A24A) set with a glowing CYAN Aether gem (#48D8E8),
+  two side pouches.
+- Brown trousers (#6B4F38), baggy and puffed above the knee guards.
+- Sword: longsword, bright blade, crossguard shaped like star branches, grip wrapped in OCHRE leather (#C8742E).
+  Ochre is his only warm accent; cyan is reserved for Aether magic.
+FORBIDDEN: no blue or green on any fabric, no long cape or trailing cloth, no gold patterns on fabric,
+no firearms, no text, no labels, no logo, no watermark.
 
-- Héros, 19 ans, 1,75 m, élancé et athlétique, proportions d'environ 7 têtes.
-- Abordable, confiant, sourire franc.
-- **Cheveux** : bruns (`#8A5A36`, reflets `#C08850`, ombres `#5A3A24`), courts, en bataille, une mèche rebelle.
-- **Yeux** : gris (`#7E8FA0`).
-- **Capuche** repliée autour du cou et des épaules, et **tunique** à manches longues matelassée façon gambison : **anthracite** (`#3E434A`, ombres `#2B2E33`).
-- **Armure légère en acier** (`#B9C2CC`, ombres `#7D8792`, reflets `#E8EEF2`), en plaques bien séparées :
-  - plastron court ;
-  - deux épaulières, la **droite plus grande, frappée d'une étoile à huit branches** ;
-  - canons d'avant-bras, gantelets articulés ;
-  - genouillères, jambières, solerets.
-- **Ceinture** large en cuir (`#6B4128`, `#94603A`), **boucle en laiton** (`#C9A24A`) sertie d'une **gemme d'Aether cyan lumineuse** (`#48D8E8`), deux sacoches.
-- **Pantalon** brun (`#6B4F38`), ample et bouffant au-dessus des genouillères.
-- **Épée** : épée longue, lame claire, garde en branches d'étoile, **poignée gainée de cuir ocre** (`#C8742E`).
-  L'ocre est le **seul accent chaud** du personnage ; le cyan est réservé à l'Aether.
-- **Interdits** :
-  - aucun bleu ni vert sur les tissus ;
-  - pas de cape longue ni de traîne ;
-  - pas de motifs dorés sur les tissus ;
-  - pas d'arme à feu ;
-  - pas de texte ni de filigrane.
+Reply only "OK" for now; I will ask for images one at a time.
+```
 
-### Règles de cohérence
+---
 
-1. Produire d'abord **l'illustration maîtresse** (lot 1). La joindre comme référence à **toutes** les générations suivantes.
-2. Le même personnage, la même tenue, les mêmes couleurs partout. Vérifier à chaque image : épaulière à l'étoile du bon côté, gemme cyan, poignée ocre.
-3. Fond **uni**, sans décor ni ombre portée au sol : blanc pour les illustrations, **vert `#00FF00`** pour les planches de sprites (détourage automatique).
+## Lot 1 : illustration maîtresse (à valider avant tout le reste)
 
-### Livrables
+```
+Image 1 — master illustration of Aren. Portrait format 1024x1536. Full body, head to feet fully visible,
+three-quarter front view, standing in a light heroic contrapposto, his RIGHT hand resting on the pommel of the
+sword held low, left hand on his belt. Plain white background, no ground shadow, no props, no text.
+High-end JRPG key-art rendering as described.
+```
 
-| Lot | Contenu | Format |
-|---|---|---|
-| 1. Illustration maîtresse | Aren en pied, trois-quarts face, main sur la garde de l'épée tenue basse, style illustration de Final Fantasy Resonance | 1 image, au moins 2048 px de haut, fond blanc |
-| 2. Fiche de rotation | face, profil droit, dos ; même échelle ; pose neutre, bras légèrement écartés | 1 planche, 3 vues alignées sur la même ligne de sol, fond blanc |
-| 3. Dialogues | 2 poses : **repos** (main sur la garde) et **combat** (épée tirée, garde haute) ; pour chacune, 6 expressions : neutre, déterminé, surpris, sourire, douleur, colère | même cadrage (en pied) et même échelle pour les 12 images, fond blanc |
-| 4. Sprites d'exploration | **attente** 8 images et **marche** 8 images, en 3 vues : profil droit, face, dos | style pixel art HD-2D ; une planche par animation et par vue ; une ligne de 8 images de même taille ; pieds sur la même ligne ; personnage d'environ 90 px de haut par image ; fond `#00FF00` |
-| 5. Sprites de combat (profil droit) | attente 8, élan 4, attaque 6, coup reçu 3, garde 2, victoire 4, K.O. 4 | mêmes règles que le lot 4 |
+Points à vérifier :
+- épaulière **droite** plus grande, avec l'étoile ;
+- gemme **cyan** sur la boucle en laiton ;
+- poignée **ocre** ;
+- tunique **anthracite** et aucun bleu ;
+- pas de cape.
 
-### Livraison
+Si un détail manque, demander une retouche ciblée. **Ne passer au lot 2 qu'une fois cette image validée.**
 
-Une archive par lot, par exemple `ValSerra_AREN_V2_lot1_illustration.zip`.
-Noms de fichiers explicites, par exemple `dialogue_repos_determine.png` ou `walk_face_0..7.png`.
-Dépôt sur le Drive (`Assets/`) ou dans `ArtSource/Characters/Aren/v2/`, sur le PC.
+## Lot 2 : fiche de rotation
+
+```
+Image 2 — turnaround sheet of the SAME Aren as the master illustration (attached). Landscape 1536x1024.
+Three full-body views side by side at the exact same scale, feet on the same baseline: FRONT, RIGHT PROFILE, BACK.
+Neutral standing pose, arms slightly away from the body, sword sheathed at the left hip.
+Plain white background, no text, no labels.
+```
+
+## Lot 3 : dialogues (personnage en pied, façon Epic Seven)
+
+Faire d'abord la **pose**, puis les **expressions** par retouche ciblée de cette image.
+
+```
+Image 3a — dialogue pose "REST" of the SAME Aren (attached). Portrait 1024x1536, full body, three-quarter front,
+relaxed, right hand on the sword pommel, sword held low. TRANSPARENT background, no text.
+Expression: NEUTRAL.
+```
+
+Puis, pour chaque expression, en retouche de l'image 3a :
+
+```
+Keep exactly the same character, pose, framing and size. Change ONLY the facial expression to: DETERMINED.
+```
+
+Expressions, dans l'ordre : `DETERMINED`, `SURPRISED`, `SMILING`, `IN PAIN`, `ANGRY`.
+
+```
+Image 3b — dialogue pose "COMBAT" of the SAME Aren (attached). Portrait 1024x1536, full body, three-quarter front,
+sword drawn and raised in a high guard with both hands, balanced fighting stance. TRANSPARENT background, no text.
+Expression: NEUTRAL.
+```
+
+Même chose pour ses 5 expressions.
+
+## Lot 4 : sprites d'exploration
+
+Une image par animation et par vue. Faire **profil droit** d'abord ; si le résultat convient, faire face et dos.
+
+```
+Image 4 — HD-2D pixel-art sprite sheet of the SAME Aren (attached), WALK cycle, RIGHT PROFILE view.
+Landscape 1536x1024, 8 frames in a 4x2 grid, every frame the same size and scale, character about 90% of the frame
+height, feet on the same baseline in every frame. Crisp pixel art with a limited palette and no anti-aliasing,
+consistent outline, same colors as the master illustration. TRANSPARENT background, no grid lines, no text.
+```
+
+Puis, sur le même modèle :
+- `IDLE` : 8 images de respiration, pieds immobiles ;
+- vues `FRONT` et `BACK`, pour la marche et pour l'attente.
+
+## Lot 5 : sprites de combat (profil droit)
+
+Même prompt que le lot 4. Remplacer l'animation et le nombre d'images, en gardant la grille 4×2 et en laissant les cases vides au besoin :
+- `BATTLE IDLE` 8 ;
+- `DASH FORWARD` 4 ;
+- `SWORD ATTACK` 6, avec la frappe au milieu ;
+- `HIT REACTION` 3 ;
+- `GUARD` 2 ;
+- `VICTORY` 4 ;
+- `KNOCKED OUT` 4.
 
 ---
 
 ## Ce qui est fait ensuite dans le laboratoire Unreal
 
-- **Pixelisation** reproductible des lots 4 et 5 : détourage du vert, réduction par couleur médiane sans agrandissement, palette commune de 24 à 32 couleurs, ancrage aux pieds.
+- **Pixelisation** reproductible des lots 4 et 5 :
+  - détourage ;
+  - réduction par couleur médiane, sans agrandissement ;
+  - palette commune de 24 à 32 couleurs ;
+  - ancrage aux pieds.
+
   Sortie : planches au format de `UVSSpriteComponent`.
-- **Dialogues façon Epic Seven** :
-  - personnages en pied, superposés ;
-  - l'interlocuteur muet est assombri ;
-  - changement de pose et d'expression par réplique ;
-  - boîte de texte façon parchemin.
+- **Dialogues façon Epic Seven** : personnages en pied superposés, interlocuteur muet assombri, changement de pose et d'expression par réplique, boîte façon parchemin.
 - Captures réelles par le pilote automatique, pour validation par le créateur.
