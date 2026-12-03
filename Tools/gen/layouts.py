@@ -100,10 +100,11 @@ def exploration():
              'props': EXPLORATION_CAMERA, 'bounds_extent': [300, 420, 50]},
             {'class': '/Script/ValSerraHD2D.VSEncounterActor', 'loc': [-500, 1020, 0], 'yaw': 0, 'label': 'Rencontre_Ronceux'},
         ],
+            # Éclairage de jour neutre (Docs/RENDU_HD2D.md, 3 décembre 2026).
         'lighting': {
-            'sun': {'yaw': -40, 'pitch': -27, 'intensity': 7.0, 'color': [255, 206, 158]},
-            'sky_intensity': 1.0,
-            'fog': {'density': 0.018, 'height_falloff': 0.25, 'volumetric': True, 'color': [255, 214, 170], 'start': 1500},
+            'sun': {'yaw': -40, 'pitch': -27, 'intensity': 11.0, 'color': [255, 240, 220]},
+            'sky_intensity': 2.5,
+            'fog': {'density': 0.006, 'height_falloff': 0.25, 'volumetric': True, 'color': [190, 210, 235], 'start': 1500},
             'points': [
                 {'loc': [344, 80, 228], 'intensity': 40, 'radius': 700, 'color': WARM, 'label': 'Lumiere_Lanterne_1'},
                 {'loc': [-744, 760, 228], 'intensity': 40, 'radius': 700, 'color': WARM, 'label': 'Lumiere_Lanterne_2'},
@@ -152,9 +153,9 @@ def battle():
             {'class': '/Script/ValSerraHD2D.VSHeroCombatant', 'loc': [-30, 300, 0], 'yaw': 0, 'label': 'Heros'},
         ],
         'lighting': {
-            'sun': {'yaw': -60, 'pitch': -22, 'intensity': 6.0, 'color': [255, 190, 140]},
-            'sky_intensity': 0.9,
-            'fog': {'density': 0.025, 'height_falloff': 0.3, 'volumetric': True, 'color': [255, 200, 160], 'start': 1200},
+            'sun': {'yaw': -60, 'pitch': -22, 'intensity': 10.0, 'color': [255, 236, 214]},
+            'sky_intensity': 2.2,
+            'fog': {'density': 0.008, 'height_falloff': 0.3, 'volumetric': True, 'color': [190, 210, 235], 'start': 1200},
             'points': [
                 {'loc': [424, 600, 228], 'intensity': 40, 'radius': 700, 'color': WARM, 'label': 'Lumiere_Lanterne'},
                 {'loc': [-200, 0, 260], 'intensity': 18, 'radius': 900, 'color': [180, 200, 255], 'label': 'Lumiere_Debouchage'},
