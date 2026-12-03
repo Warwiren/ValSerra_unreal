@@ -319,6 +319,7 @@ Non-régression : 8/8 tests, démo complète avec combat PASS.
 Le combat sort des essais de routine : `AutoPlay.bat` joue l'essai d'Aren dans le village, `AutoPlay.bat demo` la démo complète.
 
 **Vérifié dans Unreal** : essai d'Aren dans le village PASS (attente de face, image 26 ; marche de dos, image 35) ; démo complète avec combat PASS, captures du combat regardées ; 8/8 tests ; validation 140/140.
+
 ## 19. Essai d'un bord plus fin (3 décembre 2026)
 
 Remarque du créateur : la bordure noire est trop épaisse. **Vérifié hors moteur** : le bord de la planche faisait 2 px presque noirs (luminance moyenne 7 puis 17 sur 255), parce que le contour ajouté (`--outline 0.55`) assombrit les pixels voisins, qui sont déjà le trait noir de l'illustration. Le « contour sélectif » ne pouvait donc pas être coloré.
