@@ -14,6 +14,13 @@ namespace VSSpriteLibrary
 	// Aren : cellules 64x64, 8 colonnes x 6 rangées (texture 512x384) ; profil, face et dos, marche et attente.
 	VALSERRAHD2D_API void ConfigureHero(UVSSpriteComponent* Sprite);
 
+	/**
+	 * Aren en combat : planche T_Aren_Battle_96 (cases de 96 px, même échelle de 3 cm par pixel) si elle a été
+	 * importée. Rangées : 0 garde de combat (respiration), 1 attaque à l'épée (6 images), 2 marche de profil.
+	 * Renvoie false (planche d'exploration conservée) si elle est absente. À appeler avant le BeginPlay du sprite.
+	 */
+	VALSERRAHD2D_API bool ApplyHeroBattleSheet(UVSSpriteComponent* Sprite);
+
 	// « Ronceux » (adversaire) : cellules 64x64, 6 colonnes x 4 lignes (texture 384x256).
 	VALSERRAHD2D_API void ConfigureRonceux(UVSSpriteComponent* Sprite);
 

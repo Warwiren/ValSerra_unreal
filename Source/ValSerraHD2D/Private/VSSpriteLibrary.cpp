@@ -6,6 +6,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Engine/Texture2D.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "Engine/World.h"
 
@@ -189,6 +190,36 @@ namespace VSSpriteLibrary
 	{
 		static const TCHAR* Suffix[] = {TEXT("_down"), TEXT("_up"), TEXT("_side")};
 		return FName(*(FString(Prefix) + Suffix[Facing < 3 ? Facing : 0]));
+	}
+
+	bool ApplyHeroBattleSheet(UVSSpriteComponent* Sprite)
+	{
+		if (!Sprite || !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(FString(VSAssetPaths::HeroBattleSheet))))
+		{
+			return false;
+		}
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroBattleSheet));
+		Sprite->Columns = 8;
+		Sprite->Rows = 3;
+		Sprite->FramePixels = FIntPoint(96, 96);
+		Sprite->PivotPixels = FVector2D(48.f, 93.f);
+		Sprite->PixelSizeCm = 3.f;
+		Sprite->DefaultAnimation = TEXT("idle_side");
+
+		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
+		A.Reset();
+		A.Add(TEXT("idle_side"), FVSSpriteAnimDef(0, 0, 4, 4.f, true));
+		// 10 images/s : la frappe (image 4) s'affiche à 0,30 s, l'instant de l'impact (HitMoment).
+		A.Add(TEXT("attack_side"), FVSSpriteAnimDef(1, 0, 6, 10.f, false));
+		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(2, 0, 8, 12.f, true));
+		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(2, 0, 8, 19.f, true));
+		// Coup reçu, parade, victoire, K.O. : suite du lot 5 ; la garde de combat les remplace en attendant.
+		for (const TCHAR* Name : {TEXT("hurt_side"), TEXT("guard_side"), TEXT("victory"), TEXT("ko")})
+		{
+			A.Add(Name, FVSSpriteAnimDef(0, 0, 4, 4.f, true));
+		}
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s"), VSAssetPaths::HeroBattleSheet);
+		return true;
 	}
 
 	bool ApplyHeroSheetOverride(UVSSpriteComponent* Sprite)

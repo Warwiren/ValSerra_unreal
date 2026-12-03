@@ -221,11 +221,33 @@ void AVSPlayerController::TickAutoPilot()
 			}
 			break;
 		case VSLogic::EBattlePhase::HeroStrike:
-			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)
+		{
+			// Premier tour : une capture toutes les 0,1 s pendant la frappe (animation d'attaque image par image).
+			// Chaque capture fige le jeu un instant : la frappe est jouée au ralenti (x0,2) pour n'en manquer aucune image.
+			// Bits 0-7 : prochaine capture de la série ; bit 8 : capture de l'impact faite.
+			const int32 K = AutoStep & 0xFF;
+			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && K <= 6) ? 0.2f : 1.f);
+			if (AutoTurn == 1 && K <= 6 && PT >= K * 0.1f)
+			{
+				AVSBattleCombatant* H = Dir->GetHero();
+				AutoLog(FString::Printf(TEXT("frappe t=%.2f s : anim=%s, image de planche %d"), PT,
+					H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+					H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
+				if (K != 3) // à 0,3 s : capture de l'impact ci-dessous (une seule capture par image)
+				{
+					AutoShot(FString::Printf(TEXT("battle_03_strike_t%02d"), K));
+				}
+				AutoStep = (AutoStep & ~0xFF) | (K + 1);
+			}
+			if (!(AutoStep & 0x100) && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)
 			{
 				AutoShot(FString::Printf(TEXT("battle_03_hero_impact_turn%d"), AutoTurn));
-				AutoStep = 1;
+				AutoStep |= 0x100;
 			}
+			break;
+		}
+		case VSLogic::EBattlePhase::HeroReturn:
+			UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
 			break;
 		case VSLogic::EBattlePhase::EnemyStrike:
 			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)

@@ -29,6 +29,10 @@ void AVSBattleCombatant::PostInitializeComponents()
 
 void AVSBattleCombatant::BeginPlay()
 {
+	if (CombatRole == EVSCombatRole::Hero)
+	{
+		VSSpriteLibrary::ApplyHeroBattleSheet(Sprite); // avant le BeginPlay du sprite
+	}
 	Super::BeginPlay();
 	Sprite->SetFlipX(bFaceLeft);
 }

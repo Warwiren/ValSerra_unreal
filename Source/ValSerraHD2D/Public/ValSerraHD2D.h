@@ -10,6 +10,8 @@ namespace VSAssetPaths
 	// Planche d'Aren (Tools/pixelise) : ressource LOCALE, hors du dépôt public (Content/ArtLocal est ignoré par Git).
 	// Importée par Scripts/Unreal/vs_import_local_sprites.py. Sans elle, le héros n'a pas de sprite.
 	inline const TCHAR* const HeroSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Hero_64.T_Aren_Hero_64");
+	// Planche de combat d'Aren (lot 5, Tools/pixelise, cases de 96 px) : locale aussi. Sans elle, le combat utilise HeroSheet.
+	inline const TCHAR* const HeroBattleSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Battle_96.T_Aren_Battle_96");
 	inline const TCHAR* const RonceuxSheet = TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet.T_Ronceux_Sheet");
 	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
 	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");
