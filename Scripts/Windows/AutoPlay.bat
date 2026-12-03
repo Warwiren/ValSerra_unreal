@@ -3,6 +3,7 @@ rem Joue le jeu sans intervention (pilote automatique -VSAutoPilot, voir Source\
 rem   AutoPlay.bat                                essai d'Aren sur la carte de demarrage : marche et attente dans les 4 directions
 rem                                               (carte : Config\UserEngine.ini local s'il existe, sinon L_Exploration)
 rem   AutoPlay.bat demo                           demo complete : exploration + reglages 1-5 + collisions + combat + retour
+rem   AutoPlay.bat look                           essais d'etalonnage sur la carte de demarrage : VS_EXTRA_ARGS=-VSLookSet="a;b;c" (voir VSLook.h)
 rem   AutoPlay.bat /Game/Chemin/Niveau explore    autre niveau, exploration seule
 rem   AutoPlay.bat /Game/Chemin/Niveau sprite     autre niveau, essai d'Aren
 rem   Options supplementaires du jeu : variable VS_EXTRA_ARGS (ex. planche d'essai -VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Walk_48 -VSHeroCell=48)
@@ -11,6 +12,10 @@ call "%~dp0_Env.bat" || exit /b 1
 set "OUT=%PROJ_DIR%Saved\ValSerra\AutoPilot"
 set "MAP=%~1"
 set "MODE=%~2"
+if /i "%MAP%"=="look" (
+  set "MAP="
+  set "MODE=look"
+)
 if /i "%MAP%"=="demo" (
   set "MAP=/Game/ValSerra/Maps/L_Exploration"
   set "MODE=full"

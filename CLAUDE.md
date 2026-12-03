@@ -29,7 +29,8 @@ Les environnements cloud de Claude n'ont **ni Unreal ni GPU**. Le moteur ne s'y 
 | Niveaux | Générés **une fois** par `Scripts/Unreal/vs_levels.py` depuis `RawAssets/Layouts/*.json`, puis édités à la main | La scène reste éditable ; pas de reconstruction au lancement. |
 | Décor | Maillages générés (`Tools/gen/gen_meshes.py`, `.glb`), textures à 32 texels/m, couleur de sommet = occlusion | Grain de pixel proche de celui des sprites (4 cm/pixel). |
 | Caméra d'exploration | `AVSExplorationCamera` placée dans le niveau : plongée 28°, FOV 26°, distance 50 m, zone morte, boîte de limites | Perspective écrasée « maquette » ; ne reprend pas les 11° du projet Godot. |
-| Éclairage | Lumen + ombres virtuelles, aucun éclairage précalculé | Pas de « Build Lighting » à faire. |
+| Éclairage | Lumen + ombres virtuelles, aucun éclairage précalculé ; soleil, ciel et brume dans les niveaux (valeurs dans `RawAssets/Layouts`, reportées par `vs_apply_lighting.py`) | Pas de « Build Lighting » à faire. |
+| Étalonnage | `FVSLook` (`VSLook.h`) porté par les caméras d'exploration et de combat : exposition fixe, couleurs, halo, vignette | Identique sur toutes les cartes, versionné. Réglages choisis sur captures : Docs/RENDU_HD2D.md. |
 | Occultation du héros | Fantôme translucide M_VSSpriteXRay (composant OcclusionGhost), visible seulement derrière le décor ; cartes conçues pour limiter les occultations | Fonctionne avec tout pack sans toucher à ses matériaux ; le world building reste la vraie solution. |
 | Sprites de personnages | 64 px, pixels de 3 cm, trait de 1 px de l'illustration sans contour ajouté (Tools/pixelise) | Choix issu des essais d'Aren (Docs/PERSONNAGE_PILOTE_AREN.md § 13-15, 19), à confirmer dans un décor du niveau visé. |
 | Git | LFS pour `.uasset`, `.umap` et les sources lourdes ; petites ressources générées (`RawAssets`, `Docs/images`) hors LFS | Le proxy de l'environnement cloud refuse `lfs.github.com`, et cela ménage le quota LFS du dépôt public. |
@@ -65,6 +66,7 @@ Scripts\Windows\RunPython.bat <script.py>      script d'éditeur quelconque puis
 Scripts\Windows\RunTests.bat                   8 tests ValSerra.*
 Scripts\Windows\AutoPlay.bat                   jeu réel + pilote automatique, essai d'Aren (4 directions) : Saved\ValSerra\AutoPilot\*.png + rapport PASS/FAIL
 Scripts\Windows\AutoPlay.bat demo              démo complète : exploration, réglages, collisions, combat, retour
+Scripts\Windows\AutoPlay.bat look              essais d'étalonnage (VS_EXTRA_ARGS=-VSLookSet="a;b;c") : une capture par réglage
 ```
 
 Ne jamais affirmer qu'un rendu est vérifié sans avoir regardé une capture d'`AutoPlay.bat` (ou équivalent).

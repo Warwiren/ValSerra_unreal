@@ -30,14 +30,33 @@ void AVSExplorationCamera::OnConstruction(const FTransform& Transform)
 {
 	Super::OnConstruction(Transform);
 	Focus = GetActorLocation();
+	SetLook(Look);
 	ApplyFraming();
 }
 
 void AVSExplorationCamera::BeginPlay()
 {
 	Super::BeginPlay();
+	const FString Spec = VSLook::CommandLineSpec();
+	if (!Spec.IsEmpty())
+	{
+		FVSLightOverrides Light;
+		VSLook::Parse(Spec, Look, Light);
+		VSLook::ApplyLights(GetWorld(), Light);
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] étalonnage d'essai : %s"), *Spec);
+	}
+	SetLook(Look);
 	Focus = ClampFocus(GetActorLocation());
 	ApplyFraming();
+}
+
+void AVSExplorationCamera::SetLook(const FVSLook& NewLook)
+{
+	Look = NewLook;
+	if (Camera)
+	{
+		VSLook::ApplyPostProcess(Look, Camera->PostProcessSettings);
+	}
 }
 
 void AVSExplorationCamera::SetFollowTarget(AActor* Target)

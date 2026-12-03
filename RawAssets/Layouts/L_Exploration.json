@@ -654,22 +654,22 @@
     "sun": {
       "yaw": -40,
       "pitch": -27,
-      "intensity": 7.0,
+      "intensity": 11.0,
       "color": [
         255,
-        206,
-        158
+        240,
+        220
       ]
     },
-    "sky_intensity": 1.0,
+    "sky_intensity": 2.5,
     "fog": {
-      "density": 0.018,
+      "density": 0.006,
       "height_falloff": 0.25,
       "volumetric": true,
       "color": [
-        255,
-        214,
-        170
+        190,
+        210,
+        235
       ],
       "start": 1500
     },

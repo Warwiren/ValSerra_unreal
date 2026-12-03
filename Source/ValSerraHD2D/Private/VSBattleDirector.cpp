@@ -2,6 +2,7 @@
 
 #include "ValSerraHD2D.h"
 #include "VSBattleActors.h"
+#include "VSLook.h"
 #include "VSPlayerController.h"
 #include "VSSpriteComponent.h"
 #include "Camera/CameraComponent.h"
@@ -52,6 +53,18 @@ void AVSBattleDirector::OnConstruction(const FTransform& Transform)
 
 void AVSBattleDirector::BeginPlay()
 {
+	{
+		// Même étalonnage que l'exploration (VSLook.h), et mêmes options d'essai.
+		FVSLook Look;
+		FVSLightOverrides Light;
+		const FString Spec = VSLook::CommandLineSpec();
+		if (!Spec.IsEmpty())
+		{
+			VSLook::Parse(Spec, Look, Light);
+			VSLook::ApplyLights(GetWorld(), Light);
+		}
+		VSLook::ApplyPostProcess(Look, BattleCamera->PostProcessSettings);
+	}
 	Super::BeginPlay();
 
 	for (TActorIterator<AVSBattleCombatant> It(GetWorld()); It; ++It)

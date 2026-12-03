@@ -431,22 +431,22 @@
     "sun": {
       "yaw": -60,
       "pitch": -22,
-      "intensity": 6.0,
+      "intensity": 10.0,
       "color": [
         255,
-        190,
-        140
+        236,
+        214
       ]
     },
-    "sky_intensity": 0.9,
+    "sky_intensity": 2.2,
     "fog": {
-      "density": 0.025,
+      "density": 0.008,
       "height_falloff": 0.3,
       "volumetric": true,
       "color": [
-        255,
-        200,
-        160
+        190,
+        210,
+        235
       ],
       "start": 1200
     },

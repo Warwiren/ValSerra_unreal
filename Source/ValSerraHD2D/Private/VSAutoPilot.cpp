@@ -13,9 +13,12 @@
 #include "ValSerraHD2D.h"
 #include "VSBattleActors.h"
 #include "VSBattleDirector.h"
+#include "VSExplorationCamera.h"
 #include "VSHeroCharacter.h"
+#include "VSLook.h"
 #include "VSSpriteComponent.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformTime.h"
@@ -332,7 +335,75 @@ void AVSPlayerController::TickAutoPilot()
 		FString PilotMode;
 		FParse::Value(FCommandLine::Get(), TEXT("VSAutoPilotMode="), PilotMode);
 		const bool bSpriteMode = PilotMode.Equals(TEXT("sprite"), ESearchCase::IgnoreCase);
-		if (bSpriteMode)
+		// Mode « look » (-VSAutoPilotMode=look -VSLookSet="a;b;c") : chaque étalonnage d'essai (VSLook.h) est
+		// appliqué tour à tour au même endroit et capturé ; deux endroits (départ, puis après une marche vers le fond).
+		const bool bLookMode = PilotMode.Equals(TEXT("look"), ESearchCase::IgnoreCase);
+		if (bLookMode)
+		{
+			FString SetSpec;
+			FParse::Value(FCommandLine::Get(), TEXT("VSLookSet="), SetSpec, false);
+			if (SetSpec.StartsWith(TEXT("-")))
+			{
+				SetSpec.Reset(); // -VSLookSet="" : le moteur lit l'option suivante
+			}
+			TArray<FString> Variants;
+			SetSpec.TrimQuotes().ParseIntoArray(Variants, TEXT(";"), false);
+			if (Variants.IsEmpty())
+			{
+				Variants.Add(FString());
+			}
+			AVSExplorationCamera* Cam = nullptr;
+			for (TActorIterator<AVSExplorationCamera> It(GetWorld()); It; ++It)
+			{
+				Cam = *It;
+				break;
+			}
+			if (!Cam)
+			{
+				AutoLog(TEXT("ÉCHEC : aucune AVSExplorationCamera dans le niveau"));
+				++GFailures;
+			}
+			const FVSLook BaseLook = Cam ? Cam->Look : FVSLook();
+			TSharedRef<FVSLightState> BaseLights = MakeShared<FVSLightState>();
+			auto AddSeries = [&, Cam, BaseLook, BaseLights, Variants](const TCHAR* Place)
+			{
+				for (int32 i = 0; i < Variants.Num(); ++i)
+				{
+					const FString Spec = Variants[i].TrimStartAndEnd();
+					const FString Name = FString::Printf(TEXT("look_%s_%02d"), Place, i);
+					Add(0.0, [this, Cam, BaseLook, BaseLights, Spec]()
+					{
+						if (!BaseLights->bValid)
+						{
+							*BaseLights = VSLook::CaptureLights(GetWorld());
+						}
+						VSLook::RestoreLights(GetWorld(), *BaseLights);
+						FVSLook L = BaseLook;
+						FVSLightOverrides Light;
+						if (!VSLook::Parse(Spec, L, Light))
+						{
+							++GFailures;
+						}
+						VSLook::ApplyLights(GetWorld(), Light);
+						if (Cam)
+						{
+							Cam->SetLook(L);
+						}
+					});
+					Add(1.4, [this, Name, Spec]()
+					{
+						AutoLog(FString::Printf(TEXT("%s : %s"), *Name, Spec.IsEmpty() ? TEXT("(réglage de base)") : *Spec));
+						AutoShot(*Name);
+					});
+				}
+			};
+			AddSeries(TEXT("a"));
+			Add(0.2, Walk(FVector2D(0.f, 1.f), TEXT("haut (vers le fond)")));
+			Add(1.0, StopAndMeasure(TEXT("haut")));
+			AddSeries(TEXT("b"));
+			Add(0.5, [this]() { AutoLog(TEXT("mode look : fin")); AutoFinish(true); });
+		}
+		else if (bSpriteMode)
 		{
 			Add(0.0, [this, Hero]()
 			{
@@ -386,7 +457,7 @@ void AVSPlayerController::TickAutoPilot()
 			Add(0.8, ShotAnim(TEXT("sprite_12_idle_up")));
 			Add(0.5, [this]() { AutoLog(TEXT("mode sprite : fin")); AutoFinish(true); });
 		}
-		if (!bSpriteMode)
+		if (!bSpriteMode && !bLookMode)
 		{
 		Add(0.0, [this, Hero]()
 		{

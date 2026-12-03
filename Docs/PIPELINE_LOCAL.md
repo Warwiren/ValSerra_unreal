@@ -25,6 +25,7 @@ Chaque commande s'exécute sans fenêtre à fermer à la main et renvoie un code
 | 4. Tests d'automatisation | `Scripts\Windows\RunTests.bat` | `Saved\Automation\ValSerra\index.json`, code 0 | 1 min |
 | 5. Essai d'Aren (rendu réel) | `Scripts\Windows\AutoPlay.bat` | `Saved\ValSerra\AutoPilot\sprite_*.png` + `autopilot_report.txt`, code 0 = PASS | 30 s |
 | 6. Démo complète avec combat | `Scripts\Windows\AutoPlay.bat demo` | `expl_*.png`, `battle_*.png` + rapport, code 0 = PASS | 1 min 15 |
+| 7. Essais d'étalonnage | `set VS_EXTRA_ARGS=-VSLookSet="a;b;c"` puis `Scripts\Windows\AutoPlay.bat look` | `look_a_NN.png`, `look_b_NN.png` (une par réglage) + rapport | 40 s |
 
 `Setup.bat` reste **idempotent** : il ne recrée que ce qui manque et ne touche pas aux niveaux existants.
 `Setup.bat force` régénère tout et **écrase les retouches manuelles** : à n'utiliser qu'en connaissance de cause.

@@ -7,6 +7,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "VSLook.h"
 #include "VSExplorationCamera.generated.h"
 
 class UCameraComponent;
@@ -70,6 +71,14 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|DOF")
 	float DepthOfFieldFocusOffset = 0.f;
+
+	/** Étalonnage de l'image (voir VSLook.h), modifiable à l'essai par -VSLook="...". */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Camera|Look")
+	FVSLook Look;
+
+	/** Applique un étalonnage à la caméra (essais du pilote automatique, réglages en jeu). */
+	UFUNCTION(BlueprintCallable, Category = "Camera")
+	void SetLook(const FVSLook& NewLook);
 
 	UFUNCTION(BlueprintCallable, Category = "Camera")
 	void SetFollowTarget(AActor* Target);
