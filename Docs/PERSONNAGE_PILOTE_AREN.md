@@ -380,4 +380,4 @@ Les planches d'exploration se régénèrent à l'identique.
 
 **Point faible connu :** la frappe se lit comme une estocade vers l'avant et le bas. Aucune image intermédiaire entre l'épée armée au-dessus de la tête et la frappe.
 
-À juger par le créateur sur les captures (`Saved/ValSerra/SpriteTest/Lot5/frappe_en_jeu.png`) avant de demander une retouche (épée à l'horizontale, à hauteur d'épaule).
+**Validé par le créateur** (3 décembre 2026) : garde et attaque gardées telles quelles, sans image intermédiaire. Reste du lot 5 : coup reçu (5C), parade (5D), victoire (5E), K.O. (5F).
