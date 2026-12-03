@@ -67,7 +67,7 @@ Choisi sur quatre séries de captures dans le village (mode d'essai ci-dessous).
 
 Comparaison : `Saved/ValSerra/SpriteTest/Rendu/avant_apres.png`.
 
-**Reste à juger par le créateur :** le rendu est plus propre et plus naturel, mais un peu plus sobre. À revoir dans un décor du niveau visé.
+**Validé par le créateur** (3 décembre 2026) comme base de travail. À revoir dans un décor du niveau visé.
 
 ## Mode d'essai
 
