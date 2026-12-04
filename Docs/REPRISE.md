@@ -60,9 +60,13 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 
 **Carte de référence** : le rendu se juge **uniquement** dans le village d'essai `L_VillageTest` (pack Fab, local), décision du créateur du 4 décembre 2026. `AutoPlay.bat` sans carte l'utilise ; `L_Exploration` ne sert plus qu'au dépôt public et aux tests de collision.
 
-**Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`.
+**Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`. **Ilya le suit** (`AVSPartyFollower`) : elle marche dans ses pas à 95 cm, sur la piste qu'il a parcourue (`VSLogic::FFollowTrail`, testée hors moteur), et fait un pas de côté à l'arrêt quand elle serait cachée derrière lui. `-VSParty=1` : Aren seul.
 
-**Combat prototype, un contre un :**
+**Combat prototype, groupe contre un :**
+- Aren et Ilya contre le Ronceux (`VSLogic::FBattleLogic`, 1 à 3 héros, testé hors moteur) ;
+- **ordre des tours** calculé depuis la Vitesse (Ilya 12, Aren 10, Ronceux 9), affiché en frise ; l'ennemi **annonce sa cible** du round (rotation entre les héros debout) ;
+- Ilya tire de loin (éclair cyan, recul), avec sa planche d'exploration en attendant son lot 5 ; un héros à 0 PV est K.O. et passe ses tours ; défaite quand tous le sont ;
+- le **coup final** donne le gros plan, le portrait et la réplique du héros qui l'a porté (`T_Ilya_Portrait_Sourire`, recadré du lot 3) ;
 - menu Attaquer / Se défendre ;
 - planche `T_Aren_Battle_96`, 8 × 8 cases de 96 px :
 
@@ -77,7 +81,7 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 | 6 | fin de victoire, puis K.O. (colonnes 3 à 5) |
 | 7 | attaque v2 (essai) |
 
-- Victoire : gros plan, portrait `T_Aren_Portrait_Sourire`, réplique provisoire.
+- Victoire : gros plan, portrait `T_Aren_Portrait_Sourire`, réplique provisoire ; visage retouché par la passe visage (œil fermé en arc au cri, regard ouvert et sourire à la pose finale, `PERSONNAGE_PILOTE_AREN.md` § 33).
 
 **Chaîne de production d'un personnage**, rodée sur Aren :
 
@@ -93,25 +97,23 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 
 Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 30).
 
-**Tests** : 8/8 tests d'automatisation ; démo complète PASS (dernier passage : 4 décembre 2026).
+**Tests** : 8/8 tests d'automatisation ; démo complète PASS, combat à deux PASS, défaite forcée PASS (dernier passage : 5 décembre 2026).
 
 ## 4. Prochaines étapes
 
-1. **Claude** : logique du combat à plusieurs dans `VSCoreLogic.h`, testée hors moteur. Elle couvre :
-   - ordre des tours ;
+1. **Claude** : suite de la logique du combat dans `VSCoreLogic.h` (le groupe, l'ordre des tours et la cible annoncée sont faits) :
    - triangle, parties, éléments, brisure ;
    - points d'Aether et jauge de sérum ;
-   - changement d'arme et de personnage.
+   - changement d'arme et de personnage ; ennemis en groupe.
 
-   Ensuite : le combat à plusieurs en jeu avec des remplaçants, les données d'équipement, puis l'interface CommonUI.
-2. **Créateur** :
-   - retouche de l'illustration d'Ilya, puis ses lots 2 à 5 (`Docs/BRIEF_GENERATION_ILYA.md`) ;
-   - refonte d'Aren à la grande épée, dans sa conversation ChatGPT (`BRIEF_GENERATION_AREN_V2.md`, lot 6) : 6C à 6G, en joignant chaque fois l'ancienne planche pixel de la même animation ;
+   Ensuite : les données d'équipement, puis l'interface CommonUI.
+2. **Créateur** — messages prêts à coller, dans l'ordre : `Docs/BRIEFS_A_ENVOYER.md` :
+   - Ilya, lot 5 (combat au pistolet : 5A à 5F), puis la pose de dialogue 3b ;
+   - Aren, grande épée : victoire 6F et K.O. 6G ; la planche `T_Aren_BattleGE_96` deviendra alors celle du jeu ;
    - questions restantes de `CONCEPTION_COMBAT.md` § 10 (aucune ne bloque) ;
    - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
-   Aucune autre illustration que celles d'Aren et la fiche concept d'Ilya n'existe encore.
-3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite.
+   3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite.
 
 ## 5. Mémo technique
 
@@ -122,6 +124,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
   - démo : `AutoPlay.bat demo` (captures dans `Saved\ValSerra\AutoPilot`).
 - **Import d'une planche** : `set VS_LOCAL_SPRITES=<png>=/Game/ArtLocal/Aren`, puis `RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`. Un code de sortie -1073741819 à la fermeture de l'éditeur est sans gravité : vérifier l'import dans le journal.
 - **Options d'essai** (`VS_EXTRA_ARGS`) :
+  - `-VSParty=1` (Aren seul, en exploration et en combat) ; `-VSBattleEnemyHP=20` (Ilya achève d'un tir : victoire d'Ilya) ;
   - `-VSHeroAttack=v2` ;
   - `-VSBattleHeroHP=1` (défaite forcée) ;
   - `-VSHeroBattleSheet=/Game/ArtLocal/Aren/<planche>` (essai d'une autre planche de combat, par exemple `T_Aren_BattleGE_96`) ;
@@ -137,6 +140,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
 | Commit | Contenu |
 |---|---|
+| (5 déc.) | groupe : Ilya suit Aren en exploration et combat avec lui (ordre des tours, cible annoncée, coup final) ; visage de la victoire d'Aren ; briefs à envoyer |
 | (4 déc.) | campement, Résonance, grande épée d'Aren, briefs d'Ilya et de la grande épée |
 | daa4b66 | sérum, deux armes, rang de chasseur, Aether ; ce document |
 | 081fec6 | conception du combat et feuille de route |

@@ -29,12 +29,12 @@ Règles qui permettent ce parallélisme :
 
 **Fait :**
 - rendu HD-2D ;
-- exploration d'Aren en 3 vues ;
-- combat prototype un contre un : frappe, coup reçu, parade, victoire avec portrait, K.O. ;
+- exploration d'Aren en 3 vues, Ilya qui le suit ;
+- combat prototype à deux contre un : ordre des tours (Vitesse) en frise, cible ennemie annoncée, frappe, tir à distance, coup reçu, parade, K.O. d'un héros, victoire du coup final avec portrait ;
 - chaîne de production d'un personnage complète (Aren, lots 1 à 5) ;
 - pilote automatique avec captures.
 
-**N'existe pas encore :** combat à plusieurs, triangle, éléments, forge, équipement, menus, sauvegarde, dialogues, son, histoire.
+**N'existe pas encore :** ennemis en groupe, triangle, éléments, forge, équipement, menus, sauvegarde, dialogues, son, histoire.
 
 ## 3. L'ordre logique d'un jeu de qualité
 
@@ -90,8 +90,8 @@ Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine t
 
 | # | Tâche | Qui | Bloque ? |
 |---|---|---|---|
-| 1 | Logique de combat à plusieurs dans `VSCoreLogic.h` : 3 contre un groupe, ordre des tours, triangle, types de dégâts, parties, éléments (Aether compris), brisure, points d'Aether, jauge de sérum, changement d'arme et de personnage ; tests hors moteur | Claude | non |
-| 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final | Claude | non |
+| 1 | Logique de combat à plusieurs dans `VSCoreLogic.h` : 3 contre un groupe, ordre des tours (**fait** : 1 à 3 héros contre un, frise, cible annoncée, K.O.), triangle, types de dégâts, parties, éléments (Aether compris), brisure, points d'Aether, jauge de sérum, changement d'arme et de personnage ; tests hors moteur | Claude | non |
+| 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final (**fait** avec Aren et Ilya, 5 décembre 2026 ; reste les ennemis en groupe et le 3e héros) | Claude | non |
 | 3 | Données : armes (2 familles par personnage), armures, monstres et parties, capacités d'arme et de sérum, rang de chasseur ; premier arbre de forge | Claude | non |
 | 4 | Interface CommonUI : menu de combat, équipement, forge | Claude | non |
 | 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 10 | Créateur | oriente 2 à 4, sans les bloquer |

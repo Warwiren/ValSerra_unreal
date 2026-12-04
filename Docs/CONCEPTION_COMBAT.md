@@ -132,6 +132,8 @@ Pour ne pas doubler le travail d'emblée (proposé) :
 ## 4. Cœur du combat
 
 **Tours (décidé)** : frise visible, calculée depuis la Vitesse.
+- **En jeu depuis le 5 décembre 2026** (`VSLogic::FBattleLogic`) : ordre recalculé à chaque round, égalité au profit des héros ; un héros qui se défend le reste jusqu'à son prochain tour ; un héros K.O. passe ses tours.
+- **Cible annoncée** (proposé, à valider) : l'ennemi affiche qui il vise pendant les ordres, ce qui donne un sens à « Se défendre ». Le choix de la cible est une simple rotation entre les héros debout, à remplacer par le comportement de chaque monstre.
 
 **Triangle** : Puissance > Technique > Vitesse > Puissance. L'ennemi affiche le type de sa prochaine attaque, qui change quand il s'énerve.
 - Frapper avec le type gagnant : dégâts ×1,5 à ×2, et la jauge de garde de l'ennemi baisse.

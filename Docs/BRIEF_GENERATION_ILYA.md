@@ -198,6 +198,8 @@ Puis, comme pour Aren :
 
 ## Lot 5 : sprites de combat au pistolet d'Aether (profil droit)
 
+**Version à envoyer** (5 décembre 2026) : `Docs/BRIEFS_A_ENVOYER.md`, § 1. Le texte commun y est corrigé des leçons du lot 6 d'Aren : planche pixel jointe en ancrage, image 1 = garde à partir de 5B, pistolet de même taille. Ilya combat déjà avec Aren, avec sa planche d'exploration en attendant.
+
 Mêmes règles que le lot 5 d'Aren :
 - grille 4 × 2 ;
 - image 1 = référence de taille, Ilya debout au repos ;
