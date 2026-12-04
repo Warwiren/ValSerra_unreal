@@ -705,3 +705,12 @@ L'épée garde à peu près la même longueur de la garde au coup reçu, et la p
 
 **Note :** le pilote automatique vide `Saved/ValSerra/AutoPilot` à chaque passage. Copier les captures à garder avant d'en lancer un autre.
 
+## 31. Bond vers l'ennemi en pose de garde (4 décembre 2026)
+
+La planche de combat n'a pas de marche à la grande épée (rangée 2 : marche d'exploration, arme au fourreau ; l'arme disparaissait pendant l'approche). **Décision du créateur** : Aren **bondit** vers l'ennemi, puis revient, dans sa pose de garde, arme en main. Aucune planche 6H n'est donc nécessaire.
+
+- `VSSpriteLibrary.cpp` : l'animation `dash_side` (avance et retour) affiche la garde (rangée 0, image 0).
+- Le pilote automatique capture le bond (`battle_03_advance_turn1`) et le retour (`battle_03_return_turn1`).
+
+**Vérifié dans Unreal** (combat seul, PASS) : journal « bond vers l'ennemi : anim=dash_side, image de planche 0 » ; captures `Saved/ValSerra/SpriteTest/Bond/`.
+

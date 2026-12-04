@@ -187,6 +187,8 @@ Les **marches de face et de dos manquent encore** : en attendant, l'attente les 
 
 **Limite :** la cape est fermée dans la marche de face et ouverte dans l'attente de face. La silhouette change donc un peu quand Ilya s'arrête face à nous.
 
+**Taille de la tête (4 décembre 2026)** : remarque du créateur, la tête paraissait plus grosse de profil que de face. Mesure sur les planches pixel (surface cheveux et peau de la tête) : 138 px (marche de profil) et 129 (attente de profil), contre 114 de face. Correction sans régénérer : `Tools/pixelise/head_scale.py` rétrécit la tête des sources de profil, en haute définition et en cône (échelle 1 au cou, 0,78 au sommet), avant la pixelisation. Après correction : 114 et 105, au niveau de la vue de face. Sources corrigées dans `lot4_exploration/tete/`, anciennes planches gardées en `*_tetev1*`. **Vérifié dans Unreal** (mode `sprite`, PASS) : montage avant/après `Saved/ValSerra/SpriteTest/ilya_tete_avant_apres.png`.
+
 Le lot 4 d'Ilya est terminé. Reste la pose de dialogue de combat 3b, puis le lot 5 (combat au pistolet).
 
 Puis, comme pour Aren :

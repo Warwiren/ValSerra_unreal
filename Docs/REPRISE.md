@@ -25,9 +25,9 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
 - **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
 - **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
-- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; restent la victoire 6F et le K.O. 6G (et la marche de combat).
+- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Victoire et K.O. actuels gardés pour l'instant ; la victoire 6F reste souhaitable.
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
-- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente) ; ensuite la pose de combat 3b et le lot 5.
+- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; ensuite la pose de combat 3b et le lot 5.
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
 - **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
@@ -53,7 +53,8 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - sprites éclairés par Lumen ;
 - caméra « maquette » (plongée de 28°, FOV de 26°) ;
 - étalonnage fixe (`FVSLook`) ;
-- fantôme du héros quand il passe derrière le décor.
+- fantôme du héros quand il passe derrière le décor ;
+- rendu à 100 % de la fenêtre et accentuation (`[SystemSettings]` de `DefaultEngine.ini`) : sprites nets (`RENDU_HD2D.md`).
 
 **Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`.
 
@@ -120,6 +121,8 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
   - `-VSHeroAttack=v2` ;
   - `-VSBattleHeroHP=1` (défaite forcée) ;
   - `-VSHeroBattleSheet=/Game/ArtLocal/Aren/<planche>` (essai d'une autre planche de combat, par exemple `T_Aren_BattleGE_96`) ;
+  - `-VSHeroSheet=/Game/ArtLocal/Ilya/T_Ilya_Hero_64 -VSHeroCell=64 -VSHeroFrames=8 -VSHeroPixelCm=3` (Ilya en exploration, mode `sprite`) ;
+  - `-VSSpriteGain=0.8` (luminosité des sprites) ; `-ExecCmds="r.X 1,r.Y 2"` (variables de rendu) ;
   - combat seul : `AutoPlay.bat /Game/ValSerra/Maps/L_Battle full`.
 
   Remettre `VS_EXTRA_ARGS` à vide ensuite.

@@ -69,6 +69,21 @@ Comparaison : `Saved/ValSerra/SpriteTest/Rendu/avant_apres.png`.
 
 **Validé par le créateur** (3 décembre 2026) comme base de travail. À revoir dans un décor du niveau visé.
 
+## Netteté des sprites (4 décembre 2026)
+
+**Remarque du créateur** : le rendu d'exploration peut être amélioré. Diagnostic sur captures réelles (Ilya, `L_Exploration`, fenêtre 1600 × 900), montage `Saved/ValSerra/SpriteTest/Rendu/comparaison_rendu.png` :
+
+| Essai | Résultat |
+|---|---|
+| A : réglage d'origine (TSR, résolution « selon l'affichage ») | sprites et pavés flous : le moteur rendait **sous** 100 % de la fenêtre et TSR agrandissait |
+| B : sans anticrénelage | pixels nets, mais de largeur inégale (environ 1,9 pixel d'écran par pixel de sprite) et herbe crénelée |
+| C : TSR à 100 % | nettement plus net que A |
+| D : TSR à 100 % + accentuation (`r.Tonemapper.Sharpen=1`) | le plus net, sans halo visible sur le décor |
+
+**Retenu** : D, dans `Config/DefaultEngine.ini` (section `[SystemSettings]`). À revoir avec le budget du Steam Deck. **Vérifié dans Unreal** : valeurs lues depuis le fichier de configuration (journal), essai d'Ilya et démo complète PASS ; avant/après `Saved/ValSerra/SpriteTest/Rendu/avant_apres_nettete.png`.
+
+**Visage pâle de face** : la peau de la planche (252,211,171) ressort vers (244,237,231). Un gain de luminosité des sprites (option d'essai `-VSSpriteGain=0.85` ou `0.75`) n'y change presque rien : la planche elle-même est très claire, et l'œil n'y fait qu'un pixel sombre. C'est l'affaire de la passe visage des sprites d'exploration (`face_pass.py`), pas de l'étalonnage. L'option reste disponible, par défaut à 1.
+
 ## Mode d'essai
 
 ```bat

@@ -434,7 +434,7 @@ with both hands exactly as in the attached stance, tip just above the ground. 1 
 3 passing, 4 up, 5 contact (left foot forward), 6 down, 7 passing, 8 up. The great sword keeps the same size and
 angle in every frame. Feet on the same ground line.
 ```
-(Rangée 2 de la planche de combat : Aren marche vers l'ennemi avant de frapper. Ajoutée le 5 décembre 2026 ; sans elle, il marche encore avec l'épée longue.)
+(Rangée 2 de la planche de combat. **Inutile depuis le 4 décembre 2026** : le créateur a choisi de faire **bondir** Aren vers l'ennemi dans sa pose de garde, arme en main (`PERSONNAGE_PILOTE_AREN.md` § 31). Prompt gardé au cas où.)
 
 **À vérifier sur chaque planche avant de l'envoyer :**
 - grande épée entièrement dans la case ;

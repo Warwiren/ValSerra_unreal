@@ -30,6 +30,25 @@ namespace VSSpriteParams
 	static const FName Ambient(TEXT("AmbientFloor"));
 	static const FName TintP(TEXT("Tint"));
 	static const FName Emissive(TEXT("EmissiveBoost"));
+
+	/** Gain de luminosité commun à tous les sprites (essai : -VSSpriteGain=0.8). Sous le soleil, les tons clairs
+	 *  des planches (peau, cheveux blancs) montent dans l'épaule du tonemapper et blanchissent. */
+	float SpriteGain()
+	{
+		static const float Gain = []()
+		{
+			float G = 1.f;
+			FParse::Value(FCommandLine::Get(), TEXT("VSSpriteGain="), G);
+			return FMath::Clamp(G, 0.1f, 2.f);
+		}();
+		return Gain;
+	}
+
+	FLinearColor Gained(const FLinearColor& C)
+	{
+		const float G = SpriteGain();
+		return FLinearColor(C.R * G, C.G * G, C.B * G, C.A);
+	}
 }
 
 UVSSpriteComponent::UVSSpriteComponent(const FObjectInitializer& ObjectInitializer)
@@ -166,7 +185,7 @@ void UVSSpriteComponent::EnsureMaterial()
 	MID->SetScalarParameterValue(VSSpriteParams::RowsP, static_cast<float>(Rows));
 	MID->SetScalarParameterValue(VSSpriteParams::Ambient, AmbientFloor);
 	MID->SetScalarParameterValue(VSSpriteParams::Emissive, EmissiveBoost);
-	MID->SetVectorParameterValue(VSSpriteParams::TintP, Tint);
+	MID->SetVectorParameterValue(VSSpriteParams::TintP, VSSpriteParams::Gained(Tint));
 	SetMaterial(0, MID);
 	UpdateFrame();
 }
@@ -227,7 +246,7 @@ void UVSSpriteComponent::SetTint(FLinearColor InTint)
 	Tint = InTint;
 	if (MID)
 	{
-		MID->SetVectorParameterValue(VSSpriteParams::TintP, Tint);
+		MID->SetVectorParameterValue(VSSpriteParams::TintP, VSSpriteParams::Gained(Tint));
 	}
 }
 
