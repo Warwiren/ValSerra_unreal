@@ -88,6 +88,8 @@ Neutral standing pose, arms slightly away from the body, pistol holstered on the
 Plain white background, no text, no labels.
 ```
 
+**Reçue le 5 décembre 2026** : `lot2_rotation/Ilya_rotation.png`. Face, profil droit et dos à la même échelle (hauteurs à 0,5 % près), sur la même ligne de sol, fond transparent, étui sur la hanche droite. Le profil est un peu tourné vers nous, c'est acceptable pour une rotation. Validée pour la suite.
+
 ## Lot 3 : dialogues (personnage en pied, façon Epic Seven) et portrait de victoire
 
 D'abord la **pose**, puis les **expressions**, par retouche ciblée de cette image.

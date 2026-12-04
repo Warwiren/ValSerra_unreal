@@ -286,14 +286,19 @@ Si la lame est trop petite, demander : « Keep everything identical, make the gr
 
 **Joindre à chaque demande :**
 - l'illustration 6A validée ;
-- la planche de marche de profil ;
-- l'image d'attente de profil.
+- **la planche de combat pixel de la même animation à l'épée longue** (par exemple `lot5_combat/Aren_combat_garde.png` pour 6B). C'est l'ancrage le plus fort : ChatGPT garde le style pixel, la vue de profil et la grille ;
+- la planche de marche de profil (`lot4_exploration/Aren_marche_profile.png`).
+
+**Leçon du 5 décembre 2026** : sans planche pixel jointe, ChatGPT a rendu la garde 6B en **illustration** (vue de trois quarts, haute définition, une seule image). Elle ne sert pas aux sprites de combat, mais elle est gardée (`lot6_grande_epee/Aren_ge_garde_illustration.png`) : elle peut devenir la pose de dialogue « combat » d'Aren (lot 3b). D'où la première phrase du texte commun.
 
 **Une planche par demande.** Texte commun, à coller au début de chaque demande :
 
 ```
-HD-2D pixel-art sprite sheet of the SAME Aren (attached), RIGHT PROFILE view (facing right), BATTLE animation with his
-GREAT SWORD (attached illustration). Same pixel-art style, colors, outline and proportions as the attached exploration
+This must be a PIXEL-ART SPRITE SHEET exactly like the attached previous battle sheet (same pixel style, same layout,
+same RIGHT PROFILE view), NOT an illustration. Only the weapon changes: the longsword is replaced by the GREAT SWORD
+of the attached illustration.
+HD-2D pixel-art sprite sheet of the SAME Aren, RIGHT PROFILE view (facing right), BATTLE animation with his
+GREAT SWORD. Same pixel-art style, colors, outline and proportions as the attached exploration
 sprites. No blue. Landscape 1536x1024, a 4x2 grid of 8 equal cells, read left to right then top to bottom.
 Every frame at the same scale; the character is about 50% of the cell height, so the whole great sword always fits
 inside the cell, even raised above his head. Feet on the same ground line in every cell, and his BACK foot stays
