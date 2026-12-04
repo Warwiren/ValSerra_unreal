@@ -602,3 +602,42 @@ Même commande pour la garde, avec `--frames 2 --breath 0,0,1,1`.
 
 Lecture : l'armé est net et la lame reste dans la case. La frappe ressemble plus à un estoc horizontal qu'à un coup de haut en bas ; une retouche est proposée dans le brief, au choix du créateur.
 
+## 28. Attaque verticale à la grande épée (5 décembre 2026)
+
+**Décidé par le créateur :** l'attaque à la grande épée doit être un coup vertical, qui montre le poids de l'arme. La première attaque, plutôt un estoc, est gardée sous le nom `Aren_ge_attaque_v1.png`.
+
+**Planche 6C v2 reçue** (`lot6_grande_epee/Aren_ge_attaque.png`, local). Images :
+- 2 : garde ;
+- 3 : lame levée devant lui ;
+- 4 : armé, mains au-dessus de la tête ;
+- 5 : lame à la verticale, bras tendus vers le haut ;
+- 6 : lame à 45° ;
+- 7 : impact, pointe au sol ;
+- 8 : retour.
+
+**Pixelisation :**
+- Dans la planche source, la lame de l'image 6 déborde au-dessus de la tête de l'image 7. Leurs colonnes se chevauchent, et le repérage par bandes de colonnes fusionnait les deux personnages. `pixelise_sheet.py` se rabat maintenant sur les taches connexes de chaque rangée quand le compte n'y est pas.
+- L'image de référence de cette planche est plus courte que celle de la garde (pommeau plus bas). Pour que le corps d'Aren ait la même taille dans la garde et dans l'attaque, on règle `--height 58.4` (au lieu de 57) : la garde mesure alors 50 px de haut dans les deux planches.
+- Le talon arrière est en colonne 26 dans les deux planches (`--feet-x 26`). La lame verticale monte jusqu'à la ligne 11 ; aucune image ne touche le bord de la case.
+
+**Rythme :** l'animation `attack_side` n'a pas changé : 6 cases à 10 images/s, frappe à 0,30 s. La rangée 1 enchaîne les images 3, 5, 6, 7, 7, 8 :
+
+| Instant | Image |
+|---|---|
+| 0 s | lame levée |
+| 0,1 s | lame verticale |
+| 0,2 s | lame à 45° |
+| 0,3 s | impact, pointe au sol, **tenu 0,2 s** (case doublée) |
+| 0,5 s | retour |
+
+L'armé intermédiaire (image 4) est laissé de côté : il ressemble à l'image 3. Le temps d'arrêt sur l'impact est, pour l'instant, cette case doublée ; un vrai gel de l'image à l'impact (« hitstop ») viendra avec le combat à plusieurs.
+
+**Passe visage :** les images où la poignée passe au-dessus de la tête (lame verticale, lame à 45°) sont ignorées : la poignée y passait pour le visage.
+
+**Vérifié dans Unreal** (combat seul avec `-VSHeroBattleSheet=/Game/ArtLocal/Aren/T_Aren_BattleGE_96`) :
+- PASS ;
+- images 8 à 13 aux instants prévus, l'impact (image 11) à 0,30 s ;
+- montage `Saved/ValSerra/SpriteTest/ge_attaque_v2_jeu.png`.
+
+Le coup se lit nettement de haut en bas, la lame verticale reste dans le cadre, et l'éclair d'impact tombe sur la pointe au sol.
+

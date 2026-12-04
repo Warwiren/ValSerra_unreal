@@ -48,8 +48,49 @@ def find_frames(mask: np.ndarray, expected: int) -> list[tuple[int, int, int, in
             ys, xs = np.nonzero(sub)
             boxes.append((x0 + xs.min(), y0 + ys.min(), x0 + xs.max(), y0 + ys.max()))
     if len(boxes) != expected:
+        # Repli : une arme qui déborde sur la colonne de la case voisine fusionne deux personnages dans la même
+        # bande de colonnes. On sépare alors chaque rangée en taches connexes.
+        boxes = []
+        for y0, y1 in rows:
+            boxes += component_boxes(mask[y0:y1 + 1], y0)
+    if len(boxes) != expected:
         raise SystemExit(f'{len(boxes)} personnages trouvés, {expected} attendus : vérifier la planche (fond transparent ?)')
     return boxes
+
+
+def component_boxes(band: np.ndarray, y_off: int, keep: float = 0.05) -> list[tuple[int, int, int, int]]:
+    """Boîtes des taches connexes (8-voisinage) d'une rangée, de gauche à droite. Les petites taches (mèche,
+    éclat détaché, moins de `keep` fois la plus grande) rejoignent la boîte la plus proche."""
+    h, w = band.shape
+    label = np.zeros((h, w), np.int32)
+    comps = []
+    for sy, sx in zip(*np.nonzero(band)):
+        if label[sy, sx]:
+            continue
+        n = len(comps) + 1
+        label[sy, sx] = n
+        stack, area = [(sy, sx)], 0
+        bx0, by0, bx1, by1 = sx, sy, sx, sy
+        while stack:
+            y, x = stack.pop()
+            area += 1
+            bx0, by0, bx1, by1 = min(bx0, x), min(by0, y), max(bx1, x), max(by1, y)
+            for ny in (y - 1, y, y + 1):
+                for nx in (x - 1, x, x + 1):
+                    if 0 <= ny < h and 0 <= nx < w and band[ny, nx] and not label[ny, nx]:
+                        label[ny, nx] = n
+                        stack.append((ny, nx))
+        comps.append([area, bx0, by0, bx1, by1])
+    big = max(c[0] for c in comps)
+    main = [c for c in comps if c[0] >= keep * big]
+    for c in comps:
+        if c[0] >= keep * big:
+            continue
+        cx, cy = (c[1] + c[3]) / 2, (c[2] + c[4]) / 2
+        m = min(main, key=lambda b: abs((b[1] + b[3]) / 2 - cx) + abs((b[2] + b[4]) / 2 - cy))
+        m[1:] = [min(m[1], c[1]), min(m[2], c[2]), max(m[3], c[3]), max(m[4], c[4])]
+    main.sort(key=lambda b: b[1])
+    return [(b[1], b[2] + y_off, b[3], b[4] + y_off) for b in main]
 
 
 def head_center_x(mask: np.ndarray, box) -> float:

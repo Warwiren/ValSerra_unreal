@@ -115,11 +115,13 @@ Expressions, dans l'ordre : `DETERMINED`, `SURPRISED`, `SMILING`, `WORRIED`, `AN
 | `Ilya_repos_determinee.png` | DETERMINED |
 | `Ilya_repos_sourire.png` | SMILING |
 | `Ilya_repos_colere.png` | ANGRY |
-| `Ilya_repos_inquiete.png` | WORRIED, ou SAD : à confirmer par le créateur |
+| `Ilya_repos_inquiete.png` | WORRIED (confirmé par le créateur) |
+| `Ilya_repos_triste.png` | SAD, tête baissée, une larme |
+| `Ilya_repos_surprise.png` | SURPRISED, yeux grands ouverts |
 
 Même Ilya que l'illustration maîtresse : cheveux, cape, harnais, bottes ; fond transparent.
 
-**Manquent** : `SURPRISED`, et `SAD` (ou `WORRIED`).
+Les 7 expressions sont là (triste et surprise reçues ensuite, le même jour). Prochaine demande : la pose de combat 3b.
 
 **Écarts de corps d'une image à l'autre**, normaux pour ChatGPT :
 - l'étui et le pistolet changent un peu de forme ;

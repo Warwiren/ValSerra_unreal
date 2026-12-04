@@ -369,6 +369,8 @@ the same spot in every cell, and the whole great sword stays inside the cell, ev
 - le rythme est ajusté pour que l'impact reste à environ 0,3 s ;
 - Claude ajoute un temps d'arrêt sur l'impact.
 
+**6C v2 reçue le 5 décembre 2026** : `Aren_ge_attaque.png`. Vrai coup vertical : lame levée, lame à la verticale au-dessus de la tête, lame à 45°, pointe au sol, retour. Dos de laiton côté Aren, lame entièrement dans les cases. Vérifiée dans Unreal (`PERSONNAGE_PILOTE_AREN.md` § 28). Prochaine demande : 6D, le coup reçu.
+
 ```
 Image 6D — HIT REACTION, frames 2 to 8, great sword kept in both hands. 2: shock, mouth open. 3: recoil, eyes shut.
 4: head thrown back, the weight of the blade pulling his arms down. 5: staggering back. 6: teeth gritted, regaining

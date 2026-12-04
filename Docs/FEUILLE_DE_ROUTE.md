@@ -109,9 +109,9 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 5. lot 5 : poses de combat, une planche par famille d'arme.
 
 Ordre :
-1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse, rotation et 5 expressions de dialogue reçues le 5 décembre ; restent 2 expressions et la pose de combat 3b ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
+1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse, rotation et 7 expressions de dialogue reçues le 5 décembre ; reste la pose de combat 3b ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
 2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
-3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B et attaque 6C reçues et essayées en jeu ; attaque à refaire en coup vertical (6C v2), puis le coup reçu 6D (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
+3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B et attaque 6C reçues et essayées en jeu ; attaque verticale 6C v2 reçue ; prochaine planche : le coup reçu 6D (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).
 5. **4e personnage** (lance à double lame d'abord).
 6. **Aren** : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).
