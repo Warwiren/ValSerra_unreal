@@ -107,6 +107,26 @@ Keep exactly the same character, pose, framing and size. Change ONLY the facial 
 
 Expressions, dans l'ordre : `DETERMINED`, `SURPRISED`, `SMILING`, `WORRIED`, `ANGRY`, `SAD`.
 
+**Reçues le 5 décembre 2026** (`lot3_dialogues/`, local), lecture de Claude :
+
+| Fichier | Expression |
+|---|---|
+| `Ilya_repos_neutre.png` | neutre, demi-sourire assuré (image 3a) |
+| `Ilya_repos_determinee.png` | DETERMINED |
+| `Ilya_repos_sourire.png` | SMILING |
+| `Ilya_repos_colere.png` | ANGRY |
+| `Ilya_repos_inquiete.png` | WORRIED, ou SAD : à confirmer par le créateur |
+
+Même Ilya que l'illustration maîtresse : cheveux, cape, harnais, bottes ; fond transparent.
+
+**Manquent** : `SURPRISED`, et `SAD` (ou `WORRIED`).
+
+**Écarts de corps d'une image à l'autre**, normaux pour ChatGPT :
+- l'étui et le pistolet changent un peu de forme ;
+- l'image inquiète est plus étroite, la tête un peu tournée, et le brassard sans fiole cyan.
+
+En dialogue, le corps sauterait à chaque changement d'expression. Nous composerons donc les **têtes** sur un seul corps, celui de l'image neutre, au moment des dialogues (Claude). Inutile de faire régénérer pour cela.
+
 ```
 Image 3b — dialogue pose "COMBAT" of the SAME Ilya (attached). Portrait 1024x1536, full body, three-quarter front,
 aiming the Aether pistol forward with both hands, balanced stance. TRANSPARENT background, no text. Expression: NEUTRAL.

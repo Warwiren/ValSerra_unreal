@@ -67,13 +67,21 @@ def feet_center_x(mask: np.ndarray, box) -> float:
     return float(x0 + (xs.min() + xs.max()) / 2)
 
 
+def back_foot_x(mask: np.ndarray, box) -> float:
+    """Talon du pied arrière d'un personnage tourné vers la droite : pixel le plus à gauche de la bande des pieds.
+    Insensible à une arme dont la pointe touche le sol devant lui (grande épée en garde basse)."""
+    x0, y0, x1, y1 = box
+    band = mask[max(y0, y1 - max(3, int((y1 - y0) * 0.06))):y1 + 1, x0:x1 + 1]
+    return float(x0 + np.nonzero(band)[1].min())
+
+
 def feet_anchors(mask: np.ndarray, boxes, ref: int, scale: float, pivot_x: float,
-                 feet_x: float | None) -> list[tuple[float, float]]:
+                 feet_x: float | None, foot=feet_center_x) -> list[tuple[float, float]]:
     """Ancrage par les pieds (planches d'une rangée où ChatGPT ne place pas les personnages au même endroit de
     leur case) : les pieds restent immobiles d'une image à l'autre. Par défaut l'image de référence garde la place
     qu'elle aurait avec l'ancrage par la tête ; --feet-x place le milieu des pieds à une colonne donnée de la case,
     pour aligner plusieurs planches. Sol commun aux personnages d'une même rangée (le plus bas des pieds)."""
-    fx = [feet_center_x(mask, b) for b in boxes]
+    fx = [foot(mask, b) for b in boxes]
     if feet_x is None:
         offset = head_center_x(mask, boxes[ref]) - fx[ref]
     else:
@@ -240,10 +248,11 @@ def main() -> None:
                     help='images gardées, numérotées depuis 1 dans la planche source, ex. « 3-8 » ou « 2,3 » (remplace --drop-ref)')
     ap.add_argument('--grid', default=None,
                     help='grille de la planche source, ex. « 4x2 » : ancrage par case (pied planté immobile) au lieu de la tête')
-    ap.add_argument('--anchor', choices=['head', 'feet'], default='head',
-                    help="sans --grid : axe de chaque image, centre de la tête (défaut) ou milieu des pieds (pieds immobiles)")
+    ap.add_argument('--anchor', choices=['head', 'feet', 'back'], default='head',
+                    help="sans --grid : axe de chaque image, centre de la tête (défaut), milieu des pieds (pieds immobiles) "
+                         "ou talon du pied arrière (back : arme posée au sol devant le personnage)")
     ap.add_argument('--feet-x', type=float, default=None,
-                    help='avec --anchor feet : colonne du milieu des pieds dans la case produite (aligne plusieurs planches)')
+                    help='avec --anchor feet (ou back) : colonne du milieu des pieds (ou du talon arrière) dans la case produite (aligne plusieurs planches)')
     ap.add_argument('--keep-warm', action='store_true',
                     help='les pixels chauds et clairs (peau) ne prennent que des couleurs chaudes de la palette')
     ap.add_argument('--colors', type=int, default=32)
@@ -276,8 +285,9 @@ def main() -> None:
 
     if a.grid:
         anchors = grid_anchors(mask, boxes, a.grid, ref)
-    elif a.anchor == 'feet':
-        anchors = feet_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x)
+    elif a.anchor in ('feet', 'back'):
+        anchors = feet_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x,
+                               back_foot_x if a.anchor == 'back' else feet_center_x)
     else:
         anchors = [(head_center_x(mask, b), b[3] + 1) for b in boxes]
     def own_mask(b):

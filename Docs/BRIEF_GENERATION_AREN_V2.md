@@ -333,11 +333,21 @@ hands do not move. Real transparent background, no text.
 
 Si ChatGPT redessine tout le personnage, garder la planche actuelle et redemander 6B en entier avec le texte commun corrigé.
 
+**Retouche reçue le 5 décembre 2026** : `Aren_ge_garde.png` (l'ancienne devient `Aren_ge_garde_v1.png`). Dos de laiton en haut, tranchant vers le sol, canal cyan visible. Vérifiée dans Unreal (`PERSONNAGE_PILOTE_AREN.md` § 27).
+
 ```
 Image 6C — GREAT SWORD ATTACK, frames 2 to 8. 2: ready stance. 3: lifting the blade over the rear shoulder.
 4: full wind-up, body twisted, blade behind him. 5: heavy overhead strike, blade coming down in front.
 6: impact, blade low at full reach in front, knees deeply bent. 7: pulling the blade back up. 8: back toward the
 ready stance.
+```
+
+**Reçue le 5 décembre 2026** : `Aren_ge_attaque.png`, 7 images : garde, lame levée devant lui, armé au-dessus de la tête, lame à l'horizontale, bras tendus (impact), lame relevée, retour. La frappe est plus un **estoc horizontal** qu'un coup de haut en bas : il manque une image où la lame descend en diagonale. À 10 images/s, elle se lit quand même bien en jeu. Vérifiée dans Unreal (§ 27). Si l'impact doit peser davantage, demander en retouche :
+
+```
+Keep exactly the same sprite sheet. Change ONLY frame 5: the great sword is coming DOWN diagonally in front of him,
+halfway between the overhead position of frame 4 and the horizontal position of frame 6, edge leading, arms
+extended, body leaning forward. Real transparent background, no text.
 ```
 
 ```

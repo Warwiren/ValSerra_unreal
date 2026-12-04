@@ -570,3 +570,35 @@ Planche pixel 6B (`lot6_grande_epee/Aren_ge_garde.png`, local), demandée avec l
 
 **Limite :** les autres animations (attaque, coup reçu, parade, victoire, K.O.) tiennent encore l'épée longue. Passer de la garde à l'attaque fait donc changer d'arme. La planche d'essai ne devient celle du jeu qu'une fois les lots 6C à 6G reçus.
 
+## 27. Garde retouchée et attaque à la grande épée (5 décembre 2026)
+
+Deux planches pixel reçues (locales, `lot6_grande_epee/`) :
+- **garde 6B retouchée** : l'épée était à l'envers (dos de laiton en dessous). Maintenant, dos en haut, tranchant vers le sol, canal cyan visible ;
+- **attaque 6C** : garde, lame levée, armé au-dessus de la tête, lame horizontale, bras tendus, lame relevée, retour.
+
+**Ancrage par le pied arrière.** En garde basse, la pointe de la grande épée touche le sol. L'ancrage par le milieu des pieds la prenait pour un pied et décalait le personnage. Nouvelle option `--anchor back` de `pixelise_sheet.py` : talon du pied arrière (pixel le plus à gauche de la bande des pieds), placé par `--feet-x` à une colonne fixe. Ici `--feet-x 28` : le talon reste en colonne 28 dans toutes les images, et la lame tendue tient dans la case (au plus colonne 92).
+
+```
+pixelise_sheet.py Aren_ge_attaque.png --frames 8 --cell 96 --height 57 --ref-frame 1 --drop-ref --anchor back --feet-x 28 --keep-warm --palette-from ../lot4_exploration/pixel/T_Aren_Walk_64_Trait.json --out pixel --name T_Aren_GE_Attack_96
+```
+
+Même commande pour la garde, avec `--frames 2 --breath 0,0,1,1`.
+
+**Planche d'essai `T_Aren_BattleGE_96`** :
+
+| Rangée | Contenu |
+|---|---|
+| 0 | garde retouchée, 4 images de respiration |
+| 1 | attaque : les 6 images après la garde |
+| 2 à 7 | inchangées (épée longue) |
+
+- L'animation `attack_side` (6 images à 10 images/s) n'a pas changé : la frappe tombe sur les bras tendus, à 0,30 s, comme l'attaque v1.
+- Passe visage : `pixel/T_Aren_BattleGE_96_visage.json`. L'image armée au-dessus de la tête est ignorée (`skip`), parce que la poignée y passait pour le visage.
+
+**Vérifié dans Unreal** (`AutoPlay.bat /Game/ValSerra/Maps/L_Battle full` avec `-VSHeroBattleSheet=/Game/ArtLocal/Aren/T_Aren_BattleGE_96`) :
+- PASS ;
+- images 8 à 13 aux instants prévus, l'image 11 (bras tendus) à 0,30 s ;
+- captures `battle_03_strike_*`, montage `Saved/ValSerra/SpriteTest/ge_attaque_jeu.png`.
+
+Lecture : l'armé est net et la lame reste dans la case. La frappe ressemble plus à un estoc horizontal qu'à un coup de haut en bas ; une retouche est proposée dans le brief, au choix du créateur.
+
