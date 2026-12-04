@@ -428,6 +428,14 @@ Image 6G — KNOCKED OUT, frames 2 to 4. 2: knees buckle. 3: kneeling, great swo
 4: lying face down on the same ground line, the sword fallen beside him. Frames 5 to 8 empty.
 ```
 
+```
+Image 6H — BATTLE WALK, frames 1 to 8, walking forward (to the right) toward the enemy, great sword held low in front
+with both hands exactly as in the attached stance, tip just above the ground. 1 contact (right foot forward), 2 down,
+3 passing, 4 up, 5 contact (left foot forward), 6 down, 7 passing, 8 up. The great sword keeps the same size and
+angle in every frame. Feet on the same ground line.
+```
+(Rangée 2 de la planche de combat : Aren marche vers l'ennemi avant de frapper. Ajoutée le 5 décembre 2026 ; sans elle, il marche encore avec l'épée longue.)
+
 **À vérifier sur chaque planche avant de l'envoyer :**
 - grande épée entièrement dans la case ;
 - pied arrière immobile ;
