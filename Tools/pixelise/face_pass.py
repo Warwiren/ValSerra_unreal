@@ -8,7 +8,8 @@ fait ce que ferait un pixel artiste :
     ouvert = trait vertical sombre de 1 x 2 px, fermé = trait horizontal de 2 x 1 px ;
   - nettoie la peau autour (pixels gris ou blancs de l'œil réduit, remplacés par la peau).
 
-Entrée : planche + JSON { "cases": { "rangée,colonne": "open" | "closed" | "skip" (suffixe « +mouth » : bouche ouverte) }, "skin": "f5c8a1",
+Entrée : planche + JSON { "cases": { "rangée,colonne": "open" | "closed" | "happy" | "skip" (suffixes : « +mouth » bouche
+ouverte d'un pixel, « +shout » cri sur deux pixels, « +smile » sourire ; « happy » : œil fermé en arc, rire ou fierté) }, "skin": "f5c8a1",
 "eye": "241108", "clean": true }. « clean »: false pour des cheveux blancs ou gris (le nettoyage les prendrait pour l'œil
 réduit). Mode « front » : vue de face, deux yeux symétriques (sprites d'exploration). Une case absente n'est pas touchée. Le décalage manuel « open@dx,dy » corrige une case.
 
@@ -59,8 +60,10 @@ def face_patch(cell: np.ndarray, skin: np.ndarray):
 
 def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray, clean: bool = True) -> str:
     dx = dy = 0
-    mouth = mode.endswith('+mouth')
-    mode = mode.removesuffix('+mouth')
+    mouth = ''
+    for m in ('mouth', 'shout', 'smile'):
+        if mode.endswith('+' + m):
+            mouth, mode = m, mode.removesuffix('+' + m)
     if '@' in mode:
         mode, off = mode.split('@')
         dx, dy = (int(v) for v in off.split(','))
@@ -94,15 +97,27 @@ def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray, c
         pts = [(ey, ex), (ey + 1, ex)]
     elif mode == 'closed':
         pts = [(ey + 1, ex - 1), (ey + 1, ex)]
+    elif mode == 'happy':
+        # Œil fermé joyeux (rire, fierté) : petit arc « ^ » au lieu du trait plat, qui se lit comme du sommeil.
+        pts = [(ey + 1, ex - 1), (ey, ex), (ey + 1, ex + 1)]
     else:
         raise SystemExit(f'mode inconnu : {mode}')
-    if mouth:
-        # Bouche ouverte (cri) : un pixel sombre au bord avant du visage, deux rangées sous l'œil.
+    shade = None
+    if mouth == 'mouth':
+        # Bouche ouverte : un pixel sombre au bord avant du visage, deux rangées sous l'œil.
         pts.append((ey + 3, front))
+    elif mouth == 'shout':
+        # Cri : bouche grande ouverte, deux pixels sombres en hauteur au bord avant.
+        pts += [(ey + 3, front), (ey + 4, front)]
+    elif mouth == 'smile':
+        # Sourire de profil : un pixel de peau ombrée remontant vers la joue, sous l'œil.
+        shade = (ey + 3, front - 1)
     for y, x in pts:
-        if cell[y, x, 3] > 0:
+        if 0 <= y < cell.shape[0] and 0 <= x < cell.shape[1] and cell[y, x, 3] > 0:
             cell[y, x, :3] = eye
-    return f'{mode}{" + bouche" if mouth else ""} œil x={ex} y={ey}'
+    if shade and cell[shade[0], shade[1], 3] > 0:
+        cell[shade[0], shade[1], :3] = (skin.astype(int) * 0.62).astype(np.uint8)
+    return f'{mode}{" + " + mouth if mouth else ""} œil x={ex} y={ey}'
 
 
 def front_eyes(cell: np.ndarray, patch: np.ndarray, skin: np.ndarray, eye: np.ndarray, dx: int, dy: int) -> str:

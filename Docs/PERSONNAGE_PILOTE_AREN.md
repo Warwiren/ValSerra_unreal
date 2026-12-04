@@ -729,3 +729,22 @@ Les planches sans visage sont gardées en `T_*_Hero_64_sansvisage.png` ; `T_*_He
 
 **Vérifié dans Unreal** (village d'essai, PASS) : yeux lisibles de face et de profil pour Aren, plus discrets pour Ilya ; montages `Saved/ValSerra/SpriteTest/visages_village_avant_apres.png` et `visages_final_zoom.png`.
 
+
+## 33. Visage de la victoire (5 décembre 2026)
+
+Demandé par le créateur. Les yeux fermés de la victoire étaient un trait plat de 2 px : à la pose finale, tenue plus de 2 s en gros plan, Aren semblait endormi. La bouche du cri, un seul pixel au bord du visage, se lisait comme une moustache.
+
+`face_pass.py` gagne :
+- l'œil fermé **joyeux** `happy` : petit arc « ^ » de 3 px ;
+- la bouche `+shout` : cri sur deux pixels de haut ;
+- la bouche `+smile` : un pixel de peau ombrée sous l'œil.
+
+| Cases (rangées 5-6) | Avant | Après |
+|---|---|---|
+| cri, poing levé (5,4 à 5,7) | `closed+mouth` | `happy+shout` |
+| clin d'œil (6,0 et 6,1) | `closed` | `happy+smile` |
+| pose finale tenue (6,2) | `closed` | `open+smile` : regard ouvert et sourire, comme le portrait |
+
+Appliqué aux deux planches de combat (`T_Aren_Battle_96`, `T_Aren_BattleGE_96`, réglages `*_visage.json`) ; anciennes planches et réglages gardés en `*_victoirev1*`. Choix entre trois variantes comparées en gros plan (`Saved/ValSerra/SpriteTest/victoire_visages_ilya.png`, A = avant, B = après).
+
+**Vérifié dans Unreal** (combat à deux, PASS) : images 44 (cri), 48 (clin d'œil) et 50 (pose finale) avec le nouveau visage. La différence reste fine à cette taille : c'est le portrait qui porte l'expression. La victoire à la grande épée (6F) recevra la même passe.
