@@ -25,7 +25,7 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
 - **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
 - **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
-- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A et garde 6B en pixel art (essayée en jeu, `PERSONNAGE_PILOTE_AREN.md` § 26) ; prochaine demande : 6C, l'attaque.
+- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A et garde 6B en pixel art (essayée en jeu, `PERSONNAGE_PILOTE_AREN.md` § 26), dont l'épée est à l'envers : retouche demandée ; ensuite 6C, l'attaque.
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
 - **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; prochaine étape : lot 3 (dialogues).
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.

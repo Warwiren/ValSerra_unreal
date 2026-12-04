@@ -566,5 +566,7 @@ Planche pixel 6B (`lot6_grande_epee/Aren_ge_garde.png`, local), demandée avec l
 
 **Vérifié dans Unreal :** combat seul (`AutoPlay.bat /Game/ValSerra/Maps/L_Battle full`) PASS ; le journal confirme la planche d'essai. Sur la capture `battle_02_command_turn1.png`, la garde se lit bien : silhouette accroupie, lame large et claire devant lui, nette sur le chemin.
 
+**À corriger :** l'épée est à l'envers (remarque du créateur) : le dos de laiton est en dessous et le tranchant regarde vers le haut, contrairement à l'illustration 6A ; le canal cyan a disparu. Retouche demandée (`BRIEF_GENERATION_AREN_V2.md`, 6B) ; le texte commun des planches suivantes précise désormais l'orientation du tranchant.
+
 **Limite :** les autres animations (attaque, coup reçu, parade, victoire, K.O.) tiennent encore l'épée longue. Passer de la garde à l'attaque fait donc changer d'arme. La planche d'essai ne devient celle du jeu qu'une fois les lots 6C à 6G reçus.
 

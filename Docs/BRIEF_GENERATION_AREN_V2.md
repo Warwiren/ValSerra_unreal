@@ -304,6 +304,9 @@ Every frame at the same scale; the character is about 50% of the cell height, so
 inside the cell, even raised above his head. Feet on the same ground line in every cell, and his BACK foot stays
 planted at exactly the same spot in every cell.
 Frame 1 is a SIZE REFERENCE only: Aren standing relaxed, great sword on his back, as in the attached idle image.
+The great sword is SINGLE-EDGED, exactly as in the attached illustration: the thick spine with brass plates is on
+the BACK of the blade, the bright steel cutting edge faces the enemy. Held low or forward, the edge faces DOWN and
+forward and the brass spine is on TOP. Keep the thin cyan Aether line along the flat of the blade.
 No slash trails, no sparks, no speed lines, no dust, no effects of any kind. Limbs on the far side are drawn darker.
 Real TRANSPARENT background, no checkerboard, no grid lines, no text. Unused cells stay empty.
 ```
@@ -317,6 +320,18 @@ blade tip near the ground in front of him, knees bent, determined look. Frames 3
 (La respiration est générée par notre outil.)
 
 **Reçue le 5 décembre 2026, en pixel art** (planche pixel jointe en ancrage) : `lot6_grande_epee/Aren_ge_garde.png`. Garde basse, genoux fléchis, grande épée tenue à deux mains, pointe vers le sol devant lui. Pixelisée en 4 images de respiration (`pixel/T_Aren_GE_Stance_96`) ; Aren y garde la même taille que dans l'ancienne garde et tient dans la case de 96 px. **Vérifiée dans Unreal** en combat, dans une planche d'essai (`PERSONNAGE_PILOTE_AREN.md` § 26). Prochaine demande : 6C, l'attaque.
+
+**Épée à l'envers** (remarque du créateur) : le dos de laiton est en dessous et le tranchant regarde vers le haut, alors que sur l'illustration 6A le tranchant est devant et le dos en arrière. Le canal cyan a aussi disparu. D'où la phrase sur le tranchant ajoutée au texte commun. Retouche à demander, dans la même conversation, en joignant la planche 6B reçue et l'illustration 6A :
+
+```
+Keep exactly the same sprite sheet: same pixel style, same pose, same frames, same size and position.
+Change ONLY the great sword in frame 2: it is upside down. Flip the blade over so that the thick spine with
+brass plates is on TOP and the bright steel cutting edge faces DOWN toward the ground, as on the attached
+illustration. Keep the thin cyan Aether line along the flat of the blade. The grip, the crossguard and his
+hands do not move. Real transparent background, no text.
+```
+
+Si ChatGPT redessine tout le personnage, garder la planche actuelle et redemander 6B en entier avec le texte commun corrigé.
 
 ```
 Image 6C — GREAT SWORD ATTACK, frames 2 to 8. 2: ready stance. 3: lifting the blade over the rear shoulder.
