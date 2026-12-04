@@ -22,6 +22,7 @@ Rien de ceci n'est encore codé. Le combat actuel est un prototype un contre un 
 - **Défense active** (parade ou esquive au bon moment) : non pour l'instant, à revoir plus tard.
 - **Pas de capture** ni d'élevage de monstres.
 - **Campement** entre les zones, comme Clair Obscur : Expedition 33 : interactions entre les membres du groupe, choix, conséquences et relations (§ 7).
+- **Héros : Aren, apparence fixe.** Le joueur choisit son **sérum** dans un panel qui lui est réservé, et ses **réponses** dans les dialogues (§ 2 bis).
 - **Aren, épée à deux mains** : une grande épée démesurée dans l'esprit de Monster Hunter, mais d'un dessin original (technologie d'Aether), sans reprendre une arme existante.
 
 ## 2. Le sérum : cœur du lore et du combat (décidé, organisation proposée)
@@ -69,16 +70,48 @@ En production :
 
 **Idée à valider** : le sérum pourrait aussi donner une **capacité d'exploration** à chaque personnage (briser un rocher, suivre une piste, franchir un gouffre). Octopath Traveler fait de même avec ses actions de voie. Cela lierait le lore au monde, mais demande des niveaux conçus pour.
 
+## 2 bis. Le sérum du héros au choix (décidé, organisation proposée)
+
+**Décidé** : Aren garde la même apparence ; le joueur choisit son sérum et ses réponses.
+
+**Avis de Claude** : c'est le meilleur compromis pour notre objectif.
+- **Apparence fixe** : un seul jeu de planches, la qualité de sprite d'Octopath reste tenable, et le personnage a une vraie identité à l'écran (portraits, expressions, victoire).
+- **Sérum au choix** : la vraie personnalisation, fidèle à la bible narrative. Le joueur choisit son élément, ses capacités de Résonance et les souvenirs qu'il vivra, donc une expérience à lui.
+- **Réponses au choix** : le ton d'Aren varie dans les limites de son caractère, sans réécrire l'histoire.
+
+**Proposé :**
+- **3 sérums au choix au lancement**, pas 8. Chaque sérum, c'est un élément, des capacités de Résonance sur 3 paliers et leurs variantes, des scènes de souvenir et des répliques. Huit sérums multiplieraient ce travail par huit. Les autres sérums peuvent revenir dans l'histoire, portés par d'autres personnages.
+- **Choix au début du jeu**, dans une scène, avec un aperçu clair de l'élément et du style de chaque sérum. Le choix est définitif, comme l'injection dans l'histoire.
+- **Les armes d'Aren ne dépendent pas du sérum** : grande épée, ou épée et bouclier, quel que soit son choix. Le sérum se voit par les effets visuels, pas par le sprite.
+- **Le nom reste Aren** : les dialogues et les répliques de victoire restent simples à écrire.
+
 ## 3. Deux familles d'arme par personnage (décidé)
 
 | Personnage | Arme 1 | Arme 2 | Dégâts couverts (proposé) |
 |---|---|---|---|
 | Aren (héros) | Épée à deux mains | Épée et bouclier | tranchant ; tranchant et contondant (coup de bouclier) |
 | Ilya | Pistolet d'Aether | Doubles dagues | perçant, à distance ; tranchant, rapide |
-| 3e personnage | Lance-canon | Marteau | perçant et explosif ; contondant |
+| 3e personnage | Lance-canon (aussi appelée lance-bastion) | Marteau | perçant et explosif ; contondant |
 | 4e personnage | Lance à double lame | Arc | tranchant ; perçant, à distance |
 
-La bible narrative proposait d'autres paires pour les 3e et 4e personnages (lance-bastion et marteau ; sabre ou dagues et grand fendoir). Le tableau suit les décisions du 4 décembre ; l'écart est à confirmer (§ 10).
+**Décidé (5 décembre)** : ces paires remplacent celles de la bible narrative. Le but est de laisser le joueur composer ses combinaisons, sans lui imposer une diversité à l'avance.
+
+**Identité de chaque famille d'arme (proposé)**, pour que les 8 armes ne se ressemblent pas :
+
+| Arme | Dégâts | Triangle favori | Particularité |
+|---|---|---|---|
+| Grande épée | tranchant | Puissance | **Charge** : un tour de préparation pour une frappe énorme ; idéale pour briser les parties |
+| Épée et bouclier | tranchant, contondant (bouclier) | Technique | **Polyvalente** : garde, coup de bouclier, objets plus efficaces |
+| Pistolet d'Aether | perçant, à distance | Technique | **Cartouches** : change l'élément de ses tirs ; vise précisément une partie |
+| Doubles dagues | tranchant | Vitesse | **Enchaînements** : plusieurs coups par tour, pose des états (poison, saignement) |
+| Lance-canon | perçant, explosif | Puissance | **Obus** : dégâts qui ignorent une partie de la défense ; garde solide |
+| Marteau | contondant | Puissance | **Étourdissement** : vide la jauge de garde ; brise les parties dures (crânes, carapaces) |
+| Lance à double lame | tranchant | Vitesse | **Balayage** : touche plusieurs ennemis ou plusieurs parties |
+| Arc | perçant, à distance | Technique | **Tirs chargés et flèches de soutien** : ralentir, marquer une partie |
+
+**Règle d'équilibre (proposé)** : toute équipe de 3, avec ses deux armes par personnage, couvre les **trois types de dégâts**.
+- C'est vrai avec les paires ci-dessus ; l'épée et le bouclier apportent le contondant quand le 3e personnage est absent.
+- Ainsi, aucune composition n'est imposée.
 
 **Proposé :**
 - **Changer d'arme** en combat est gratuit une fois par tour, avant d'agir. Les deux armes de chaque personnage couvrent des dégâts et des types d'attaque différents : changer d'arme devient le choix tactique face aux parties d'un monstre.
@@ -175,13 +208,12 @@ Une scène spéciale peut imposer son texte. Côté code, le directeur de combat
 
 ## 10. Questions ouvertes (créateur)
 
-1. **Héros fixe ou personnalisé ?** La bible narrative prévoit un protagoniste personnalisé (origine, tempérament, sérum choisi dans un panel) ; la production avance avec Aren. En sprites, une apparence personnalisable coûte une série complète de planches par variante. Un sérum au choix multiplie aussi les capacités et les scènes à produire.
+1. Nombre de sérums au choix pour le héros au lancement : 3 (proposé) ?
 2. Éléments : feu, eau, foudre, glace et Aether seulement, ou un cinquième élément classique (comme le dragon de Monster Hunter) ?
 3. Rang maximal : 6 ou 7 ?
 4. Changement d'arme gratuit une fois par tour (proposé), ou action complète ?
 5. Changement de personnage en combat : gratuit, ou au prix d'un tour ?
 6. Capacités d'exploration liées au sérum : oui, non, plus tard ?
-7. Armes des 3e et 4e personnages : celles du 4 décembre, ou celles de la bible narrative ?
 
 ## 11. Méthode de mise au point
 

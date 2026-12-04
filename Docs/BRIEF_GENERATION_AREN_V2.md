@@ -239,58 +239,121 @@ Rangement : `ArtSource/Characters/Aren/v2/lot5_combat/Aren_combat_<garde|attaque
 
 ---
 
-## Lot 6 : grande épée (épée à deux mains, décidé le 4 décembre 2026)
+## Lot 6 : refonte à la grande épée (décidé le 4 décembre 2026)
 
-Aren porte deux armes :
-- une **grande épée démesurée**, dans l'esprit de Monster Hunter ;
-- une épée et un bouclier.
+Aren porte deux armes : une **grande épée démesurée**, dans l'esprit de Monster Hunter, et plus tard une épée et un bouclier (lot 7).
 
-L'épée longue actuelle des sprites devient un remplaçant. **Le dessin doit être original** : on reprend l'idée d'une arme colossale, pas une arme existante d'un autre jeu. Le sérum justifie dans le lore qu'Aren puisse la manier.
+- **Les sprites de combat actuels** (épée longue) deviennent des remplaçants ; ils restent en jeu jusqu'à l'arrivée des nouveaux.
+- **Le dessin doit être original** : on reprend l'idée d'une arme colossale, pas une arme d'un autre jeu. Le sérum justifie, dans le lore, qu'Aren la manie.
 
-**Ordre :**
-1. illustration maîtresse avec la grande épée ;
-2. planches de combat (garde, attaque, coup reçu, parade, victoire, K.O.) ;
-3. plus tard, les sprites d'exploration avec l'épée portée dans le dos.
+**Où travailler** : dans la conversation ChatGPT d'Aren, celle des poses actuelles. Coller les messages ci-dessous **un par un**, dans l'ordre. Attendre la validation de 6A avant les planches de combat.
 
-Ajout au message 0, à coller dans la conversation d'Aren :
+### Message de mise à jour (à coller en premier)
 
 ```
-UPDATE for Aren: his main weapon is now an ORIGINAL oversized GREAT SWORD built with Aether technology.
-- Broad single-edged blade, about as long as Aren is tall (1.6 m), thick spine reinforced with brass plates (#C9A24A),
-  bright steel edge (#B9C2CC / #E8EEF2).
+UPDATE for Aren — everything about him stays exactly the same (face, hair, outfit, armor, colors, proportions),
+EXCEPT his main weapon, which is now an ORIGINAL oversized GREAT SWORD built with Aether technology:
+- Broad single-edged blade, about as long as Aren is tall (1.6 m from pommel to tip), very thick spine reinforced
+  with brass plates (#C9A24A), bright steel edge (#B9C2CC, highlights #E8EEF2).
 - A narrow channel runs along the flat of the blade, where cyan Aether light glows faintly (#48D8E8).
 - Compact crossguard echoing his eight-pointed star motif; long two-handed grip wrapped in OCHRE leather (#C8742E);
   a cyan Aether cell set in the pommel.
-- Carried on his back in a leather harness when not in use.
-It must NOT copy or closely resemble any weapon from an existing game (no famous great sword silhouettes);
-it is our own design for Val'Serra.
+- When not in use, it is carried diagonally on his back in a leather harness, grip above his right shoulder.
+- It is heavy: he holds it with both hands, his whole body moves with its weight.
+It must NOT copy or closely resemble any weapon from an existing game; it is our own design for Val'Serra.
+The old longsword is retired. Reply only "OK".
 ```
+
+### 6A — illustration maîtresse à la grande épée (à valider avant la suite)
 
 ```
 Image 6A — master illustration of Aren with the new GREAT SWORD. Portrait format 1024x1536. Full body, head to feet
-fully visible, three-quarter front view, the great sword resting point-down on the ground in front of him, both hands
-on the pommel, confident stance. Plain white background, no ground shadow, no text.
+fully visible, three-quarter front view, eye-level camera with no perspective distortion. The great sword rests
+point-down on the ground in front of him, both hands on the pommel, confident stance, slight smile.
+Plain white background, no ground shadow, no text.
 ```
 
-**Une fois 6A validée**, refaire le lot 5 avec le même texte commun (en remplaçant `sword` par `great sword`). Points à ajouter :
-- les cases sont plus encombrées : Aren à **environ 50 %** de la hauteur de case, pour que la lame tienne entière ;
-- côté jeu, la lame levée dépassera sans doute la case de 96 px : prévoir des cases de 128 px pour cette planche (à vérifier à la pixelisation) ;
-- la grande épée est **lourde** : élan marqué avant la frappe, poids qui entraîne le corps après, garde avec la lame plantée en bouclier.
+Points à vérifier :
+- même Aren : épaulière droite à l'étoile, écharpe ocre, tunique anthracite, aucun bleu ;
+- lame aussi longue qu'Aren est grand, dos épais renforcé de laiton, canal cyan discret ;
+- rien qui rappelle une arme connue.
+
+Si la lame est trop petite, demander : « Keep everything identical, make the great sword bigger: as long as Aren is tall. »
+
+### Planches de combat à la grande épée
+
+**Joindre à chaque demande :**
+- l'illustration 6A validée ;
+- la planche de marche de profil ;
+- l'image d'attente de profil.
+
+**Une planche par demande.** Texte commun, à coller au début de chaque demande :
 
 ```
-Image 6B — GREAT SWORD STANCE. Frame 2: ready stance, great sword held low and to the side with both hands, blade tip
-near the ground, knees bent. Frames 3 to 8 empty.
+HD-2D pixel-art sprite sheet of the SAME Aren (attached), RIGHT PROFILE view (facing right), BATTLE animation with his
+GREAT SWORD (attached illustration). Same pixel-art style, colors, outline and proportions as the attached exploration
+sprites. No blue. Landscape 1536x1024, a 4x2 grid of 8 equal cells, read left to right then top to bottom.
+Every frame at the same scale; the character is about 50% of the cell height, so the whole great sword always fits
+inside the cell, even raised above his head. Feet on the same ground line in every cell, and his BACK foot stays
+planted at exactly the same spot in every cell.
+Frame 1 is a SIZE REFERENCE only: Aren standing relaxed, great sword on his back, as in the attached idle image.
+No slash trails, no sparks, no speed lines, no dust, no effects of any kind. Limbs on the far side are drawn darker.
+Real TRANSPARENT background, no checkerboard, no grid lines, no text. Unused cells stay empty.
 ```
+
+Puis **une** des lignes suivantes, une demande à la fois :
+
+```
+Image 6B — GREAT SWORD STANCE. Frame 2: ready stance, great sword held with both hands low and slightly forward,
+blade tip near the ground in front of him, knees bent, determined look. Frames 3 to 8 empty.
+```
+(La respiration est générée par notre outil.)
 
 ```
 Image 6C — GREAT SWORD ATTACK, frames 2 to 8. 2: ready stance. 3: lifting the blade over the rear shoulder.
-4: full wind-up, body twisted. 5: heavy overhead strike, blade coming down in front. 6: impact, blade low at full reach,
-knees deeply bent. 7: dragging the blade back. 8: back toward the ready stance.
+4: full wind-up, body twisted, blade behind him. 5: heavy overhead strike, blade coming down in front.
+6: impact, blade low at full reach in front, knees deeply bent. 7: pulling the blade back up. 8: back toward the
+ready stance.
 ```
 
-Le coup reçu, la parade (lame tenue à plat devant le corps), la victoire et le K.O. suivent les lignes 5C à 5F, avec la grande épée.
+```
+Image 6D — HIT REACTION, frames 2 to 8, great sword kept in both hands. 2: shock, mouth open. 3: recoil, eyes shut.
+4: head thrown back, the weight of the blade pulling his arms down. 5: staggering back. 6: teeth gritted, regaining
+balance. 7: looking up again. 8: back to the ready stance.
+```
 
-Rangement : `ArtSource/Characters/Aren/v2/lot6_grande_epee/`.
+```
+Image 6E — GUARD, frames 2 and 3. 2: braced block, the great sword held flat in front of his body like a shield,
+one hand on the grip, the other pressing the flat of the blade, knees bent. 3: same pose pushed back slightly by an
+impact. Frames 4 to 8 empty.
+```
+
+```
+Image 6F — VICTORY, frames 2 to 8. 2: ready stance. 3: swinging the great sword upward. 4: blade raised high above
+his head, shouting with eyes shut. 5: same pose, fist tight on the grip. 6: bringing the blade down onto his
+shoulder. 7: great sword resting on his shoulder, winking. 8: same pose, calm proud smile.
+```
+
+```
+Image 6G — KNOCKED OUT, frames 2 to 4. 2: knees buckle. 3: kneeling, great sword planted in the ground, leaning on it.
+4: lying face down on the same ground line, the sword fallen beside him. Frames 5 to 8 empty.
+```
+
+**À vérifier sur chaque planche avant de l'envoyer :**
+- grande épée entièrement dans la case ;
+- pied arrière immobile ;
+- aucun effet dessiné ;
+- fond vraiment transparent.
+
+Rangement : `ArtSource/Characters/Aren/v2/lot6_grande_epee/Aren_ge_<illustration|garde|attaque|coup|parade|victoire|ko>.png`.
+
+**Côté jeu** :
+- la lame levée dépassera sans doute la case de 96 px : la planche passera probablement en cases de 128 px (à vérifier à la pixelisation) ;
+- le visage reçoit ensuite la passe « visage », comme les poses actuelles.
+
+**Plus tard** (pas maintenant) :
+- sprites d'exploration avec la grande épée dans le dos (lot 4 : profil, face, dos, attentes) ;
+- puis le lot 7 : épée et bouclier.
 
 ---
 

@@ -94,7 +94,7 @@ Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine t
 | 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final | Claude | non |
 | 3 | Données : armes (2 familles par personnage), armures, monstres et parties, capacités d'arme et de sérum, rang de chasseur ; premier arbre de forge | Claude | non |
 | 4 | Interface CommonUI : menu de combat, équipement, forge | Claude | non |
-| 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 10 (d'abord : héros fixe ou personnalisé) | Créateur | oriente 2 à 4, sans les bloquer |
+| 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 10 | Créateur | oriente 2 à 4, sans les bloquer |
 | 6 | Ilya : concept (sérum, monstre lié, arme de départ), puis lots 1 à 5 comme Aren | Créateur, puis Claude | non (remplaçant en attendant) |
 | 7 | Dialogues façon Epic Seven, avec Aren et Ilya, puis campement (scènes facultatives, relations à plusieurs axes) | Claude | attend le lot 3 d'Ilya ; remplaçant en attendant |
 | 8 | Sauvegarde et chargement | Claude | non |
@@ -109,7 +109,7 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 5. lot 5 : poses de combat, une planche par famille d'arme.
 
 Ordre :
-1. **Ilya** (pistolet d'Aether d'abord) : concept reçu (fiche du 4 décembre) ; brief prêt dans `Docs/BRIEF_GENERATION_ILYA.md`. Première image à produire : son illustration maîtresse (lot 1).
+1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse v1 reçue le 5 décembre, une retouche demandée (caméra, motifs de la cape) ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
 2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
 3. **Aren, grande épée** (décidée) : illustration maîtresse 6A, puis planches de combat (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).

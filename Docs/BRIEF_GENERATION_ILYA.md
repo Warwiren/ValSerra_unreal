@@ -32,7 +32,7 @@ CHARACTER — "Ilya" (keep identical in every image):
   chin length, side-swept fringe over the forehead.
 - Eyes: pale green-grey (#8FA89A).
 - Hooded half-cape over the shoulders and back, NAVY BLUE (#24305A, shadows #161D38), with thin BRASS trims (#C9A24A).
-  The cape stops at mid-thigh.
+  The cape stops at mid-thigh. The trims are plain lines: no symbols, no runes, no patterns on the fabric.
 - Fitted sleeveless navy vest with brass buttons and a round brass emblem on the collar; dark grey shirt under it.
 - Brown leather straps and harness across the torso (#6B4128 / #94603A), fingerless leather gloves,
   leather bracers with small glowing cyan Aether vials.
@@ -50,7 +50,7 @@ Reply only "OK" for now; I will ask for images one at a time.
 
 ```
 Image 1 — master illustration of Ilya. Portrait format 1024x1536. Full body, head to feet fully visible,
-three-quarter front view, standing relaxed but alert, the Aether pistol held low in her RIGHT hand pointing at the ground,
+three-quarter front view, eye-level camera with no perspective distortion, standing relaxed but alert, the Aether pistol held low in her RIGHT hand pointing at the ground,
 left hand on her belt. Plain white background, no ground shadow, no props, no text.
 High-end JRPG key-art rendering as described.
 ```
@@ -60,6 +60,20 @@ Points à vérifier :
 - cape bleu nuit qui s'arrête à mi-cuisse ;
 - pistolet avec sa cellule cyan ;
 - aucun texte.
+
+**Première proposition (5 décembre 2026)** : `ArtSource/Characters/Ilya/v1/lot1_maitresse/Ilya_maitresse_v1.png`.
+Très proche du but : cheveux, visage, couleurs, harnais, pistolet à cellule cyan, fond transparent. Deux retouches demandées :
+- caméra en contre-plongée, qui allonge les jambes et rapetisse la tête. La référence sert ensuite à la rotation, aux sprites et aux dialogues : il faut des proportions justes ;
+- motifs dorés sur la bordure de la cape, qui ressemblent à des runes (pas de magie dans le monde) et deviendraient du bruit à 64 px.
+
+Retouche à demander, dans la même conversation :
+
+```
+Keep exactly the same character, outfit, colors, pose and framing. Change only two things:
+1) eye-level camera, no low angle: natural proportions, head not smaller, legs not longer;
+2) the trims of the cape are plain brass lines, with no symbols or patterns.
+Plain white background, no text.
+```
 
 **Ne passer au lot 2 qu'une fois cette image validée.**
 
