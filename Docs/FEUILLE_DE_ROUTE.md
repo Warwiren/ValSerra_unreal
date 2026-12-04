@@ -111,7 +111,7 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 Ordre :
 1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse et rotation reçues le 5 décembre ; prochaine étape : dialogues (lot 3) ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
 2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
-3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; planches de combat en cours (la garde 6B est à refaire en pixel art) (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
+3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B reçue en pixel art et essayée en jeu ; prochaine planche : l'attaque 6C (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).
 5. **4e personnage** (lance à double lame d'abord).
 6. **Aren** : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).

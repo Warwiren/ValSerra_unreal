@@ -316,6 +316,8 @@ blade tip near the ground in front of him, knees bent, determined look. Frames 3
 ```
 (La respiration est générée par notre outil.)
 
+**Reçue le 5 décembre 2026, en pixel art** (planche pixel jointe en ancrage) : `lot6_grande_epee/Aren_ge_garde.png`. Garde basse, genoux fléchis, grande épée tenue à deux mains, pointe vers le sol devant lui. Pixelisée en 4 images de respiration (`pixel/T_Aren_GE_Stance_96`) ; Aren y garde la même taille que dans l'ancienne garde et tient dans la case de 96 px. **Vérifiée dans Unreal** en combat, dans une planche d'essai (`PERSONNAGE_PILOTE_AREN.md` § 26). Prochaine demande : 6C, l'attaque.
+
 ```
 Image 6C — GREAT SWORD ATTACK, frames 2 to 8. 2: ready stance. 3: lifting the blade over the rear shoulder.
 4: full wind-up, body twisted, blade behind him. 5: heavy overhead strike, blade coming down in front.

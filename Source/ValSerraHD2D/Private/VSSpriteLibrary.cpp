@@ -194,11 +194,30 @@ namespace VSSpriteLibrary
 
 	bool ApplyHeroBattleSheet(UVSSpriteComponent* Sprite)
 	{
-		if (!Sprite || !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(FString(VSAssetPaths::HeroBattleSheet))))
+		// Planche d'essai de même disposition (-VSHeroBattleSheet=/Game/ArtLocal/...), par exemple une nouvelle arme
+		// rangée par rangée ; sinon la planche par défaut.
+		FString SheetPath = VSAssetPaths::HeroBattleSheet;
+		FString Override;
+		if (FParse::Value(FCommandLine::Get(), TEXT("VSHeroBattleSheet="), Override) && !Override.IsEmpty())
+		{
+			if (!Override.Contains(TEXT(".")))
+			{
+				Override += TEXT(".") + FPackageName::GetShortName(Override);
+			}
+			if (FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Override)))
+			{
+				SheetPath = Override;
+			}
+			else
+			{
+				UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSHeroBattleSheet introuvable : %s"), *Override);
+			}
+		}
+		if (!Sprite || !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(SheetPath)))
 		{
 			return false;
 		}
-		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroBattleSheet));
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(SheetPath));
 		// Planche composée (ArtSource/.../lot5_combat/pixel/T_Aren_Battle_96.json) : 0 garde, 1 attaque, 2 marche,
 		// 3 coup reçu, 4 parade, 5 victoire (8 cases) suivie de la rangée 6 (3 cases), 6 K.O. (cases 3 à 5),
 		// 7 attaque (variante v2).
@@ -233,7 +252,7 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 11, 10.f, false));
 		// K.O. : chancelle, à genoux, au sol (tenu).
 		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 3, 3, 4.f, false));
-		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), VSAssetPaths::HeroBattleSheet,
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), *SheetPath,
 			bAttackV2 ? TEXT("v2") : TEXT("v1"));
 		return true;
 	}

@@ -553,3 +553,18 @@ Elle remplace l'ancien coup reçu (5C), où l'épée était au fourreau.
 Captures : `Saved/ValSerra/SpriteTest/CoupRecu/coup_v2_jeu.png`.
 
 **À juger :** dans la garde, l'épée est levée à deux mains. Dans ce coup reçu, elle est basse, dans une seule main. Au début, l'éclair de l'impact masque le changement ; à la fin, le retour à la garde fait sauter l'épée d'une position à l'autre. Il est aussi un peu plus étroit que la garde (pose plus de profil).
+
+## 26. Garde à la grande épée (5 décembre 2026)
+
+Planche pixel 6B (`lot6_grande_epee/Aren_ge_garde.png`, local), demandée avec l'ancienne planche de garde jointe : cette fois, ChatGPT a bien rendu une planche de sprites et non une illustration.
+
+**Pixelisation :** `--grid 4x2 --height 57 --drop-ref --breath 0,0,1,1 --keep-warm`, palette de la marche. Résultat : `pixel/T_Aren_GE_Stance_96`, 4 images de respiration. Aren y a la même taille que dans l'ancienne garde ; l'ensemble tient dans la case (x de 18 à 75, y de 43 à 92).
+
+**Planche d'essai :** `T_Aren_BattleGE_96`, la planche de combat actuelle dont seule la rangée 0 (garde) est remplacée, passe visage comprise (œil en x = 45, y = 55). Importée dans `/Game/ArtLocal/Aren` à côté de la planche validée, qui reste celle du jeu.
+
+**Option d'essai :** `-VSHeroBattleSheet=/Game/ArtLocal/...` remplace la planche de combat du héros le temps d'une partie (`VSSpriteLibrary.cpp`) ; un chemin introuvable est signalé dans le journal et la planche normale est gardée.
+
+**Vérifié dans Unreal :** combat seul (`AutoPlay.bat /Game/ValSerra/Maps/L_Battle full`) PASS ; le journal confirme la planche d'essai. Sur la capture `battle_02_command_turn1.png`, la garde se lit bien : silhouette accroupie, lame large et claire devant lui, nette sur le chemin.
+
+**Limite :** les autres animations (attaque, coup reçu, parade, victoire, K.O.) tiennent encore l'épée longue. Passer de la garde à l'attaque fait donc changer d'arme. La planche d'essai ne devient celle du jeu qu'une fois les lots 6C à 6G reçus.
+
