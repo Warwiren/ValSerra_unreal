@@ -342,13 +342,32 @@ Image 6C — GREAT SWORD ATTACK, frames 2 to 8. 2: ready stance. 3: lifting the 
 ready stance.
 ```
 
-**Reçue le 5 décembre 2026** : `Aren_ge_attaque.png`, 7 images : garde, lame levée devant lui, armé au-dessus de la tête, lame à l'horizontale, bras tendus (impact), lame relevée, retour. La frappe est plus un **estoc horizontal** qu'un coup de haut en bas : il manque une image où la lame descend en diagonale. À 10 images/s, elle se lit quand même bien en jeu. Vérifiée dans Unreal (§ 27). Si l'impact doit peser davantage, demander en retouche :
+**Reçue le 5 décembre 2026** : `Aren_ge_attaque.png`, 7 images : garde, lame levée devant lui, armé au-dessus de la tête, lame à l'horizontale, bras tendus (impact), lame relevée, retour. La frappe est plus un **estoc horizontal** qu'un coup de haut en bas : il manque une image où la lame descend en diagonale. À 10 images/s, elle se lit quand même bien en jeu. Vérifiée dans Unreal (§ 27). **Décidé par le créateur** (5 décembre 2026) : refaire l'attaque en **coup vertical**, qui montre le poids de l'arme. La planche reçue est gardée sous le nom `Aren_ge_attaque_v1.png`.
+
+**6C v2** : coller le texte commun, puis la demande ci-dessous. Joindre :
+- la planche 6C reçue, pour le style et la grille ;
+- la garde 6B retouchée ;
+- l'illustration 6A.
 
 ```
-Keep exactly the same sprite sheet. Change ONLY frame 5: the great sword is coming DOWN diagonally in front of him,
-halfway between the overhead position of frame 4 and the horizontal position of frame 6, edge leading, arms
-extended, body leaning forward. Real transparent background, no text.
+Image 6C v2 — GREAT SWORD VERTICAL SLASH, frames 2 to 8. This replaces the attached attack sheet: same style, same
+grid, same scale, but the strike must be VERTICAL, from high above his head straight down to the ground in front of
+him, to show the huge weight of the blade.
+2: ready stance (as the attached stance sheet).
+3: lifting the great sword up in front of him with both hands, blade pointing up.
+4: full wind-up, great sword raised high above his head, blade pointing back behind him, chest open, back arched.
+5: swinging down, blade VERTICAL above his head, edge forward, both arms extended upward.
+6: blade halfway down at a 45° angle in front of him, body leaning forward.
+7: IMPACT, the blade tip hits the ground in front of him, knees deeply bent, body bent forward, arms extended down.
+8: lifting the blade back up toward the ready stance.
+The brass spine always faces Aren, the steel edge always leads the strike. His back foot stays planted at exactly
+the same spot in every cell, and the whole great sword stays inside the cell, even raised above his head.
 ```
+
+**Côté jeu** :
+- la frappe tombe à l'image 7 ;
+- le rythme est ajusté pour que l'impact reste à environ 0,3 s ;
+- Claude ajoute un temps d'arrêt sur l'impact.
 
 ```
 Image 6D — HIT REACTION, frames 2 to 8, great sword kept in both hands. 2: shock, mouth open. 3: recoil, eyes shut.
