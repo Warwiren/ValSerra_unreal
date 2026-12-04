@@ -102,13 +102,105 @@ namespace VSLogic
 	}
 
 	// ------------------------------------------------------------------
-	// Rencontre de combat démonstrative (1 héros contre 1 adversaire)
+	// Piste de suivi : les compagnons d'exploration marchent dans les pas du meneur
 	// ------------------------------------------------------------------
+	/**
+	 * Mémorise le chemin du meneur (un point tous les Spacing cm, tampon circulaire) et rend le point situé
+	 * à une distance donnée derrière lui, le long de ce chemin. Un compagnon placé à ce point suit exactement
+	 * les virages du meneur et s'arrête quand il s'arrête, comme dans les JRPG en 2D.
+	 */
+	class FFollowTrail
+	{
+	public:
+		static constexpr int Capacity = 512;
+
+		explicit FFollowTrail(float InSpacing = 8.f) : Spacing(InSpacing > 0.5f ? InSpacing : 0.5f) {}
+
+		void Reset(float X, float Y, float Z)
+		{
+			Count = 0;
+			Head = -1;
+			Append(X, Y, Z);
+		}
+
+		/** Position courante du meneur ; un point n'est gardé que tous les Spacing cm. */
+		void Push(float X, float Y, float Z)
+		{
+			if (Count == 0)
+			{
+				Append(X, Y, Z);
+				return;
+			}
+			const FPoint& L = Points[Head];
+			const float DX = X - L.X, DY = Y - L.Y, DZ = Z - L.Z;
+			if (DX * DX + DY * DY + DZ * DZ >= Spacing * Spacing)
+			{
+				Append(X, Y, Z);
+			}
+		}
+
+		int Num() const { return Count; }
+
+		/**
+		 * Point situé à Distance cm derrière (LeadX, LeadY, LeadZ), en remontant la piste. Si la piste est plus
+		 * courte, rend son point le plus ancien. Renvoie false si la piste est vide.
+		 */
+		bool Sample(float LeadX, float LeadY, float LeadZ, float Distance, float& OutX, float& OutY, float& OutZ) const
+		{
+			if (Count == 0)
+			{
+				return false;
+			}
+			float PX = LeadX, PY = LeadY, PZ = LeadZ;
+			float Left = Distance > 0.f ? Distance : 0.f;
+			for (int I = 0; I < Count; ++I)
+			{
+				const FPoint& Q = Points[(Head - I + Capacity) % Capacity];
+				const float DX = Q.X - PX, DY = Q.Y - PY, DZ = Q.Z - PZ;
+				const float Seg = std::sqrt(DX * DX + DY * DY + DZ * DZ);
+				if (Seg >= Left && Seg > 0.f)
+				{
+					const float A = Left / Seg;
+					OutX = PX + DX * A;
+					OutY = PY + DY * A;
+					OutZ = PZ + DZ * A;
+					return true;
+				}
+				Left -= Seg;
+				PX = Q.X; PY = Q.Y; PZ = Q.Z;
+			}
+			OutX = PX; OutY = PY; OutZ = PZ;
+			return true;
+		}
+
+	private:
+		struct FPoint { float X = 0.f, Y = 0.f, Z = 0.f; };
+
+		void Append(float X, float Y, float Z)
+		{
+			Head = (Head + 1) % Capacity;
+			Points[Head] = FPoint{X, Y, Z};
+			Count = Count < Capacity ? Count + 1 : Capacity;
+		}
+
+		FPoint Points[Capacity];
+		int Head = -1;
+		int Count = 0;
+		float Spacing;
+	};
+
+	// ------------------------------------------------------------------
+	// Rencontre de combat : 1 à 3 héros contre 1 adversaire
+	// ------------------------------------------------------------------
+	// Ordre des tours calculé depuis la Vitesse au début de chaque round (CONCEPTION_COMBAT.md § 4) ; égalité :
+	// les héros d'abord, dans l'ordre du groupe. L'ennemi annonce sa cible du round (rotation entre les héros
+	// debout), ce qui laisse au joueur le choix de se défendre. Un héros à 0 PV est K.O. et passe ses tours ;
+	// la défaite vient quand tous le sont.
 	enum class EBattlePhase : uint8_t
 	{
 		Intro,
-		Command,      // attente d'un ordre du joueur
-		HeroAdvance,  // le héros s'élance
+		Command,      // attente d'un ordre du joueur pour le héros actif
+		HeroAdvance,  // le héros actif s'élance (ou vise, s'il attaque à distance)
 		HeroStrike,   // animation d'attaque, impact à HitMoment
 		HeroReturn,
 		EnemyAdvance,
@@ -131,7 +223,8 @@ namespace VSLogic
 		BE_EnemyHit = 1u << 1,
 		BE_HeroHit = 1u << 2,
 		BE_EnemyKO = 1u << 3,
-		BE_HeroKO = 1u << 4
+		BE_HeroKO = 1u << 4,   // un héros tombe (GetEnemyTarget) ; la défaite est la phase Defeat
+		BE_TurnStarted = 1u << 5
 	};
 
 	struct FBattleTuning
@@ -144,25 +237,86 @@ namespace VSLogic
 		float EnemyDelay = 0.35f; // pause avant la riposte
 		int HeroAttack = 34;
 		int EnemyAttack = 18;
+		int HeroSpeed = 10;
+		int EnemySpeed = 9;
+	};
+
+	struct FBattlerStats
+	{
+		int MaxHP = 100;
+		int Attack = 34;
+		int Speed = 10;
 	};
 
 	class FBattleLogic
 	{
 	public:
+		static constexpr int MaxHeroes = 3;
+		static constexpr int EnemyActor = MaxHeroes; // indice de l'ennemi dans l'ordre des tours
+
+		/** Un seul héros (démonstration historique). */
 		explicit FBattleLogic(const FBattleTuning& InTuning = FBattleTuning(), int InHeroHP = 100, int InEnemyHP = 100)
-			: Tuning(InTuning), HeroMaxHP(InHeroHP), EnemyMaxHP(InEnemyHP), HeroHP(InHeroHP), EnemyHP(InEnemyHP)
+			: Tuning(InTuning)
 		{
+			FBattlerStats H{InHeroHP, InTuning.HeroAttack, InTuning.HeroSpeed};
+			FBattlerStats E{InEnemyHP, InTuning.EnemyAttack, InTuning.EnemySpeed};
+			Init(&H, 1, E);
+		}
+
+		/** Groupe de 1 à 3 héros ; l'attaque de l'ennemi vient de EnemyStats.Attack. */
+		FBattleLogic(const FBattleTuning& InTuning, const FBattlerStats* InHeroes, int InNumHeroes, const FBattlerStats& EnemyStats)
+			: Tuning(InTuning)
+		{
+			Init(InHeroes, InNumHeroes, EnemyStats);
 		}
 
 		EBattlePhase GetPhase() const { return Phase; }
 		float GetPhaseTime() const { return PhaseTime; }
-		int GetHeroHP() const { return HeroHP; }
+		int GetNumHeroes() const { return NumHeroes; }
+		int GetHeroHP(int I = 0) const { return Valid(I) ? HeroHP[I] : 0; }
+		int GetHeroMaxHP(int I = 0) const { return Valid(I) ? Heroes[I].MaxHP : 0; }
+		bool IsHeroDefending(int I) const { return Valid(I) && bDefending[I]; }
+		bool IsHeroKO(int I) const { return !Valid(I) || HeroHP[I] <= 0; }
 		int GetEnemyHP() const { return EnemyHP; }
-		int GetHeroMaxHP() const { return HeroMaxHP; }
-		int GetEnemyMaxHP() const { return EnemyMaxHP; }
+		int GetEnemyMaxHP() const { return Enemy.MaxHP; }
 		int GetLastDamage() const { return LastDamage; }
-		bool IsHeroDefending() const { return bHeroDefending; }
+		/** Round en cours (commence à 1). */
 		int GetTurn() const { return Turn; }
+		/** Héros qui reçoit l'ordre ou qui frappe (phases Command et Hero*). */
+		int GetActiveHero() const { return ActiveHero; }
+		/** Cible annoncée de l'ennemi pour ce round (ou visée pendant les phases Enemy*). */
+		int GetEnemyTarget() const { return EnemyTarget; }
+		/** La cible de la frappe ennemie en cours se défend-elle ? */
+		bool IsTargetDefending() const { return IsHeroDefending(EnemyTarget); }
+		/** Dernier héros à avoir frappé l'ennemi (porteur du coup final en victoire). */
+		int GetLastStriker() const { return LastStriker; }
+
+		/**
+		 * Frise des prochains tours : indices d'acteurs (0..NumHeroes-1 = héros, EnemyActor = ennemi), à partir
+		 * de celui qui agit maintenant ; les héros K.O. sont omis. Renvoie le nombre écrit (au plus Max).
+		 */
+		int GetTurnOrder(int* Out, int Max) const
+		{
+			int N = 0;
+			int Cursor = (Phase == EBattlePhase::Intro || OrderCursor == 0) ? OrderCursor : OrderCursor - 1;
+			int Round[MaxHeroes + 1];
+			int RoundSize = NumActors();
+			for (int I = 0; I < RoundSize; ++I) Round[I] = Order[I];
+			for (int Guard = 0; N < Max && Guard < 4 * (MaxHeroes + 1); ++Guard)
+			{
+				if (Cursor >= RoundSize)
+				{
+					BuildOrder(Round);
+					Cursor = 0;
+				}
+				const int A = Round[Cursor++];
+				if (A == EnemyActor || !IsHeroKO(A))
+				{
+					Out[N++] = A;
+				}
+			}
+			return N;
+		}
 
 		/** Progression normalisée 0..1 de la phase courante (pour les déplacements). */
 		float GetPhaseAlpha() const
@@ -185,12 +339,11 @@ namespace VSLogic
 			}
 			if (Command == ECommand::Defend)
 			{
-				bHeroDefending = true;
-				PendingEvents |= Enter(EBattlePhase::EnemyAdvance);
+				bDefending[ActiveHero] = true; // jusqu'au prochain tour de ce héros
+				PendingEvents |= NextTurn();
 			}
 			else
 			{
-				bHeroDefending = false;
 				PendingEvents |= Enter(EBattlePhase::HeroAdvance);
 			}
 			return true;
@@ -212,7 +365,7 @@ namespace VSLogic
 			switch (Phase)
 			{
 			case EBattlePhase::Intro:
-				if (PhaseTime >= Tuning.IntroTime) Events |= Enter(EBattlePhase::Command);
+				if (PhaseTime >= Tuning.IntroTime) Events |= NextTurn();
 				break;
 			case EBattlePhase::Command:
 				break;
@@ -222,8 +375,9 @@ namespace VSLogic
 			case EBattlePhase::HeroStrike:
 				if (Before < Tuning.HitMoment && PhaseTime >= Tuning.HitMoment)
 				{
-					LastDamage = Tuning.HeroAttack;
+					LastDamage = Heroes[ActiveHero].Attack;
 					EnemyHP = EnemyHP > LastDamage ? EnemyHP - LastDamage : 0;
+					LastStriker = ActiveHero;
 					Events |= BE_EnemyHit;
 					if (EnemyHP == 0) Events |= BE_EnemyKO;
 				}
@@ -232,7 +386,7 @@ namespace VSLogic
 			case EBattlePhase::HeroReturn:
 				if (PhaseTime >= Tuning.ReturnTime)
 				{
-					Events |= Enter(EnemyHP == 0 ? EBattlePhase::Victory : EBattlePhase::EnemyAdvance);
+					Events |= EnemyHP == 0 ? Enter(EBattlePhase::Victory) : NextTurn();
 				}
 				break;
 			case EBattlePhase::EnemyAdvance:
@@ -241,19 +395,18 @@ namespace VSLogic
 			case EBattlePhase::EnemyStrike:
 				if (Before < Tuning.HitMoment && PhaseTime >= Tuning.HitMoment)
 				{
-					LastDamage = bHeroDefending ? Tuning.EnemyAttack / 2 : Tuning.EnemyAttack;
-					HeroHP = HeroHP > LastDamage ? HeroHP - LastDamage : 0;
+					LastDamage = bDefending[EnemyTarget] ? Enemy.Attack / 2 : Enemy.Attack;
+					int& HP = HeroHP[EnemyTarget];
+					HP = HP > LastDamage ? HP - LastDamage : 0;
 					Events |= BE_HeroHit;
-					if (HeroHP == 0) Events |= BE_HeroKO;
+					if (HP == 0) Events |= BE_HeroKO;
 				}
 				if (PhaseTime >= Tuning.StrikeTime) Events |= Enter(EBattlePhase::EnemyReturn);
 				break;
 			case EBattlePhase::EnemyReturn:
 				if (PhaseTime >= Tuning.ReturnTime)
 				{
-					bHeroDefending = false;
-					++Turn;
-					Events |= Enter(HeroHP == 0 ? EBattlePhase::Defeat : EBattlePhase::Command);
+					Events |= AllHeroesKO() ? Enter(EBattlePhase::Defeat) : NextTurn();
 				}
 				break;
 			case EBattlePhase::Victory:
@@ -281,6 +434,101 @@ namespace VSLogic
 		const FBattleTuning& GetTuning() const { return Tuning; }
 
 	private:
+		void Init(const FBattlerStats* InHeroes, int InNumHeroes, const FBattlerStats& EnemyStats)
+		{
+			NumHeroes = InNumHeroes < 1 ? 1 : (InNumHeroes > MaxHeroes ? MaxHeroes : InNumHeroes);
+			for (int I = 0; I < MaxHeroes; ++I)
+			{
+				Heroes[I] = I < NumHeroes && InHeroes ? InHeroes[I] : FBattlerStats{};
+				if (Heroes[I].MaxHP < 1) Heroes[I].MaxHP = 1;
+				HeroHP[I] = I < NumHeroes ? Heroes[I].MaxHP : 0;
+				bDefending[I] = false;
+			}
+			Enemy = EnemyStats;
+			if (Enemy.MaxHP < 1) Enemy.MaxHP = 1;
+			EnemyHP = Enemy.MaxHP;
+			BuildOrder(Order);
+			OrderCursor = 0;
+			TargetCursor = 0;
+			PickEnemyTarget();
+		}
+
+		bool Valid(int I) const { return I >= 0 && I < NumHeroes; }
+		int NumActors() const { return NumHeroes + 1; }
+
+		bool AllHeroesKO() const
+		{
+			for (int I = 0; I < NumHeroes; ++I)
+			{
+				if (HeroHP[I] > 0) return false;
+			}
+			return true;
+		}
+
+		int SpeedOf(int Actor) const { return Actor == EnemyActor ? Enemy.Speed : Heroes[Actor].Speed; }
+
+		/** Tri par Vitesse décroissante ; égalité : les héros d'abord, dans l'ordre du groupe (tri stable). */
+		void BuildOrder(int* Out) const
+		{
+			int N = 0;
+			for (int I = 0; I < NumHeroes; ++I) Out[N++] = I;
+			Out[N++] = EnemyActor;
+			for (int I = 1; I < N; ++I)
+			{
+				const int A = Out[I];
+				int J = I - 1;
+				while (J >= 0 && SpeedOf(Out[J]) < SpeedOf(A))
+				{
+					Out[J + 1] = Out[J];
+					--J;
+				}
+				Out[J + 1] = A;
+			}
+		}
+
+		/** Prochaine cible de l'ennemi : rotation entre les héros encore debout. */
+		void PickEnemyTarget()
+		{
+			for (int K = 0; K < NumHeroes; ++K)
+			{
+				const int C = (TargetCursor + K) % NumHeroes;
+				if (HeroHP[C] > 0)
+				{
+					EnemyTarget = C;
+					return;
+				}
+			}
+		}
+
+		/** Passe à l'acteur suivant de la frise (nouveau round si besoin). */
+		uint32_t NextTurn()
+		{
+			for (int Guard = 0; Guard < 2 * (MaxHeroes + 1); ++Guard)
+			{
+				if (OrderCursor >= NumActors())
+				{
+					++Turn;
+					BuildOrder(Order);
+					OrderCursor = 0;
+				}
+				const int A = Order[OrderCursor++];
+				if (A == EnemyActor)
+				{
+					PickEnemyTarget(); // la cible annoncée peut être tombée entre-temps
+					TargetCursor = (EnemyTarget + 1) % NumHeroes;
+					return Enter(EBattlePhase::EnemyAdvance) | BE_TurnStarted;
+				}
+				if (HeroHP[A] > 0)
+				{
+					ActiveHero = A;
+					bDefending[A] = false; // la défense dure jusqu'au prochain tour du héros
+					PickEnemyTarget();     // cible du prochain coup ennemi, affichée pendant les ordres
+					return Enter(EBattlePhase::Command) | BE_TurnStarted;
+				}
+			}
+			return Enter(EBattlePhase::Defeat);
+		}
+
 		uint32_t Enter(EBattlePhase Next)
 		{
 			Phase = Next;
@@ -289,15 +537,22 @@ namespace VSLogic
 		}
 
 		FBattleTuning Tuning;
+		FBattlerStats Heroes[MaxHeroes];
+		FBattlerStats Enemy;
+		int HeroHP[MaxHeroes] = {};
+		bool bDefending[MaxHeroes] = {};
+		int NumHeroes = 1;
+		int EnemyHP = 0;
+		int Order[MaxHeroes + 1] = {};
+		int OrderCursor = 0;
+		int TargetCursor = 0;
+		int ActiveHero = 0;
+		int EnemyTarget = 0;
+		int LastStriker = 0;
 		EBattlePhase Phase = EBattlePhase::Intro;
 		float PhaseTime = 0.f;
-		int HeroMaxHP;
-		int EnemyMaxHP;
-		int HeroHP;
-		int EnemyHP;
 		int LastDamage = 0;
 		int Turn = 1;
-		bool bHeroDefending = false;
 		uint32_t PendingEvents = BE_None;
 	};
 

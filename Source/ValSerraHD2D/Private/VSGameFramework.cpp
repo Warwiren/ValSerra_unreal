@@ -159,7 +159,7 @@ void AVSHUD::DrawBattle()
 		return;
 	}
 
-	// --- Ennemi (haut gauche) ---
+	// --- Ennemi (haut gauche) et sa cible annoncée ---
 	if (const AVSBattleCombatant* Enemy = Dir->GetEnemy())
 	{
 		const float PW = 380.f * UIScale, PH = 78.f * UIScale;
@@ -167,33 +167,99 @@ void AVSHUD::DrawBattle()
 		DrawShadowedText(Enemy->DisplayName.ToString(), M + 16.f * UIScale, M + 10.f * UIScale, Medium, 1.f, FLinearColor(1.f, 0.85f, 0.75f));
 		DrawBar(M + 16.f * UIScale, M + 48.f * UIScale, PW - 32.f * UIScale, 14.f * UIScale,
 			static_cast<float>(L.GetEnemyHP()) / FMath::Max(1, L.GetEnemyMaxHP()), FLinearColor(0.85f, 0.25f, 0.2f));
+		const AVSBattleCombatant* Target = Dir->GetTargetHero();
+		const VSLogic::EBattlePhase P = L.GetPhase();
+		if (Target && L.GetNumHeroes() > 1 && P != VSLogic::EBattlePhase::Victory && P != VSLogic::EBattlePhase::Defeat && P != VSLogic::EBattlePhase::Intro)
+		{
+			DrawShadowedText(FString::Printf(TEXT("Vise : %s"), *Target->DisplayName.ToString()), M + 16.f * UIScale, M + PH + 8.f * UIScale,
+				Small, 1.3f, FLinearColor(1.f, 0.6f, 0.45f));
+		}
 	}
 
-	// --- Héros et commandes (bas droite) ---
-	if (const AVSBattleCombatant* Hero = Dir->GetHero())
+	// --- Frise des tours (haut droite), calculée depuis la Vitesse ---
+	if (L.GetPhase() != VSLogic::EBattlePhase::Victory && L.GetPhase() != VSLogic::EBattlePhase::Defeat)
 	{
-		const float PW = 420.f * UIScale, PH = 190.f * UIScale;
-		const float X = W - PW - M, Y = H - PH - M;
-		DrawPanel(X, Y, PW, PH);
-		DrawShadowedText(Hero->DisplayName.ToString(), X + 18.f * UIScale, Y + 12.f * UIScale, Medium, 1.f, FLinearColor(0.95f, 0.95f, 1.f));
-		DrawShadowedText(FString::Printf(TEXT("PV %d / %d"), L.GetHeroHP(), L.GetHeroMaxHP()), X + PW - 150.f * UIScale, Y + 14.f * UIScale, Small, 1.3f, FLinearColor(0.9f, 1.f, 0.9f));
-		DrawBar(X + 18.f * UIScale, Y + 50.f * UIScale, PW - 36.f * UIScale, 12.f * UIScale,
-			static_cast<float>(L.GetHeroHP()) / FMath::Max(1, L.GetHeroMaxHP()), FLinearColor(0.35f, 0.85f, 0.45f));
-
-		if (L.GetPhase() == VSLogic::EBattlePhase::Command)
+		int32 Order[6];
+		const int32 N = L.GetTurnOrder(Order, 6);
+		const float CW = 112.f * UIScale, CH = 34.f * UIScale, Gap = 6.f * UIScale;
+		float X = W - M - N * (CW + Gap) + Gap;
+		const float Y = M;
+		DrawShadowedText(TEXT("Ordre des tours"), X, Y, Small, 1.1f, FLinearColor(0.85f, 0.8f, 0.7f, 0.9f));
+		for (int32 i = 0; i < N; ++i)
 		{
-			const TArray<FText> Labels = AVSBattleDirector::GetCommandLabels();
-			for (int32 i = 0; i < Labels.Num(); ++i)
+			const bool bEnemy = Order[i] == VSLogic::FBattleLogic::EnemyActor;
+			const bool bNow = i == 0 && L.GetPhase() != VSLogic::EBattlePhase::Intro;
+			const float CY = Y + 22.f * UIScale;
+			DrawRect(bEnemy ? FLinearColor(0.35f, 0.08f, 0.06f, 0.8f) : FLinearColor(0.06f, 0.1f, 0.2f, 0.8f), X, CY, CW, CH);
+			if (bNow)
 			{
-				const bool bSel = i == Dir->GetMenuIndex();
-				const float LY = Y + (80.f + i * 44.f) * UIScale;
-				if (bSel)
-				{
-					DrawRect(FLinearColor(0.85f, 0.72f, 0.45f, 0.25f), X + 12.f * UIScale, LY - 4.f * UIScale, PW - 24.f * UIScale, 40.f * UIScale);
-				}
-				DrawShadowedText(FString(bSel ? TEXT("> ") : TEXT("   ")) + Labels[i].ToString(), X + 22.f * UIScale, LY, Medium, 1.f,
-					bSel ? FLinearColor(1.f, 0.92f, 0.6f) : FLinearColor(0.8f, 0.8f, 0.85f));
+				const float B = 2.f * UIScale;
+				const FLinearColor Edge(1.f, 0.85f, 0.45f, 1.f);
+				DrawRect(Edge, X, CY, CW, B);
+				DrawRect(Edge, X, CY + CH - B, CW, B);
+				DrawRect(Edge, X, CY, B, CH);
+				DrawRect(Edge, X + CW - B, CY, B, CH);
 			}
+			DrawShadowedText(Dir->GetActorName(Order[i]).ToString(), X + 10.f * UIScale, CY + 6.f * UIScale, Small, 1.2f,
+				bEnemy ? FLinearColor(1.f, 0.75f, 0.65f) : FLinearColor(0.85f, 0.92f, 1.f));
+			X += CW + Gap;
+		}
+	}
+
+	// --- Groupe (bas droite) : une ligne par héros ---
+	const int32 NumHeroes = Dir->GetNumHeroes();
+	const float RowH = 44.f * UIScale;
+	const float PW = 440.f * UIScale, PH = 20.f * UIScale + RowH * FMath::Max(NumHeroes, 1);
+	const float PX = W - PW - M, PY = H - PH - M;
+	if (NumHeroes > 0)
+	{
+		DrawPanel(PX, PY, PW, PH);
+	}
+	const bool bCommand = L.GetPhase() == VSLogic::EBattlePhase::Command;
+	for (int32 i = 0; i < NumHeroes; ++i)
+	{
+		const AVSBattleCombatant* C = Dir->GetHeroAt(i);
+		if (!C)
+		{
+			continue;
+		}
+		const float RY = PY + 10.f * UIScale + i * RowH;
+		const bool bActive = bCommand && L.GetActiveHero() == i;
+		const bool bKO = L.IsHeroKO(i);
+		if (bActive)
+		{
+			DrawRect(FLinearColor(0.85f, 0.72f, 0.45f, 0.22f), PX + 6.f * UIScale, RY, PW - 12.f * UIScale, RowH - 4.f * UIScale);
+		}
+		const FLinearColor NameC = bKO ? FLinearColor(0.55f, 0.55f, 0.6f) : bActive ? FLinearColor(1.f, 0.92f, 0.6f) : FLinearColor(0.95f, 0.95f, 1.f);
+		FString Name = C->DisplayName.ToString();
+		if (bKO) Name += TEXT("  K.O.");
+		else if (L.IsHeroDefending(i) && L.GetPhase() != VSLogic::EBattlePhase::Victory) Name += TEXT("  (garde)");
+		DrawShadowedText(Name, PX + 18.f * UIScale, RY + 6.f * UIScale, Small, 1.35f, NameC);
+		DrawShadowedText(FString::Printf(TEXT("PV %d / %d"), L.GetHeroHP(i), L.GetHeroMaxHP(i)), PX + PW - 140.f * UIScale, RY + 6.f * UIScale, Small, 1.2f,
+			FLinearColor(0.9f, 1.f, 0.9f));
+		DrawBar(PX + 190.f * UIScale, RY + 14.f * UIScale, PW - 345.f * UIScale, 10.f * UIScale,
+			static_cast<float>(L.GetHeroHP(i)) / FMath::Max(1, L.GetHeroMaxHP(i)), FLinearColor(0.35f, 0.85f, 0.45f));
+	}
+
+	// --- Commandes du héros actif (au-dessus du groupe) ---
+	if (bCommand)
+	{
+		const AVSBattleCombatant* Active = Dir->GetActiveHero();
+		const TArray<FText> Labels = AVSBattleDirector::GetCommandLabels();
+		const float CW = 300.f * UIScale, CH = 52.f * UIScale + Labels.Num() * 44.f * UIScale;
+		const float CX = W - CW - M, CY = PY - CH - 12.f * UIScale;
+		DrawPanel(CX, CY, CW, CH);
+		DrawShadowedText(Active ? Active->DisplayName.ToString() : FString(), CX + 18.f * UIScale, CY + 10.f * UIScale, Small, 1.5f, FLinearColor(1.f, 0.92f, 0.6f));
+		for (int32 i = 0; i < Labels.Num(); ++i)
+		{
+			const bool bSel = i == Dir->GetMenuIndex();
+			const float LY = CY + (50.f + i * 44.f) * UIScale;
+			if (bSel)
+			{
+				DrawRect(FLinearColor(0.85f, 0.72f, 0.45f, 0.25f), CX + 12.f * UIScale, LY - 4.f * UIScale, CW - 24.f * UIScale, 40.f * UIScale);
+			}
+			DrawShadowedText(FString(bSel ? TEXT("> ") : TEXT("   ")) + Labels[i].ToString(), CX + 22.f * UIScale, LY, Medium, 1.f,
+				bSel ? FLinearColor(1.f, 0.92f, 0.6f) : FLinearColor(0.8f, 0.8f, 0.85f));
 		}
 	}
 

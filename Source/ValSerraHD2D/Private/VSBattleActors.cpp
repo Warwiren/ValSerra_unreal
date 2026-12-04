@@ -8,6 +8,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/DecalComponent.h"
 #include "Components/PointLightComponent.h"
+#include "Engine/Texture2D.h"
 
 // ---------------------------------------------------------------------------
 // AVSBattleCombatant
@@ -29,7 +30,7 @@ void AVSBattleCombatant::PostInitializeComponents()
 
 void AVSBattleCombatant::BeginPlay()
 {
-	if (CombatRole == EVSCombatRole::Hero)
+	if (CombatRole == EVSCombatRole::Hero && bUseHeroBattleSheet)
 	{
 		VSSpriteLibrary::ApplyHeroBattleSheet(Sprite); // avant le BeginPlay du sprite
 	}
@@ -108,10 +109,39 @@ AVSHeroCombatant::AVSHeroCombatant()
 	CombatRole = EVSCombatRole::Hero;
 	DisplayName = NSLOCTEXT("ValSerra", "HeroName", "Aren");
 	MaxHP = 100;
+	Attack = 34;
+	Speed = 10; // grande épée : lent
+	bUseHeroBattleSheet = true;
 	bFaceLeft = true;
 	HitHeight = 80.f;
+	VictoryPortrait = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroVictoryPortrait));
+	// Réplique provisoire, à remplacer par le texte du créateur.
+	VictoryLine = NSLOCTEXT("ValSerra", "VictoryLine", "Et voilà ! On peut reprendre la route.");
 	VSSpriteLibrary::ConfigureHero(Sprite);
 	Sprite->DefaultAnimation = TEXT("idle_side");
+}
+
+AVSCompanionCombatant::AVSCompanionCombatant()
+{
+	CombatRole = EVSCombatRole::Hero;
+	DisplayName = NSLOCTEXT("ValSerra", "CompanionName", "Ilya");
+	MaxHP = 90;
+	Attack = 20;
+	Speed = 12; // éclaireuse : agit avant Aren
+	bRanged = true;
+	bFaceLeft = true;
+	HitHeight = 78.f;
+	VictoryPortrait = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::CompanionVictoryPortrait));
+	// Réplique provisoire, à remplacer par le texte du créateur.
+	VictoryLine = NSLOCTEXT("ValSerra", "CompanionVictoryLine", "Cible neutralisée. On repart ?");
+	VSSpriteLibrary::ConfigureHero(Sprite); // même disposition que la planche d'Aren
+	Sprite->DefaultAnimation = TEXT("idle_side");
+}
+
+void AVSCompanionCombatant::BeginPlay()
+{
+	Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::CompanionSheet)); // avant le BeginPlay du sprite
+	Super::BeginPlay();
 }
 
 AVSRonceuxCombatant::AVSRonceuxCombatant()
@@ -119,6 +149,8 @@ AVSRonceuxCombatant::AVSRonceuxCombatant()
 	CombatRole = EVSCombatRole::Enemy;
 	DisplayName = NSLOCTEXT("ValSerra", "RonceuxName", "Ronceux");
 	MaxHP = 100;
+	Attack = 18;
+	Speed = 9;
 	bFaceLeft = false;
 	HitHeight = 95.f;
 	BlobShadowRadius = 70.f;

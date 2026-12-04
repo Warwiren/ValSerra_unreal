@@ -159,10 +159,45 @@ void AVSPlayerController::TickAutoPilot()
 		AVSBattleDirector* Dir = GetBattleDirector();
 		const VSLogic::FBattleLogic& L = Dir->GetLogic();
 		const VSLogic::EBattlePhase Phase = L.GetPhase();
-		if (static_cast<uint8>(Phase) != AutoLastPhase)
+		const int32 PhaseKey = static_cast<int32>(Phase) | (L.GetActiveHero() << 4) | (L.GetTurn() << 8);
+		if (PhaseKey != AutoLastPhase)
 		{
-			AutoLastPhase = static_cast<uint8>(Phase);
-			AutoLog(FString::Printf(TEXT("combat : phase %s  PV héros %d  PV ennemi %d"), PhaseName(Phase), L.GetHeroHP(), L.GetEnemyHP()));
+			AutoLastPhase = PhaseKey;
+			FString HP;
+			for (int32 I = 0; I < L.GetNumHeroes(); ++I)
+			{
+				HP += FString::Printf(TEXT(" %s %d"), Dir->GetHeroAt(I) ? *Dir->GetHeroAt(I)->DisplayName.ToString() : TEXT("?"), L.GetHeroHP(I));
+			}
+			FString Who;
+			if (Phase == VSLogic::EBattlePhase::Command || Phase == VSLogic::EBattlePhase::HeroAdvance)
+			{
+				Who = FString::Printf(TEXT("  actif %s"), Dir->GetActiveHero() ? *Dir->GetActiveHero()->DisplayName.ToString() : TEXT("?"));
+			}
+			else if (Phase == VSLogic::EBattlePhase::EnemyAdvance)
+			{
+				Who = FString::Printf(TEXT("  cible %s%s"), Dir->GetTargetHero() ? *Dir->GetTargetHero()->DisplayName.ToString() : TEXT("?"),
+					L.IsTargetDefending() ? TEXT(" (garde)") : TEXT(""));
+				// Captures du coup reçu (premier coup sur Aren), puis de la parade (premier coup sur Aren en garde).
+				const bool bOnLeader = L.GetEnemyTarget() == 0;
+				bAutoCaptureEnemy = bOnLeader && (L.IsTargetDefending() ? !bAutoGuardDone : !bAutoHurtDone);
+				bAutoCaptureGuard = L.IsTargetDefending();
+			}
+			AutoLog(FString::Printf(TEXT("combat : phase %s  PV%s  PV ennemi %d%s"), PhaseName(Phase), *HP, L.GetEnemyHP(), *Who));
+			if (Phase != VSLogic::EBattlePhase::EnemyStrike && Phase != VSLogic::EBattlePhase::EnemyReturn && Phase != VSLogic::EBattlePhase::EnemyAdvance
+				&& bAutoCaptureEnemy)
+			{
+				// Fin de la frappe capturée : série faite.
+				(bAutoCaptureGuard ? bAutoGuardDone : bAutoHurtDone) = true;
+				bAutoCaptureEnemy = false;
+			}
+			if (Phase == VSLogic::EBattlePhase::Command && L.GetNumHeroes() > 1)
+			{
+				int32 Order[6];
+				const int32 N = L.GetTurnOrder(Order, 6);
+				FString F;
+				for (int32 I = 0; I < N; ++I) F += (I ? TEXT(" > ") : TEXT("")) + Dir->GetActorName(Order[I]).ToString();
+				AutoLog(FString::Printf(TEXT("frise : %s ; l'ennemi vise %s"), *F, Dir->GetTargetHero() ? *Dir->GetTargetHero()->DisplayName.ToString() : TEXT("?")));
+			}
 			AutoStep = 0; // sous-étape par phase
 		}
 		if (AutoStep == 0 && T > 0.2 && Dir->GetHero() && Dir->GetEnemy())
@@ -172,7 +207,10 @@ void AVSPlayerController::TickAutoPilot()
 			if (!bDumped)
 			{
 				bDumped = true;
-				for (AVSBattleCombatant* C : {Dir->GetHero(), Dir->GetEnemy()})
+				TArray<AVSBattleCombatant*> All;
+				for (int32 I = 0; I < Dir->GetNumHeroes(); ++I) All.Add(Dir->GetHeroAt(I));
+				All.Add(Dir->GetEnemy());
+				for (AVSBattleCombatant* C : All)
 				{
 					UMaterialInterface* M = C->Sprite ? C->Sprite->GetMaterial(0) : nullptr;
 					AutoLog(FString::Printf(TEXT("sprite %s : matériau=%s anim=%s"), *C->GetName(), M ? *M->GetName() : TEXT("AUCUN"),
@@ -189,7 +227,7 @@ void AVSPlayerController::TickAutoPilot()
 		auto HurtShot = [&](int32 Ms)
 		{
 			AVSBattleCombatant* H = Dir->GetHero();
-			const TCHAR* Suffix = L.IsHeroDefending() ? TEXT("_guard") : TEXT("");
+			const TCHAR* Suffix = L.IsHeroDefending(0) ? TEXT("_guard") : TEXT("");
 			AutoLog(FString::Printf(TEXT("coup ennemi +%d ms%s : anim=%s, image de planche %d"), Ms, Suffix,
 				H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
 				H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
@@ -205,9 +243,15 @@ void AVSPlayerController::TickAutoPilot()
 			}
 			break;
 		case VSLogic::EBattlePhase::Command:
+		{
+			// Aren attaque, sauf pour la capture de la parade : il se défend quand l'ennemi le vise et que son coup
+			// reçu est déjà capturé. La compagne tire à son premier tour, puis se défend (le combat dure assez
+			// longtemps pour capturer la parade d'Aren).
+			const bool bLeader = L.GetActiveHero() == 0;
+			const int32 Wanted = bLeader ? ((L.GetEnemyTarget() == 0 && bAutoHurtDone && !bAutoGuardDone) ? 1 : 0)
+				: (AutoCompanionCmds == 0 ? 0 : 1);
 			if (AutoStep == 0 && PT > 0.6f)
 			{
-				const int32 Wanted = (AutoTurn == 1) ? 1 : 0; // 2e ordre : Se défendre, sinon Attaquer
 				while (Dir->GetMenuIndex() != Wanted)
 				{
 					Dir->MoveCursor(1);
@@ -216,26 +260,42 @@ void AVSPlayerController::TickAutoPilot()
 			}
 			else if (AutoStep == 1 && PT > 0.9f)
 			{
-				if (AutoTurn < 2)
+				if (bLeader && AutoTurn < 2)
 				{
 					AutoShot(FString::Printf(TEXT("battle_02_command_turn%d"), AutoTurn + 1));
+				}
+				else if (!bLeader && AutoCompanionCmds == 0)
+				{
+					AutoShot(TEXT("battle_02_command_companion"));
 				}
 				AutoStep = 2;
 			}
 			else if (AutoStep == 2 && PT > 1.3f)
 			{
-				AutoLog(FString::Printf(TEXT("ordre : %s"), Dir->GetMenuIndex() == 0 ? TEXT("Attaquer") : TEXT("Se défendre")));
+				AutoLog(FString::Printf(TEXT("ordre de %s : %s"), Dir->GetActiveHero() ? *Dir->GetActiveHero()->DisplayName.ToString() : TEXT("?"),
+					Dir->GetMenuIndex() == 0 ? TEXT("Attaquer") : TEXT("Se défendre")));
 				OnConfirm();
-				++AutoTurn;
+				++(bLeader ? AutoTurn : AutoCompanionCmds);
 				AutoStep = 3;
 			}
 			break;
+		}
 		case VSLogic::EBattlePhase::HeroStrike:
 		{
 			// Premier tour : une capture toutes les 0,05 s pendant la frappe (animation d'attaque image par image,
 			// jusqu'à 14 images/s). Chaque capture fige le jeu un instant : la frappe est jouée au ralenti (x0,2)
 			// pour n'en manquer aucune image. Bits 0-7 : prochaine capture de la série ; bit 8 : capture de l'impact faite.
 			const int32 K = AutoStep & 0xFF;
+			const bool bLeader = L.GetActiveHero() == 0;
+			if (!bLeader)
+			{
+				if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoCompanionCmds == 1)
+				{
+					AutoShot(TEXT("battle_03_companion_shot"));
+					AutoStep = 1;
+				}
+				break;
+			}
 			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && K <= 12) ? 0.2f : 1.f);
 			if (AutoTurn == 1 && K <= 12 && PT >= K * 0.05f)
 			{
@@ -258,7 +318,7 @@ void AVSPlayerController::TickAutoPilot()
 		}
 		case VSLogic::EBattlePhase::HeroAdvance:
 			// Premier tour : une capture au milieu du bond vers l'ennemi (pose tenue pendant le bond).
-			if (AutoTurn == 1 && AutoStep == 0 && PT >= L.GetTuning().AdvanceTime * 0.5f)
+			if (L.GetActiveHero() == 0 && AutoTurn == 1 && AutoStep == 0 && PT >= L.GetTuning().AdvanceTime * 0.5f)
 			{
 				AVSBattleCombatant* H = Dir->GetHero();
 				AutoLog(FString::Printf(TEXT("bond vers l'ennemi : anim=%s, image de planche %d"),
@@ -270,37 +330,43 @@ void AVSPlayerController::TickAutoPilot()
 			break;
 		case VSLogic::EBattlePhase::HeroReturn:
 			UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
-			if (AutoTurn == 1 && AutoStep == 0 && PT >= 0.2f)
+			if (L.GetActiveHero() == 0 && AutoTurn == 1 && AutoStep == 0 && PT >= 0.2f)
 			{
 				AutoShot(TEXT("battle_03_return_turn1"));
 				AutoStep = 1;
 			}
 			break;
 		case VSLogic::EBattlePhase::EnemyStrike:
-			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)
+			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && bAutoCaptureEnemy)
 			{
-				AutoShot(FString::Printf(TEXT("battle_04_enemy_impact_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
+				AutoShot(FString::Printf(TEXT("battle_04_enemy_impact_turn%d%s"), AutoTurn, L.IsTargetDefending() ? TEXT("_guard") : TEXT("")));
 				AutoStep = 1;
 			}
-			else if (AutoStep >= 1 && AutoStep <= 3 && PT >= L.GetTuning().HitMoment + 0.1f * AutoStep && AutoTurn <= 2)
+			else if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && L.GetEnemyTarget() != 0)
+			{
+				AutoShot(FString::Printf(TEXT("battle_04_enemy_on_companion_turn%d"), L.GetTurn()));
+				AutoStep = 10;
+			}
+			else if (AutoStep >= 1 && AutoStep <= 3 && PT >= L.GetTuning().HitMoment + 0.1f * AutoStep && bAutoCaptureEnemy)
 			{
 				// Suite du coup reçu ou de la parade (blocage tenu) : 0,1, 0,2 et 0,3 s après l'impact.
 				HurtShot(100 * AutoStep);
 				++AutoStep;
 			}
-			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn <= 2 && AutoStep >= 1) ? 0.25f : 1.f);
+			UGameplayStatics::SetGlobalTimeDilation(this, (bAutoCaptureEnemy && AutoStep >= 1) ? 0.25f : 1.f);
 			break;
 		case VSLogic::EBattlePhase::EnemyReturn:
 		{
 			// Reprise après le coup reçu (premier tour) : 0,45 et 0,65 s après l'impact.
 			const float SinceHit = L.GetTuning().StrikeTime - L.GetTuning().HitMoment;
 			static const float After[] = {0.45f, 0.65f};
-			if (AutoTurn == 1 && AutoStep < 2 && PT + SinceHit >= After[AutoStep])
+			const bool bHurtSeries = bAutoCaptureEnemy && !L.IsTargetDefending();
+			if (bHurtSeries && AutoStep < 2 && PT + SinceHit >= After[AutoStep])
 			{
 				HurtShot(FMath::RoundToInt(After[AutoStep] * 1000.f));
 				++AutoStep;
 			}
-			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && AutoStep < 2) ? 0.25f : 1.f);
+			UGameplayStatics::SetGlobalTimeDilation(this, (bHurtSeries && AutoStep < 2) ? 0.25f : 1.f);
 			break;
 		}
 		case VSLogic::EBattlePhase::Victory:

@@ -67,8 +67,13 @@ private:
 	FVector2D AutoMove = FVector2D::ZeroVector;
 	FVector AutoMoveStart = FVector::ZeroVector;
 	double AutoMoveStartTime = 0.0;
-	uint8 AutoLastPhase = 255;
-	int32 AutoTurn = 0;
+	int32 AutoLastPhase = -1; // phase + héros actif + round : un nouvel ordre est détecté même sans changement de phase
+	int32 AutoTurn = 0;       // ordres donnés à Aren (héros 0)
+	int32 AutoCompanionCmds = 0;
+	bool bAutoHurtDone = false;    // coup reçu d'Aren capturé
+	bool bAutoGuardDone = false;   // parade d'Aren capturée
+	bool bAutoCaptureEnemy = false; // la frappe ennemie en cours est capturée
+	bool bAutoCaptureGuard = false; // ... et c'est la parade
 
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
 	UPROPERTY(Transient) TObjectPtr<UInputAction> IA_MoveX;

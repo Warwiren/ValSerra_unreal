@@ -23,10 +23,6 @@ AVSBattleDirector::AVSBattleDirector()
 	Root = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SetRootComponent(Root);
 
-	VictorySpeaker = NSLOCTEXT("ValSerra", "VictorySpeaker", "Aren");
-	// Réplique provisoire, à remplacer par le texte du créateur.
-	VictoryLine = NSLOCTEXT("ValSerra", "VictoryLine", "Et voilà ! On peut reprendre la route.");
-
 	BattleCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("BattleCamera"));
 	BattleCamera->SetupAttachment(Root);
 	BattleCamera->SetUsingAbsoluteLocation(true);
@@ -36,7 +32,42 @@ AVSBattleDirector::AVSBattleDirector()
 
 AVSBattleCombatant* AVSBattleDirector::GetHero() const
 {
-	return Hero.Get();
+	return Party.Num() > 0 ? Party[0].Get() : Hero.Get();
+}
+
+FText AVSBattleDirector::GetActorName(int32 Actor) const
+{
+	if (Actor == FBattleLogic::EnemyActor)
+	{
+		return Enemy ? Enemy->DisplayName : FText::GetEmpty();
+	}
+	const AVSBattleCombatant* C = GetHeroAt(Actor);
+	return C ? C->DisplayName : FText::GetEmpty();
+}
+
+void AVSBattleDirector::SpawnCompanions()
+{
+	// Ilya rejoint le combat si sa planche locale existe (même règle qu'en exploration ; -VSParty=1 : héros seul).
+	int32 PartySize = 2;
+	FParse::Value(FCommandLine::Get(), TEXT("VSParty="), PartySize);
+	PartySize = FMath::Clamp(PartySize, 1, FBattleLogic::MaxHeroes);
+	if (Party.Num() >= PartySize || !Hero)
+	{
+		return;
+	}
+	if (!FPackageName::DoesPackageExist(FSoftObjectPath(VSAssetPaths::CompanionSheet).GetLongPackageName()))
+	{
+		UE_LOG(LogValSerra, Log, TEXT("Combat : planche d'Ilya absente, Aren combat seul"));
+		return;
+	}
+	FActorSpawnParameters P;
+	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	const FVector Location = Hero->GetHomeLocation() + CompanionOffset;
+	if (AVSBattleCombatant* C = GetWorld()->SpawnActor<AVSCompanionCombatant>(AVSCompanionCombatant::StaticClass(), Location, FRotator::ZeroRotator, P))
+	{
+		Party.Add(C);
+		UE_LOG(LogValSerra, Log, TEXT("Combat : %s rejoint le groupe"), *C->DisplayName.ToString());
+	}
 }
 
 AVSBattleCombatant* AVSBattleDirector::GetEnemy() const
@@ -83,23 +114,36 @@ void AVSBattleDirector::BeginPlay()
 	{
 		UE_LOG(LogValSerra, Error, TEXT("AVSBattleDirector : héros ou ennemi introuvable dans le niveau."));
 	}
-
-	// Essai de la défaite (animation de K.O.) : -VSBattleHeroHP=1.
-	int32 HeroHP = Hero ? Hero->MaxHP : 100;
-	FParse::Value(FCommandLine::Get(), TEXT("VSBattleHeroHP="), HeroHP);
-	Logic = FBattleLogic(FBattleTuning(), FMath::Max(1, HeroHP), Enemy ? Enemy->MaxHP : 100);
-
-	// Portrait de victoire : texture locale (hors dépôt public) ; sans elle, la victoire garde le seul gros plan.
-	if (VictoryPortrait.IsNull())
+	Party.Reset();
+	if (Hero)
 	{
-		VictoryPortrait = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::HeroVictoryPortrait));
+		Party.Add(Hero);
 	}
-	const FString PortraitPackage = VictoryPortrait.ToSoftObjectPath().GetLongPackageName();
-	if (FPackageName::DoesPackageExist(PortraitPackage))
+	for (TActorIterator<AVSBattleCombatant> It(GetWorld()); It; ++It)
 	{
-		LoadedVictoryPortrait = VictoryPortrait.LoadSynchronous();
+		if (It->CombatRole == EVSCombatRole::Hero && *It != Hero && Party.Num() < FBattleLogic::MaxHeroes)
+		{
+			Party.Add(*It);
+		}
 	}
-	UE_LOG(LogValSerra, Log, TEXT("Portrait de victoire : %s"), LoadedVictoryPortrait ? *LoadedVictoryPortrait->GetName() : TEXT("absent"));
+	SpawnCompanions();
+
+	// Statistiques des combattants ; essai de la défaite (animation de K.O.) : -VSBattleHeroHP=1 pour tout le groupe.
+	int32 ForcedHP = 0;
+	FParse::Value(FCommandLine::Get(), TEXT("VSBattleHeroHP="), ForcedHP);
+	TArray<FBattlerStats> Stats;
+	for (const AVSBattleCombatant* C : Party)
+	{
+		Stats.Add(FBattlerStats{ForcedHP > 0 ? ForcedHP : C->MaxHP, C->Attack, C->Speed});
+	}
+	if (Stats.Num() == 0)
+	{
+		Stats.Add(FBattlerStats());
+	}
+	FBattlerStats EnemyStats = Enemy ? FBattlerStats{Enemy->MaxHP, Enemy->Attack, Enemy->Speed} : FBattlerStats{100, 18, 9};
+	FParse::Value(FCommandLine::Get(), TEXT("VSBattleEnemyHP="), EnemyStats.MaxHP); // essai : -VSBattleEnemyHP=20, Ilya achève d'un tir
+	Logic = FBattleLogic(FBattleTuning(), Stats.GetData(), Stats.Num(), EnemyStats);
+	UE_LOG(LogValSerra, Log, TEXT("Combat : %d héros contre %s"), Party.Num(), Enemy ? *Enemy->DisplayName.ToString() : TEXT("?"));
 	LastRealTime = GetWorld()->GetRealTimeSeconds();
 	OnPhaseEntered(Logic.GetPhase());
 	UpdateCamera(0.f);
@@ -117,6 +161,7 @@ void AVSBattleDirector::Confirm()
 	if (Phase == EBattlePhase::Command)
 	{
 		Logic.IssueCommand(MenuIndex == 0 ? ECommand::Attack : ECommand::Defend);
+		MenuIndex = 0; // le héros suivant commence sur « Attaquer »
 	}
 	else if ((Phase == EBattlePhase::Victory || Phase == EBattlePhase::Defeat) && VictoryClock > 1.2f && !bLeaving)
 	{
@@ -185,9 +230,23 @@ FText AVSBattleDirector::GetHintText() const
 	}
 }
 
+void AVSBattleDirector::ResetPartyPoses()
+{
+	// Pose de repos de chaque héros : K.O. tenu, garde tenue jusqu'à son prochain tour, sinon attente.
+	for (int32 I = 0; I < Party.Num(); ++I)
+	{
+		if (AVSBattleCombatant* C = Party[I])
+		{
+			C->PlayAnim(Logic.IsHeroKO(I) ? TEXT("ko") : Logic.IsHeroDefending(I) ? TEXT("guard_side") : TEXT("idle_side"));
+		}
+	}
+}
+
 void AVSBattleDirector::OnPhaseEntered(EBattlePhase Phase)
 {
-	if (!Hero || !Enemy)
+	AVSBattleCombatant* Active = GetActiveHero();
+	AVSBattleCombatant* Target = GetTargetHero();
+	if (!Active || !Enemy)
 	{
 		return;
 	}
@@ -195,20 +254,28 @@ void AVSBattleDirector::OnPhaseEntered(EBattlePhase Phase)
 	{
 	case EBattlePhase::Intro:
 	case EBattlePhase::Command:
-		Hero->PlayAnim(TEXT("idle_side"));
+		ResetPartyPoses();
 		Enemy->PlayAnim(TEXT("idle_side"));
 		break;
 	case EBattlePhase::HeroAdvance:
-		Hero->PlayAnim(TEXT("dash_side"), true);
+		// Au corps à corps, bond vers l'ennemi ; à distance, le tireur reste en place et vise.
+		Active->PlayAnim(Active->bRanged ? TEXT("idle_side") : TEXT("dash_side"), true);
 		break;
 	case EBattlePhase::HeroStrike:
-		Hero->PlayAnim(TEXT("attack_side"), true);
+		Active->PlayAnim(TEXT("attack_side"), true);
 		break;
 	case EBattlePhase::HeroReturn:
-		Hero->PlayAnim(TEXT("dash_side"), true);
+		if (!Active->bRanged)
+		{
+			Active->PlayAnim(TEXT("dash_side"), true);
+		}
 		break;
 	case EBattlePhase::EnemyAdvance:
-		Hero->PlayAnim(Logic.IsHeroDefending() ? TEXT("guard_side") : TEXT("idle_side"), true);
+		ResetPartyPoses();
+		if (Target)
+		{
+			Target->PlayAnim(Logic.IsTargetDefending() ? TEXT("guard_side") : TEXT("idle_side"), true);
+		}
 		break;
 	case EBattlePhase::EnemyStrike:
 		Enemy->PlayAnim(TEXT("attack_side"), true);
@@ -217,13 +284,32 @@ void AVSBattleDirector::OnPhaseEntered(EBattlePhase Phase)
 		Enemy->PlayAnim(TEXT("walk_side"), true);
 		break;
 	case EBattlePhase::Victory:
+	{
 		VictoryClock = 0.f;
-		Hero->PlayAnim(TEXT("victory"), true);
+		for (int32 I = 0; I < Party.Num(); ++I)
+		{
+			Party[I]->PlayAnim(Logic.IsHeroKO(I) ? TEXT("ko") : TEXT("victory"), !Logic.IsHeroKO(I));
+		}
 		Enemy->PlayAnim(TEXT("ko"), true);
+		// Le héros du coup final dit la réplique, avec son portrait s'il existe (texture locale, hors dépôt public).
+		const AVSBattleCombatant* F = GetFinisher() ? GetFinisher() : GetHero();
+		VictorySpeaker = F->DisplayName;
+		VictoryLine = F->VictoryLine;
+		LoadedVictoryPortrait = nullptr;
+		if (!F->VictoryPortrait.IsNull() && FPackageName::DoesPackageExist(F->VictoryPortrait.ToSoftObjectPath().GetLongPackageName()))
+		{
+			LoadedVictoryPortrait = F->VictoryPortrait.LoadSynchronous();
+		}
+		UE_LOG(LogValSerra, Log, TEXT("Victoire : coup final de %s, portrait %s"), *F->DisplayName.ToString(),
+			LoadedVictoryPortrait ? *LoadedVictoryPortrait->GetName() : TEXT("absent"));
 		break;
+	}
 	case EBattlePhase::Defeat:
 		VictoryClock = 0.f;
-		Hero->PlayAnim(TEXT("ko"), true);
+		for (AVSBattleCombatant* C : Party)
+		{
+			C->PlayAnim(TEXT("ko"), true);
+		}
 		Enemy->PlayAnim(TEXT("victory"), true);
 		break;
 	}
@@ -231,39 +317,60 @@ void AVSBattleDirector::OnPhaseEntered(EBattlePhase Phase)
 
 void AVSBattleDirector::HandleEvents(uint32 Events)
 {
-	if (!Hero || !Enemy)
+	AVSBattleCombatant* Active = GetActiveHero();
+	AVSBattleCombatant* Target = GetTargetHero();
+	if (!Active || !Enemy)
 	{
 		return;
 	}
-	const FVector Dir = (Hero->GetHomeLocation() - Enemy->GetHomeLocation()).GetSafeNormal();
 	// Les effets sont avancés vers la caméra pour ne pas être coupés par le sprite.
 	const FVector TowardCamera = -BattleCamera->GetForwardVector() * 40.f;
 
 	if (Events & BE_EnemyHit)
 	{
+		const FVector Dir = (Active->GetHomeLocation() - Enemy->GetHomeLocation()).GetSafeNormal();
 		const FVector P = Enemy->GetHitPoint() + TowardCamera;
-		SpawnImpact(TEXT("slash"), P + FVector(0.f, 0.f, 10.f), FLinearColor(1.f, 0.93f, 0.75f), 2.2f, 0.f);
-		SpawnImpact(TEXT("burst"), P, FLinearColor(1.f, 0.72f, 0.35f), 1.7f, ImpactLightCandelas);
+		if (Active->bRanged)
+		{
+			// Tir d'Aether : éclair cyan au canon, impact cyan sur la cible, recul du tireur.
+			const FVector Muzzle = Active->GetHitPoint() - Dir * 55.f + FVector(0.f, 0.f, 15.f) + TowardCamera;
+			SpawnImpact(TEXT("burst"), Muzzle, FLinearColor(0.35f, 0.9f, 1.f), 0.8f, ImpactLightCandelas * 0.5f);
+			SpawnImpact(TEXT("burst"), P, FLinearColor(0.45f, 0.95f, 1.f), 1.4f, ImpactLightCandelas * 0.8f);
+			Active->AddKnockback(Dir * 260.f);
+		}
+		else
+		{
+			SpawnImpact(TEXT("slash"), P + FVector(0.f, 0.f, 10.f), FLinearColor(1.f, 0.93f, 0.75f), 2.2f, 0.f);
+			SpawnImpact(TEXT("burst"), P, FLinearColor(1.f, 0.72f, 0.35f), 1.7f, ImpactLightCandelas);
+		}
 		Enemy->Flash(FLinearColor::White, 1.f);
-		Enemy->AddKnockback(-Dir * 900.f);
+		Enemy->AddKnockback(-Dir * (Active->bRanged ? 600.f : 900.f));
 		if (!(Events & BE_EnemyKO))
 		{
 			Enemy->PlayAnim(TEXT("hurt_side"), true);
 		}
 		Popups.Add({Enemy->GetHitPoint() + FVector(0.f, 0.f, 60.f), Logic.GetLastDamage(), 0.f, false});
 		StartHitStop(HitStopSeconds * ((Events & BE_EnemyKO) ? 2.5f : 1.f));
-		AddShake((Events & BE_EnemyKO) ? 1.6f : 1.f);
+		AddShake((Events & BE_EnemyKO) ? 1.6f : (Active->bRanged ? 0.6f : 1.f));
 	}
-	if (Events & BE_HeroHit)
+	if ((Events & BE_HeroHit) && Target)
 	{
-		const FVector P = Hero->GetHitPoint() + TowardCamera;
-		const bool bGuard = Logic.IsHeroDefending();
+		const FVector Dir = (Target->GetHomeLocation() - Enemy->GetHomeLocation()).GetSafeNormal();
+		const FVector P = Target->GetHitPoint() + TowardCamera;
+		const bool bGuard = Logic.IsTargetDefending();
 		SpawnImpact(TEXT("claw"), P, FLinearColor(0.75f, 1.f, 0.55f), 1.8f, ImpactLightCandelas * 0.6f);
-		Hero->Flash(bGuard ? FLinearColor(0.6f, 0.8f, 1.f) : FLinearColor(1.f, 0.35f, 0.3f), 0.85f);
-		Hero->AddKnockback(Dir * (bGuard ? 350.f : 700.f));
-		// En parade, le blocage déjà en place est tenu (pas de retour à la mise en garde).
-		Hero->PlayAnim(bGuard ? TEXT("guard_side") : TEXT("hurt_side"), !bGuard);
-		Popups.Add({Hero->GetHitPoint() + FVector(0.f, 0.f, 60.f), Logic.GetLastDamage(), 0.f, true});
+		Target->Flash(bGuard ? FLinearColor(0.6f, 0.8f, 1.f) : FLinearColor(1.f, 0.35f, 0.3f), 0.85f);
+		Target->AddKnockback(Dir * (bGuard ? 350.f : 700.f));
+		if (Events & BE_HeroKO)
+		{
+			Target->PlayAnim(TEXT("ko"), true);
+		}
+		else
+		{
+			// En parade, le blocage déjà en place est tenu (pas de retour à la mise en garde).
+			Target->PlayAnim(bGuard ? TEXT("guard_side") : TEXT("hurt_side"), !bGuard);
+		}
+		Popups.Add({Target->GetHitPoint() + FVector(0.f, 0.f, 60.f), Logic.GetLastDamage(), 0.f, true});
 		StartHitStop(HitStopSeconds * 0.8f);
 		AddShake(bGuard ? 0.4f : 0.8f);
 	}
@@ -271,42 +378,60 @@ void AVSBattleDirector::HandleEvents(uint32 Events)
 
 void AVSBattleDirector::UpdateCombatants()
 {
-	if (!Hero || !Enemy)
+	AVSBattleCombatant* Active = GetActiveHero();
+	AVSBattleCombatant* Target = GetTargetHero();
+	if (!Active || !Enemy)
 	{
 		return;
 	}
-	const FVector HeroHome = Hero->GetHomeLocation();
 	const FVector EnemyHome = Enemy->GetHomeLocation();
-	const FVector Dir = (HeroHome - EnemyHome).GetSafeNormal();
-	const FVector HeroStrikePos = EnemyHome + Dir * StrikeDistance;
-	const FVector EnemyStrikePos = HeroHome - Dir * StrikeDistance;
 	const FBattleTuning& T = Logic.GetTuning();
 	const float Alpha = Logic.GetPhaseAlpha();
+	const EBattlePhase Phase = Logic.GetPhase();
 
-	FVector HeroPos = HeroHome;
-	FVector EnemyPos = EnemyHome;
-
-	switch (Logic.GetPhase())
+	// Tous les héros à leur place ; seul le héros actif (au corps à corps) se déplace.
+	for (AVSBattleCombatant* C : Party)
 	{
-	case EBattlePhase::HeroAdvance:
-	{
-		const float A = EaseInOutCubic(Alpha);
-		HeroPos = FMath::Lerp(HeroHome, HeroStrikePos, A) + FVector(0.f, 0.f, FMath::Sin(A * PI) * AdvanceArcHeight);
-		break;
-	}
-	case EBattlePhase::HeroStrike:
-		HeroPos = HeroStrikePos;
-		break;
-	case EBattlePhase::HeroReturn:
-	{
-		const float A = EaseInOutCubic(Alpha);
-		HeroPos = FMath::Lerp(HeroStrikePos, HeroHome, A) + FVector(0.f, 0.f, FMath::Sin(A * PI) * AdvanceArcHeight * 1.5f);
-		if (Alpha >= 0.98f)
+		if (C != Active || Active->bRanged)
 		{
-			Hero->PlayAnim(TEXT("idle_side"));
+			C->SetBattleLocation(C->GetHomeLocation());
 		}
-		break;
 	}
+	if (!Active->bRanged)
+	{
+		const FVector Home = Active->GetHomeLocation();
+		const FVector StrikePos = EnemyHome + (Home - EnemyHome).GetSafeNormal() * StrikeDistance;
+		FVector Pos = Home;
+		if (Phase == EBattlePhase::HeroAdvance)
+		{
+			const float A = EaseInOutCubic(Alpha);
+			Pos = FMath::Lerp(Home, StrikePos, A) + FVector(0.f, 0.f, FMath::Sin(A * PI) * AdvanceArcHeight);
+		}
+		else if (Phase == EBattlePhase::HeroStrike)
+		{
+			Pos = StrikePos;
+		}
+		else if (Phase == EBattlePhase::HeroReturn)
+		{
+			const float A = EaseInOutCubic(Alpha);
+			Pos = FMath::Lerp(StrikePos, Home, A) + FVector(0.f, 0.f, FMath::Sin(A * PI) * AdvanceArcHeight * 1.5f);
+			if (Alpha >= 0.98f)
+			{
+				Active->PlayAnim(TEXT("idle_side"));
+			}
+		}
+		Active->SetBattleLocation(Pos);
+	}
+	else if (Phase == EBattlePhase::HeroReturn && Alpha >= 0.98f)
+	{
+		Active->PlayAnim(TEXT("idle_side"));
+	}
+
+	FVector EnemyPos = EnemyHome;
+	const FVector TargetHome = Target ? Target->GetHomeLocation() : Active->GetHomeLocation();
+	const FVector EnemyStrikePos = TargetHome - (TargetHome - EnemyHome).GetSafeNormal() * StrikeDistance;
+	switch (Phase)
+	{
 	case EBattlePhase::EnemyAdvance:
 	{
 		const float A = EaseInOutCubic(FMath::Clamp((Logic.GetPhaseTime() - T.EnemyDelay) / FMath::Max(T.AdvanceTime, 0.01f), 0.f, 1.f));
@@ -325,25 +450,22 @@ void AVSBattleDirector::UpdateCombatants()
 		if (Alpha >= 0.98f)
 		{
 			Enemy->PlayAnim(TEXT("idle_side"));
-			Hero->PlayAnim(TEXT("idle_side"));
+			ResetPartyPoses();
 		}
 		break;
 	default:
 		break;
 	}
-
-	if (Logic.GetPhase() == EBattlePhase::Victory && VictoryHopDuration > 0.f)
-	{
-		// Petit saut au moment du cri : arc parabolique, retombée sur place.
-		const float H = FMath::Clamp((VictoryClock - VictoryHopStart) / VictoryHopDuration, 0.f, 1.f);
-		HeroPos.Z += 4.f * H * (1.f - H) * VictoryHopHeight;
-	}
-
-	Hero->SetBattleLocation(HeroPos);
 	Enemy->SetBattleLocation(EnemyPos);
 
-	if (Logic.GetPhase() == EBattlePhase::Victory)
+	if (Phase == EBattlePhase::Victory)
 	{
+		if (AVSBattleCombatant* F = GetFinisher())
+		{
+			// Petit saut au moment du cri : arc parabolique, retombée sur place.
+			const float H = VictoryHopDuration > 0.f ? FMath::Clamp((VictoryClock - VictoryHopStart) / VictoryHopDuration, 0.f, 1.f) : 0.f;
+			F->SetBattleLocation(F->GetHomeLocation() + FVector(0.f, 0.f, 4.f * H * (1.f - H) * VictoryHopHeight));
+		}
 		Enemy->SetDissolve(1.f - FMath::Clamp((VictoryClock - 0.7f) / 0.9f, 0.f, 1.f));
 	}
 }
@@ -354,7 +476,9 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 	float FOV = CameraFieldOfView;
 
 	const EBattlePhase Phase = Logic.GetPhase();
-	if (Hero && Enemy && HasActorBegunPlay())
+	const AVSBattleCombatant* Target = GetTargetHero();
+	const AVSBattleCombatant* Finisher = GetFinisher();
+	if (Target && Finisher && Enemy && HasActorBegunPlay())
 	{
 		if (Phase == EBattlePhase::Intro)
 		{
@@ -370,17 +494,17 @@ void AVSBattleDirector::UpdateCamera(float RealDelta)
 		}
 		else if (Phase == EBattlePhase::EnemyStrike)
 		{
-			Focus = FMath::Lerp(Focus, Hero->GetHitPoint(), StrikePushIn * 0.7f);
+			Focus = FMath::Lerp(Focus, Target->GetHitPoint(), StrikePushIn * 0.7f);
 			FOV = CameraFieldOfView * 0.92f;
 		}
 		else if (Phase == EBattlePhase::Victory)
 		{
-			// Gros plan : la caméra se rapproche du héros et le place à droite, la gauche reste au portrait.
+			// Gros plan sur le héros du coup final, placé à droite ; la gauche reste au portrait.
 			const float A = EaseInOutCubic(FMath::Clamp(VictoryClock / FMath::Max(VictoryCloseUpTime, 0.01f), 0.f, 1.f));
 			const float CloseFOV = CameraFieldOfView * VictoryCloseUpFOVScale;
 			const FVector Right = FRotationMatrix(FRotator(CameraPitch, CameraYaw, 0.f)).GetUnitAxis(EAxis::Y);
 			const float HalfWidth = CameraDistance * FMath::Tan(FMath::DegreesToRadians(CloseFOV * 0.5f));
-			const FVector HeroFocus = Hero->GetHomeLocation() + FVector(0.f, 0.f, VictoryHeroFocusHeight)
+			const FVector HeroFocus = Finisher->GetHomeLocation() + FVector(0.f, 0.f, VictoryHeroFocusHeight)
 				- Right * (VictoryHeroScreenX - 0.5f) * 2.f * HalfWidth;
 			Focus = FMath::Lerp(Focus, HeroFocus, A);
 			FOV = FMath::Lerp(CameraFieldOfView, CloseFOV, A);

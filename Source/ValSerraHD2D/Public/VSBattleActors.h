@@ -7,6 +7,7 @@
 
 class UBoxComponent;
 class UPointLightComponent;
+class UTexture2D;
 
 UENUM(BlueprintType)
 enum class EVSCombatRole : uint8
@@ -32,6 +33,28 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	int32 MaxHP = 100;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	int32 Attack = 34;
+
+	/** Ordre des tours : le plus rapide agit d'abord (VSLogic::FBattleLogic). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	int32 Speed = 10;
+
+	/** Attaque à distance (pistolet) : tire depuis sa place au lieu de bondir vers l'ennemi. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	bool bRanged = false;
+
+	/** Héros : planche de combat d'Aren (T_Aren_Battle_96) appliquée au lancement. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	bool bUseHeroBattleSheet = false;
+
+	/** Portrait et réplique de victoire, quand ce combattant porte le coup final (CONCEPTION_COMBAT.md § 1). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	TSoftObjectPtr<UTexture2D> VictoryPortrait;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
+	FText VictoryLine;
 
 	/** true : le sprite (dessiné vers la droite) est retourné pour regarder à gauche. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
@@ -71,6 +94,20 @@ class VALSERRAHD2D_API AVSHeroCombatant : public AVSBattleCombatant
 	GENERATED_BODY()
 public:
 	AVSHeroCombatant();
+};
+
+/**
+ * Compagne du groupe (Ilya), ajoutée par le directeur à côté du héros si sa planche locale existe.
+ * En attendant ses sprites de combat (BRIEF_GENERATION_ILYA.md, lot 5), elle utilise sa planche d'exploration :
+ * attente de profil pour toutes les poses ; elle tire de loin, sans bondir.
+ */
+UCLASS()
+class VALSERRAHD2D_API AVSCompanionCombatant : public AVSBattleCombatant
+{
+	GENERATED_BODY()
+public:
+	AVSCompanionCombatant();
+	virtual void BeginPlay() override;
 };
 
 UCLASS()

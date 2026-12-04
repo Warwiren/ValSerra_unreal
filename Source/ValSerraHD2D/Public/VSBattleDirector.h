@@ -1,4 +1,4 @@
-﻿// Val'Serra HD-2D — mise en scène d'une rencontre démonstrative.
+﻿// Val'Serra HD-2D — mise en scène d'une rencontre : le groupe (1 à 3 héros) contre un adversaire.
 //
 // Le directeur ne contient aucune règle RPG : il lit l'automate VSLogic::FBattleLogic
 // (testé hors moteur) et traduit chaque phase en mouvements, animations, caméra,
@@ -37,8 +37,13 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Battle")
 	TObjectPtr<UCameraComponent> BattleCamera;
 
+	/** Meneur du groupe (Aren), placé dans le niveau. */
 	UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category = "Battle")
 	TObjectPtr<AVSBattleCombatant> Hero;
+
+	/** Place de la compagne ajoutée au lancement, par rapport au meneur (cm ; +X s'éloigne de la caméra, +Y vers la droite). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle")
+	FVector CompanionOffset = FVector(130.f, 120.f, 0.f);
 
 	UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category = "Battle")
 	TObjectPtr<AVSBattleCombatant> Enemy;
@@ -123,13 +128,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
 	float VictoryHopDuration = 0.3f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
-	TSoftObjectPtr<UTexture2D> VictoryPortrait;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	/** Nom et réplique affichés à la victoire : ceux du héros qui a porté le coup final (rempli à la victoire). */
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Battle|Victory")
 	FText VictorySpeaker;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Battle|Victory")
+	UPROPERTY(Transient, BlueprintReadOnly, Category = "Battle|Victory")
 	FText VictoryLine;
 
 	// --- API pour le contrôleur et le HUD ---
@@ -144,8 +147,17 @@ public:
 	FText GetBannerText() const;
 	FText GetHintText() const;
 	static TArray<FText> GetCommandLabels();
+	/** Meneur du groupe (héros 0). */
 	AVSBattleCombatant* GetHero() const;
 	AVSBattleCombatant* GetEnemy() const;
+	int32 GetNumHeroes() const { return Party.Num(); }
+	AVSBattleCombatant* GetHeroAt(int32 Index) const { return Party.IsValidIndex(Index) ? Party[Index].Get() : nullptr; }
+	/** Héros qui reçoit l'ordre ou qui frappe. */
+	AVSBattleCombatant* GetActiveHero() const { return GetHeroAt(Logic.GetActiveHero()); }
+	/** Héros visé par l'ennemi (annoncé pendant les ordres). */
+	AVSBattleCombatant* GetTargetHero() const { return GetHeroAt(Logic.GetEnemyTarget()); }
+	/** Nom d'un acteur de la frise des tours (VSLogic::FBattleLogic::GetTurnOrder). */
+	FText GetActorName(int32 Actor) const;
 	/** Portrait de victoire chargé (nul si la texture locale est absente). */
 	UTexture2D* GetVictoryPortrait() const { return LoadedVictoryPortrait; }
 	/** Apparition du portrait, 0 à 1 (0 hors victoire). */
@@ -167,8 +179,15 @@ private:
 	void StartHitStop(float Seconds);
 	void AddShake(float Strength);
 
+	void SpawnCompanions();
+	void ResetPartyPoses();
+	AVSBattleCombatant* GetFinisher() const { return GetHeroAt(Logic.GetLastStriker()); }
+
 	VSLogic::FBattleLogic Logic;
 	int32 MenuIndex = 0;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AVSBattleCombatant>> Party;
 	TArray<FVSDamagePopup> Popups;
 
 	float HitStopEndRealTime = -1.f;

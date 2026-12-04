@@ -14,6 +14,10 @@ namespace VSAssetPaths
 	inline const TCHAR* const HeroBattleSheet = TEXT("/Game/ArtLocal/Aren/T_Aren_Battle_96.T_Aren_Battle_96");
 	/** Portrait de victoire (lot 3, sourire), local comme les planches d'Aren. */
 	inline const TCHAR* const HeroVictoryPortrait = TEXT("/Game/ArtLocal/Aren/T_Aren_Portrait_Sourire.T_Aren_Portrait_Sourire");
+	/** Ilya, compagne du groupe (lot 4, même disposition que HeroSheet) : locale. Sans elle, Aren est seul. */
+	inline const TCHAR* const CompanionSheet = TEXT("/Game/ArtLocal/Ilya/T_Ilya_Hero_64.T_Ilya_Hero_64");
+	/** Portrait de victoire d'Ilya (lot 3, sourire), local ; facultatif. */
+	inline const TCHAR* const CompanionVictoryPortrait = TEXT("/Game/ArtLocal/Ilya/T_Ilya_Portrait_Sourire.T_Ilya_Portrait_Sourire");
 	inline const TCHAR* const RonceuxSheet = TEXT("/Game/ValSerra/Sprites/T_Ronceux_Sheet.T_Ronceux_Sheet");
 	inline const TCHAR* const FXSheet = TEXT("/Game/ValSerra/Sprites/T_FX_Sheet.T_FX_Sheet");
 	inline const TCHAR* const SpriteMaterial = TEXT("/Game/ValSerra/Materials/M_VSSprite.M_VSSprite");

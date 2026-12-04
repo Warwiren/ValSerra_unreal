@@ -1,5 +1,6 @@
 ﻿#include "VSHeroCharacter.h"
 
+#include "VSPartyFollower.h"
 #include "VSSpriteComponent.h"
 #include "VSSpriteLibrary.h"
 #include "Camera/PlayerCameraManager.h"
@@ -97,6 +98,7 @@ void AVSHeroCharacter::BeginPlay()
 	Super::BeginPlay();
 	VSSpriteLibrary::ApplyBlobShadowMaterial(BlobShadow);
 	SetShadowProxyEnabled(bUseShadowProxy);
+	AVSPartyFollower::SpawnParty(this); // le groupe marche derrière le héros
 }
 
 void AVSHeroCharacter::SetShadowProxyEnabled(bool bEnabled)
