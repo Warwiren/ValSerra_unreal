@@ -256,8 +256,25 @@ void AVSPlayerController::TickAutoPilot()
 			}
 			break;
 		}
+		case VSLogic::EBattlePhase::HeroAdvance:
+			// Premier tour : une capture au milieu du bond vers l'ennemi (pose tenue pendant le bond).
+			if (AutoTurn == 1 && AutoStep == 0 && PT >= L.GetTuning().AdvanceTime * 0.5f)
+			{
+				AVSBattleCombatant* H = Dir->GetHero();
+				AutoLog(FString::Printf(TEXT("bond vers l'ennemi : anim=%s, image de planche %d"),
+					H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+					H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
+				AutoShot(TEXT("battle_03_advance_turn1"));
+				AutoStep = 1;
+			}
+			break;
 		case VSLogic::EBattlePhase::HeroReturn:
 			UGameplayStatics::SetGlobalTimeDilation(this, 1.f);
+			if (AutoTurn == 1 && AutoStep == 0 && PT >= 0.2f)
+			{
+				AutoShot(TEXT("battle_03_return_turn1"));
+				AutoStep = 1;
+			}
 			break;
 		case VSLogic::EBattlePhase::EnemyStrike:
 			if (AutoStep == 0 && PT >= L.GetTuning().HitMoment && AutoTurn <= 2)

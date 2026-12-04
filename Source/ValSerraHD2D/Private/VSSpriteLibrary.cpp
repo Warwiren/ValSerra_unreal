@@ -240,7 +240,9 @@ namespace VSSpriteLibrary
 		// v1, image 4 (index 3) à 10 images/s ; v2, image 5 (index 4, lame horizontale) à 14 images/s.
 		A.Add(TEXT("attack_side"), bAttackV2 ? FVSSpriteAnimDef(7, 0, 6, 14.f, false) : FVSSpriteAnimDef(1, 0, 6, 10.f, false));
 		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(2, 0, 8, 12.f, true));
-		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(2, 0, 8, 19.f, true));
+		// Bond vers l'ennemi et retour : pose de garde tenue, arme en main (décidé le 5 décembre 2026). La marche
+		// de la rangée 2 vient de l'exploration, arme au fourreau : l'arme disparaissait pendant le bond.
+		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(0, 0, 1, 1.f, true));
 		// Coup reçu (8 dessins, la pose de départ n'est pas jouée) : choc, tête rejetée tenue deux images, reprise,
 		// regard relevé. 10 images/s : 0,8 s, le temps que l'ennemi frappe puis revienne à sa place.
 		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 0, 8, 10.f, false));
