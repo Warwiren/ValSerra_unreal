@@ -1,100 +1,113 @@
-# Feuille de route : du laboratoire au jeu Steam (4 décembre 2026)
+# Feuille de route : du laboratoire au jeu Steam (révisée le 4 décembre 2026)
 
-Objectif : un JRPG HD-2D de qualité sur Steam (inspirations : FF Resonance, puis Octopath Traveler 2).
-Ce document classe le travail restant par priorité. Il sera revu à chaque étape franchie.
+Objectif : un JRPG HD-2D de la qualité de FF Resonance et d'Octopath Traveler 2, sur Steam.
+- Combat inspiré de Monster Hunter Stories.
+- Progression par l'équipement.
+- Plusieurs personnages jouables, chacun avec sa façon de jouer.
 
-## 1. Où on en est
+Conception du combat : `Docs/CONCEPTION_COMBAT.md` (proposition à valider).
 
-Vérifié dans Unreal (captures du pilote automatique) :
-- **rendu HD-2D** : sprites éclairés dans un décor 3D, Lumen, étalonnage fixe, caméra « maquette », fantôme du héros derrière le décor ;
-- **exploration** : Aren en 3 vues (marche et attente), collisions, village d'essai (pack Fab, local) ;
-- **combat** : un contre un, menu Attaquer / Se défendre, frappe, impacts, coup reçu, parade, victoire avec gros plan et portrait, K.O. ;
-- **chaîne de production d'un personnage** : illustration (ChatGPT) → pixelisation → passe visage → planche → import → captures. Elle a été rodée sur Aren (lots 1 à 5).
+## 1. Principe directeur : ne jamais attendre un asset
 
-Ce qui n'existe pas encore : dialogues, équipe de plusieurs personnages, plusieurs ennemis, compétences et magie, objets, progression, menus, sauvegarde, son et musique, scénario.
+Le travail avance sur **quatre pistes parallèles**. Une piste qui attend quelque chose passe à la tâche suivante.
 
-## 2. Le vrai goulot : la conception et les personnages
-
-Les systèmes de jeu, Claude peut les écrire et les vérifier seul. Deux choses ne dépendent que du créateur :
-1. **la conception** : histoire, personnages, monde, règles du combat ;
-2. **les illustrations** de chaque personnage.
-
-Un personnage complet comme Aren demande environ 6 planches générées (rotation, dialogues, exploration ×3 vues, combat). Les ennemis et les PNJ en demandent moins.
-Il faut donc décider **tôt** combien de personnages le jeu comptera, et lesquels méritent le traitement complet.
-
-## 3. Dialogues : quelles images faut-il ?
-
-Oui : chaque personnage qui parle avec une illustration doit avoir ses images de dialogue. On peut graduer.
-
-| Rôle | Images de dialogue | Exemple |
+| Piste | Qui | Ne dépend de rien grâce à… |
 |---|---|---|
-| Héros et compagnons | 2 poses (repos, combat) × 5 à 7 expressions | Aren : lot 3, déjà fait (repos : 7 expressions ; combat : neutre) |
-| Personnages importants (antagoniste, mentor) | 1 pose × 3 à 5 expressions | à créer |
-| PNJ secondaires | 1 pose, 1 ou 2 expressions | à créer |
-| Figurants | aucune : nom dans la boîte, le sprite joue la scène | — |
+| **Systèmes** (combat, forge, menus, sauvegarde, dialogues) | Claude | des **remplaçants** : doubles d'Aren recolorés par palette, ennemis existants, portraits gris |
+| **Contenu artistique** (personnages, monstres, illustrations) | Créateur (ChatGPT) puis Claude (pixelisation, intégration) | une **liste de commandes** ordonnée par besoin, toujours à jour (§ 5) |
+| **Conception et écriture** (histoire, personnages, quêtes, textes) | Créateur, Claude en soutien | rien : peut toujours avancer |
+| **Monde** (niveaux, lumière, ambiances) | Claude | les packs Fab déjà présents ; des formes simples sinon |
 
-Pour construire et valider le système de dialogue, **Aren suffit avec un deuxième personnage**. Le principe façon Epic Seven, deux personnages face à face dont l'interlocuteur muet est assombri, ne se juge qu'à deux.
+Règles qui permettent ce parallélisme :
+- **Tout contenu est une donnée** : personnages, armes, armures, monstres, compétences, dialogues. Ajouter un monstre ou une arme ne demande pas de code ; un remplaçant se remplace sans toucher aux systèmes.
+- **Chaque système naît avec ses remplaçants**, et est vérifié en jeu par le pilote automatique.
+- **Un asset qui arrive** suit la chaîne rodée sur Aren : pixelisation, passe visage, import, captures. Ce n'est plus une étape bloquante.
 
-## 4. Ordre de priorité
+## 2. Où on en est (vérifié dans Unreal)
 
-### Étape A — Conception de la tranche verticale (créateur, avec l'aide de Claude) — **bloquante**
+**Fait :**
+- rendu HD-2D ;
+- exploration d'Aren en 3 vues ;
+- combat prototype un contre un : frappe, coup reçu, parade, victoire avec portrait, K.O. ;
+- chaîne de production d'un personnage complète (Aren, lots 1 à 5) ;
+- pilote automatique avec captures.
 
-Une « tranche verticale » est un morceau de 20 à 30 minutes du jeu final, à la qualité finale. Elle sert de preuve et de démo Steam.
+**N'existe pas encore :** combat à plusieurs, triangle, éléments, forge, équipement, menus, sauvegarde, dialogues, son, histoire.
 
-Décisions à prendre :
-- l'histoire de cette tranche, en une page ;
-- l'équipe : 2 à 3 personnages jouables (Aren et 1 ou 2 compagnons) ;
-- les lieux : par exemple, village, route ou forêt, petit donjon ;
-- les ennemis : 3 ou 4 types et 1 boss ;
-- le combat visé : équipe contre groupe d'ennemis, tour par tour. À trancher : ordre des tours visible, faiblesses et « brisure » à la Octopath, points de compétence.
+## 3. L'ordre logique d'un jeu de qualité
 
-### Étape B — Systèmes de la tranche (Claude, vérifiés en jeu)
+Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine tard. On prouve que c'est **amusant** avant de produire en masse.
 
-Par ordre d'importance :
-1. **Combat à plusieurs** : équipe, groupe d'ennemis, ordre des tours, ciblage, compétences, objets, fuite ;
-2. **Dialogues** façon Epic Seven, avec Aren et un deuxième personnage, et déclenchement depuis l'exploration ;
-3. **Progression** : expérience, niveaux, équipement ;
-4. **Menus** : équipe, objets, équipement, options ;
-5. **Sauvegarde et chargement** ;
-6. **Monde** : rencontres, coffres, PNJ, transitions entre cartes, boutique ;
-7. **Son** : bruitages et musique provisoires, branchés aux événements.
+### Phase 1 — Pré-production : prouver le cœur du jeu (maintenant)
 
-### Étape C — Contenu de la tranche (créateur et Claude)
+1. **Vision en une page** (créateur) :
+   - les 3 ou 4 piliers ;
+   - l'ambition : durée de jeu, nombre de personnages jouables, nombre de régions ;
+   - c'est l'outil pour dire non aux idées qui ne servent pas les piliers.
+2. **Fondations techniques** (Claude), chères à changer plus tard :
+   - données de jeu (personnages, équipements, monstres, compétences) ;
+   - interface en UMG / CommonUI : manette, menus navigables, mise à l'échelle. Le HUD actuel est dessiné sur Canvas, provisoire ;
+   - architecture de sauvegarde ;
+   - textes traduisibles (déjà en FText) ;
+   - budget de performance pour le Steam Deck.
+3. **Prototype du combat** (Claude), avec remplaçants :
+   - équipe de 3 contre un groupe, ordre des tours ;
+   - triangle Puissance / Technique / Vitesse, types de dégâts, éléments, brisure ;
+   - 2 mécaniques de personnage pour comparer.
 
-- Compagnons : lots 1 à 5, comme Aren ;
-- ennemis : planches de combat ;
-- niveaux construits avec les packs ;
-- textes des dialogues.
+   C'est le moment de vérité : le combat doit être amusant **avec des carrés gris**.
+4. **Prototype de la boucle d'équipement** :
+   - matériaux, forge, une arme qui change le combat ;
+   - tableau d'équilibrage.
 
-Ces travaux se font en parallèle de l'étape B.
+**Sortie de phase** : le créateur joue le prototype et tranche les décisions de `CONCEPTION_COMBAT.md` § 7.
 
-### Étape D — Finition de la tranche
+### Phase 2 — Tranche verticale : 20 à 30 minutes à la qualité finale
 
-Ce qui avait été mis de côté revient ici :
-- polices et cadres d'interface définitifs ;
-- répliques (victoire, combats) ;
-- effets de magie ;
-- passe visage des sprites d'exploration ;
-- réglage de la difficulté ;
-- tests sur Steam Deck et manette ;
-- paquet Win64 testé hors éditeur.
+- Une petite histoire complète : village → route ou forêt → petit donjon → boss.
+- 3 personnages jouables : Aren et 2 compagnons, avec planches complètes et dialogues.
+- 4 ou 5 monstres et 1 boss à parties cassables.
+- Systèmes complets à petite échelle : combat, forge et équipement, dialogues façon Epic Seven, menus, sauvegarde.
+- Son et musique, même provisoires.
 
-### Étape E — Steam
+**Sortie de phase** : la démo qu'on montrerait (Steam Next Fest), et la **mesure du coût réel** d'une heure de jeu. C'est elle qui fixe la taille réaliste du jeu complet.
 
-Démarches :
-- compte Steamworks ;
-- page « à venir » ;
-- démo, par exemple pour un Steam Next Fest ;
-- succès, sauvegarde Steam Cloud, traductions.
+### Phase 3 — Production
 
-**Illustrations générées** : Steam demande de déclarer le contenu généré par IA que voient les joueurs (sprites et illustrations ChatGPT). Le code écrit avec Claude relève des outils de développement : depuis janvier 2026, ils n'ont plus à être déclarés. Il faut relire le formulaire officiel de Steamworks au moment de créer la page.
+- Régions, monstres, personnages et histoire, au rythme mesuré en phase 2.
+- Page Steam « à venir » ouverte tôt, pour accumuler des listes de souhaits.
 
-### Étape F — Production du jeu complet
+### Phase 4 — Finition et sortie
 
-Chapitres suivants, avec la même chaîne de production, une fois la tranche validée.
+- Polices et interface définitives ; effets.
+- Équilibrage ; tests par des joueurs extérieurs.
+- Steam Deck et manette, succès, sauvegarde dans le nuage, traductions.
+- Déclaration du contenu généré par IA, demandée par Steam pour ce que voient les joueurs : sprites et illustrations ChatGPT. Le code n'est pas concerné depuis janvier 2026.
 
-## 5. Prochaines actions proposées
+## 4. Prochaines tâches, dans l'ordre
 
-1. **Créateur** : décrire la tranche verticale (histoire, compagnons, lieux, combat visé). Une page suffit ; Claude peut proposer un modèle à remplir.
-2. **Claude** : combat à plusieurs (étape B.1), dans le combat actuel. Il ne dépend pas des illustrations : les ennemis existants et des doubles d'Aren servent de remplaçants.
-3. **Claude**, dès qu'un deuxième personnage a ses images de dialogue : système de dialogue (étape B.2).
+| # | Tâche | Qui | Bloque ? |
+|---|---|---|---|
+| 1 | Logique de combat à plusieurs dans `VSCoreLogic.h` : ordre des tours, triangle, types de dégâts, éléments, brisure ; tests hors moteur | Claude | non |
+| 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final | Claude | non |
+| 3 | Données : armes, armures, monstres, compétences ; premier arbre de forge | Claude | non |
+| 4 | Interface CommonUI : menu de combat, équipement, forge | Claude | non |
+| 5 | Vision en une page et réponses aux décisions de `CONCEPTION_COMBAT.md` § 7 | Créateur | oriente 2 à 4, sans les bloquer |
+| 6 | Premier compagnon : concept, puis lots 1 à 5 | Créateur | non (remplaçant en attendant) |
+| 7 | Dialogues façon Epic Seven, avec Aren et le premier compagnon | Claude | attend le lot 3 du compagnon ; remplaçant en attendant |
+| 8 | Sauvegarde et chargement | Claude | non |
+
+## 5. Commandes d'illustrations, par ordre de besoin
+
+1. Premier compagnon : illustration maîtresse (lot 1), puis rotation, dialogues, exploration, combat.
+2. Un premier grand monstre pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
+3. Deuxième compagnon.
+4. Portraits de victoire des compagnons.
+5. Aren : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).
+
+## 6. Ce qui reste en attente, volontairement
+
+Ces points reviennent en phase 4 :
+- polices définitives ;
+- réplique de victoire écrite ;
+- passe visage des sprites d'exploration.
