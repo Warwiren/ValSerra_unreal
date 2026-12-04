@@ -222,8 +222,9 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("attack_side"), bAttackV2 ? FVSSpriteAnimDef(7, 0, 6, 14.f, false) : FVSSpriteAnimDef(1, 0, 6, 10.f, false));
 		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(2, 0, 8, 12.f, true));
 		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(2, 0, 8, 19.f, true));
-		// Coup reçu : recul puis reprise (l'image 1 de la planche, pose de départ, n'est pas jouée).
-		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 1, 2, 6.f, false));
+		// Coup reçu (8 dessins, la pose de départ n'est pas jouée) : choc, tête rejetée tenue deux images, reprise,
+		// regard relevé. 10 images/s : 0,8 s, le temps que l'ennemi frappe puis revienne à sa place.
+		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(3, 0, 8, 10.f, false));
 		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
 		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(4, 0, 2, 6.f, false));
 		// Victoire (8 dessins, rythmés par répétition dans la planche), 10 images/s : pose, bouche ouverte, poing

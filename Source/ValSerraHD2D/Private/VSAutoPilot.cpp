@@ -185,6 +185,16 @@ void AVSPlayerController::TickAutoPilot()
 			}
 		}
 		const float PT = L.GetPhaseTime();
+		// Capture après le coup ennemi, avec l'image de planche affichée (coup reçu ou parade).
+		auto HurtShot = [&](int32 Ms)
+		{
+			AVSBattleCombatant* H = Dir->GetHero();
+			const TCHAR* Suffix = L.IsHeroDefending() ? TEXT("_guard") : TEXT("");
+			AutoLog(FString::Printf(TEXT("coup ennemi +%d ms%s : anim=%s, image de planche %d"), Ms, Suffix,
+				H && H->Sprite ? *H->Sprite->GetCurrentAnimation().ToString() : TEXT("-"),
+				H && H->Sprite ? H->Sprite->GetCurrentSheetFrame() : -1));
+			AutoShot(FString::Printf(TEXT("battle_04_enemy_after_turn%d%s_%03dms"), AutoTurn, Suffix, Ms));
+		};
 		switch (Phase)
 		{
 		case VSLogic::EBattlePhase::Intro:
@@ -255,13 +265,27 @@ void AVSPlayerController::TickAutoPilot()
 				AutoShot(FString::Printf(TEXT("battle_04_enemy_impact_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
 				AutoStep = 1;
 			}
-			else if (AutoStep == 1 && PT >= L.GetTuning().HitMoment + 0.3f && AutoTurn <= 2)
+			else if (AutoStep >= 1 && AutoStep <= 3 && PT >= L.GetTuning().HitMoment + 0.1f * AutoStep && AutoTurn <= 2)
 			{
-				// Suite du coup reçu (reprise) ou de la parade (blocage tenu).
-				AutoShot(FString::Printf(TEXT("battle_04_enemy_after_turn%d%s"), AutoTurn, L.IsHeroDefending() ? TEXT("_guard") : TEXT("")));
-				AutoStep = 2;
+				// Suite du coup reçu ou de la parade (blocage tenu) : 0,1, 0,2 et 0,3 s après l'impact.
+				HurtShot(100 * AutoStep);
+				++AutoStep;
 			}
+			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn <= 2 && AutoStep >= 1) ? 0.25f : 1.f);
 			break;
+		case VSLogic::EBattlePhase::EnemyReturn:
+		{
+			// Reprise après le coup reçu (premier tour) : 0,45 et 0,65 s après l'impact.
+			const float SinceHit = L.GetTuning().StrikeTime - L.GetTuning().HitMoment;
+			static const float After[] = {0.45f, 0.65f};
+			if (AutoTurn == 1 && AutoStep < 2 && PT + SinceHit >= After[AutoStep])
+			{
+				HurtShot(FMath::RoundToInt(After[AutoStep] * 1000.f));
+				++AutoStep;
+			}
+			UGameplayStatics::SetGlobalTimeDilation(this, (AutoTurn == 1 && AutoStep < 2) ? 0.25f : 1.f);
+			break;
+		}
 		case VSLogic::EBattlePhase::Victory:
 		case VSLogic::EBattlePhase::Defeat:
 		{

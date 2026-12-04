@@ -522,3 +522,34 @@ Nouvelle planche de victoire en 8 images (`lot5_combat/Aren_combat_victoire_v2.p
 Captures : `Saved/ValSerra/SpriteTest/Visage/victoire_v2_jeu.png` et `victoire_v2/`.
 
 **À noter :** la source est une copie compressée (webp) de l'image envoyée dans la conversation. L'original PNG de ChatGPT donnerait des couleurs un peu plus franches.
+
+## 25. Coup reçu en 8 images, épée en main (4 décembre 2026)
+
+Nouvelle planche (`lot5_combat/Aren_combat_coup_v2.png`, local), 4 × 2 images :
+- pose de départ ;
+- choc, bouche ouverte ;
+- yeux fermés ;
+- tête rejetée ;
+- reprise, les dents serrées ;
+- regard relevé.
+
+Elle remplace l'ancien coup reçu (5C), où l'épée était au fourreau.
+
+**Pixelisation :** comme la victoire (`--ref-frame 1 --height 52.2 --anchor feet --feet-x 45.5 --keep-warm`, palette de la marche).
+
+**Rythme :** 1, 2, 3, 3, 4, 5, 6, 7 à 10 images/s, soit 0,8 s, le temps que l'ennemi frappe puis revienne. La pose de départ n'est pas jouée ; la tête rejetée est tenue deux images.
+
+**Passe visage :**
+- bouche ouverte au choc ;
+- yeux fermés et bouche pendant le recul ;
+- yeux fermés pendant la reprise ;
+- yeux ouverts au regard relevé.
+
+**Vérifié dans Unreal :**
+- 8/8 tests ; démo complète PASS ;
+- images affichées : 25 à 0,1 s après l'impact, 26 à 0,2 s, 27 à 0,3 s, 28 à 0,45 s, 30 à 0,65 s ;
+- parade inchangée : image 33 tenue.
+
+Captures : `Saved/ValSerra/SpriteTest/CoupRecu/coup_v2_jeu.png`.
+
+**À juger :** dans la garde, l'épée est levée à deux mains. Dans ce coup reçu, elle est basse, dans une seule main. Au début, l'éclair de l'impact masque le changement ; à la fin, le retour à la garde fait sauter l'épée d'une position à l'autre. Il est aussi un peu plus étroit que la garde (pose plus de profil).
