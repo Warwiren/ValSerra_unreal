@@ -217,6 +217,10 @@ Image 5D — GUARD, frames 2 and 3. 2: braced block, sword held across in front 
 3: same pose pushed back slightly by an impact. Frames 4 to 8 empty.
 ```
 
+**Reçue le 5 décembre 2026** : `Aren_ge_parade.png`, deux images (garde, puis parade), sur une planche de 2000 × 667. La parade diffère du brief : l'épée est dressée à la **verticale** devant lui, les deux mains sur la poignée, et non tenue à plat. Elle se lit bien comme un blocage.
+
+Il n'y a pas d'image « repoussé par l'impact » : Claude la fabrique en reculant la parade d'un pixel. Vérifiée dans Unreal (§ 30). Prochaine demande : 6F, la victoire.
+
 ```
 Image 5E — VICTORY, frames 2 to 5. 2: sword swung upward. 3: sword raised high, confident smile.
 4: sheathing the sword. 5: relaxed proud pose, sword sheathed. Frames 6 to 8 empty.
@@ -404,6 +408,8 @@ keeps BOTH hands on the grip and the great sword stays as long as in frame 1; on
 arms down. 5: staggering back. 6: teeth gritted, regaining balance. 7: looking up again. 8: back to the stance of
 frame 1.
 ```
+
+**6D v2 reçue le 5 décembre 2026** : `Aren_ge_coup.png` (l'ancienne devient `Aren_ge_coup_v1.png`). Les deux mains restent sur la poignée, et l'épée est presque aussi longue qu'en garde (lame tendue jusqu'à la colonne 81, contre 89 en garde). Validée et vérifiée dans Unreal (`PERSONNAGE_PILOTE_AREN.md` § 30).
 
 ```
 Image 6E — GUARD, frames 2 and 3. 2: braced block, the great sword held flat in front of his body like a shield,

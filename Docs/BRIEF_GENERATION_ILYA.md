@@ -172,7 +172,22 @@ Les **marches de face et de dos manquent encore** : en attendant, l'attente les 
 
 **Vérifiée dans Unreal** : pilote automatique, mode `sprite`, PASS ; captures dans les 4 directions, montage `Saved/ValSerra/SpriteTest/ilya_vues_jeu.png`. L'attente de profil a une tête un peu plus petite que la marche : à l'arrêt, la différence se voit à peine en jeu.
 
-Reste à demander : marche de face (`Image 4F`) et marche de dos (`Image 4B`), en joignant la marche de profil et les vues de face et de dos reçues.
+**Marches de face et de dos reçues** (5 décembre 2026) : `Ilya_marche_face.png`, `Ilya_marche_dos.png`. La planche `T_Ilya_Hero_64` est maintenant complète :
+
+| Rangée | Contenu |
+|---|---|
+| 0 | marche de profil |
+| 1 | attente de profil |
+| 2 | marche de face |
+| 3 | attente de face |
+| 4 | marche de dos |
+| 5 | attente de dos |
+
+**Vérifiée dans Unreal** (mode `sprite`, PASS) : montage `Saved/ValSerra/SpriteTest/ilya_face_dos_jeu.png`.
+
+**Limite :** la cape est fermée dans la marche de face et ouverte dans l'attente de face. La silhouette change donc un peu quand Ilya s'arrête face à nous.
+
+Le lot 4 d'Ilya est terminé. Reste la pose de dialogue de combat 3b, puis le lot 5 (combat au pistolet).
 
 Puis, comme pour Aren :
 - l'attente de profil (une image) ;

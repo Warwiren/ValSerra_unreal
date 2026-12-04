@@ -672,3 +672,36 @@ La pointe peut ainsi dépasser de 1 à 3 px sous la ligne de sol, comme sur le d
 
 **Défaut visible en jeu :** l'épée de cette planche est environ un quart plus courte que celle de la garde. Une retouche est proposée dans le brief (6D).
 
+## 30. Coup reçu v2 et parade à la grande épée (5 décembre 2026)
+
+**Coup reçu 6D v2** (`Aren_ge_coup.png`) :
+- la première retouche avait changé la pose (épée à une main) et a été écartée ;
+- la demande refaite en entier, avec la garde jointe comme modèle, garde les deux mains sur la poignée et une épée presque aussi longue qu'en garde ;
+- même pixelisation et même rythme qu'au § 29.
+
+**Parade 6E** (`Aren_ge_parade.png`) :
+- épée dressée à la verticale devant lui ;
+- pixelisée à la même échelle (image 1 = garde, 50,4 px) ;
+- rangée 4 : la parade, puis la même reculée d'un pixel (l'impact) ;
+- passe visage ignorée sur ces deux cases, où la poignée passe devant la tête.
+
+**Planche d'essai `T_Aren_BattleGE_96`** :
+
+| Rangée | Contenu |
+|---|---|
+| 0 | garde, grande épée |
+| 1 | attaque verticale, grande épée |
+| 3 | coup reçu v2, grande épée |
+| 4 | parade, grande épée |
+| 2, 5, 6 | encore à l'épée longue : marche, victoire, K.O. |
+
+**Vérifié dans Unreal** (combat seul avec `-VSHeroBattleSheet`) :
+- PASS ;
+- coup reçu : images 25 à 30 aux instants prévus ;
+- parade : image 33 tenue ;
+- montage `Saved/ValSerra/SpriteTest/ge_coup_parade_jeu.png`.
+
+L'épée garde à peu près la même longueur de la garde au coup reçu, et la parade se lit nettement (dégâts réduits affichés).
+
+**Note :** le pilote automatique vide `Saved/ValSerra/AutoPilot` à chaque passage. Copier les captures à garder avant d'en lancer un autre.
+
