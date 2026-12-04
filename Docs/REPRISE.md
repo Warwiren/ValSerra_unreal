@@ -54,7 +54,11 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - caméra « maquette » (plongée de 28°, FOV de 26°) ;
 - étalonnage fixe (`FVSLook`) ;
 - fantôme du héros quand il passe derrière le décor ;
-- rendu à 100 % de la fenêtre et accentuation (`[SystemSettings]` de `DefaultEngine.ini`) : sprites nets (`RENDU_HD2D.md`).
+- rendu à 100 % de la fenêtre et accentuation (`[SystemSettings]` de `DefaultEngine.ini`) : sprites nets (`RENDU_HD2D.md`) ;
+- profondeur de champ « maquette » plus forte, contraste et vignette, poussières dorées en suspension (`AVSAmbientMotes`) ;
+- passe visage des sprites d'exploration d'Aren et d'Ilya (yeux de face et de profil).
+
+**Carte de référence** : le rendu se juge **uniquement** dans le village d'essai `L_VillageTest` (pack Fab, local), décision du créateur du 4 décembre 2026. `AutoPlay.bat` sans carte l'utilise ; `L_Exploration` ne sert plus qu'au dépôt public et aux tests de collision.
 
 **Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`.
 
@@ -107,7 +111,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
    - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
    Aucune autre illustration que celles d'Aren et la fiche concept d'Ilya n'existe encore.
-3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite, passe visage des sprites d'exploration.
+3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite.
 
 ## 5. Mémo technique
 

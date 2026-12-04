@@ -714,3 +714,18 @@ La planche de combat n'a pas de marche à la grande épée (rangée 2 : marche d
 
 **Vérifié dans Unreal** (combat seul, PASS) : journal « bond vers l'ennemi : anim=dash_side, image de planche 0 » ; captures `Saved/ValSerra/SpriteTest/Bond/`.
 
+## 32. Passe visage des sprites d'exploration (4 décembre 2026)
+
+Demandée par le créateur avec l'amélioration du rendu d'exploration. Avant, Aren n'avait **aucun œil** de face et un œil noyé de profil ; le visage d'Ilya de face était une tache claire.
+
+`face_pass.py` gagne un mode `front` : deux yeux de 1 × 2 px, symétriques, sur la première rangée de peau d'au moins 4 pixels sous la frange (écart de 2 px pour un visage de 5 à 6 px). Les vues de profil gardent le mode `open`.
+
+| Personnage | Réglage (`pixel/T_*_Hero_64_visage.json`) |
+|---|---|
+| Aren | rangées 0-1 `open`, 2-3 `front` ; peau `f5c8a1` |
+| Ilya | rangées 0-1 `open`, 2-3 `front@0,-1` (yeux juste sous la frange) ; peau `fcd3ab` ; `"clean": false` : le nettoyage prenait ses cheveux blancs pour de l'œil réduit |
+
+Les planches sans visage sont gardées en `T_*_Hero_64_sansvisage.png` ; `T_*_Hero_64.png` porte désormais les yeux. Vues de dos non touchées.
+
+**Vérifié dans Unreal** (village d'essai, PASS) : yeux lisibles de face et de profil pour Aren, plus discrets pour Ilya ; montages `Saved/ValSerra/SpriteTest/visages_village_avant_apres.png` et `visages_final_zoom.png`.
+

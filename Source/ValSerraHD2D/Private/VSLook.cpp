@@ -135,6 +135,13 @@ bool VSLook::Parse(const FString& Spec, FVSLook& Look, FVSLightOverrides& Light)
 		else if (K == TEXT("fogd")) { Light.FogDensity = F; }
 		else if (K == TEXT("fogs")) { Light.FogStart = F; }
 		else if (K == TEXT("fogv")) { Light.bVolumetricFog = F > 0.5f; }
+		else if (K == TEXT("fogsd")) { Light.FogScattering = F; }
+		else if (K == TEXT("vsi")) { Light.SunVolumetric = F; }
+		else if (K == TEXT("shaft")) { Light.bShaftBloom = F > 0.5f; }
+		else if (K == TEXT("shb")) { Light.ShaftScale = F; }
+		else if (K == TEXT("sht")) { Light.ShaftThreshold = F; }
+		else if (K == TEXT("dof")) { Look.DofFstop = F; }
+		else if (K == TEXT("sensor")) { Look.DofSensorWidth = F; }
 		else { bKnown = false; }
 		if (!bKnown)
 		{
@@ -152,6 +159,10 @@ FVSLightState VSLook::CaptureLights(UWorld* World)
 	{
 		S.SunColor = Sun->GetLightColor();
 		S.SunIntensity = Sun->Intensity;
+		S.SunVolumetric = Sun->VolumetricScatteringIntensity;
+		S.bShaftBloom = Sun->bEnableLightShaftBloom;
+		S.ShaftScale = Sun->BloomScale;
+		S.ShaftThreshold = Sun->BloomThreshold;
 	}
 	if (USkyLightComponent* Sky = FirstComponent<USkyLightComponent>(World))
 	{
@@ -163,6 +174,7 @@ FVSLightState VSLook::CaptureLights(UWorld* World)
 		S.FogDensity = Fog->FogDensity;
 		S.FogStart = Fog->StartDistance;
 		S.bVolumetricFog = Fog->bEnableVolumetricFog;
+		S.FogScattering = Fog->VolumetricFogScatteringDistribution;
 	}
 	S.bValid = true;
 	return S;
@@ -178,6 +190,10 @@ void VSLook::RestoreLights(UWorld* World, const FVSLightState& S)
 	{
 		Sun->SetLightColor(S.SunColor, true);
 		Sun->SetIntensity(S.SunIntensity);
+		Sun->SetVolumetricScatteringIntensity(S.SunVolumetric);
+		Sun->SetEnableLightShaftBloom(S.bShaftBloom);
+		Sun->SetBloomScale(S.ShaftScale);
+		Sun->SetBloomThreshold(S.ShaftThreshold);
 	}
 	if (USkyLightComponent* Sky = FirstComponent<USkyLightComponent>(World))
 	{
@@ -189,6 +205,7 @@ void VSLook::RestoreLights(UWorld* World, const FVSLightState& S)
 		Fog->SetFogDensity(S.FogDensity);
 		Fog->SetStartDistance(S.FogStart);
 		Fog->SetVolumetricFog(S.bVolumetricFog);
+		Fog->SetVolumetricFogScatteringDistribution(S.FogScattering);
 	}
 }
 
@@ -198,6 +215,10 @@ void VSLook::ApplyLights(UWorld* World, const FVSLightOverrides& L)
 	{
 		if (L.SunColor) { Sun->SetLightColor(FLinearColor(*L.SunColor), true); }
 		if (L.SunIntensity) { Sun->SetIntensity(*L.SunIntensity); }
+		if (L.SunVolumetric) { Sun->SetVolumetricScatteringIntensity(*L.SunVolumetric); }
+		if (L.bShaftBloom) { Sun->SetEnableLightShaftBloom(*L.bShaftBloom); }
+		if (L.ShaftScale) { Sun->SetBloomScale(*L.ShaftScale); }
+		if (L.ShaftThreshold) { Sun->SetBloomThreshold(*L.ShaftThreshold); }
 	}
 	if (USkyLightComponent* Sky = FirstComponent<USkyLightComponent>(World))
 	{
@@ -209,6 +230,7 @@ void VSLook::ApplyLights(UWorld* World, const FVSLightOverrides& L)
 		if (L.FogDensity) { Fog->SetFogDensity(*L.FogDensity); }
 		if (L.FogStart) { Fog->SetStartDistance(*L.FogStart); }
 		if (L.bVolumetricFog) { Fog->SetVolumetricFog(*L.bVolumetricFog); }
+		if (L.FogScattering) { Fog->SetVolumetricFogScatteringDistribution(*L.FogScattering); }
 	}
 }
 

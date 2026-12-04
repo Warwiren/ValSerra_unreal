@@ -9,7 +9,8 @@ fait ce que ferait un pixel artiste :
   - nettoie la peau autour (pixels gris ou blancs de l'œil réduit, remplacés par la peau).
 
 Entrée : planche + JSON { "cases": { "rangée,colonne": "open" | "closed" | "skip" (suffixe « +mouth » : bouche ouverte) }, "skin": "f5c8a1",
-"eye": "241108" }. Une case absente n'est pas touchée. Le décalage manuel « open@dx,dy » corrige une case.
+"eye": "241108", "clean": true }. « clean »: false pour des cheveux blancs ou gris (le nettoyage les prendrait pour l'œil
+réduit). Mode « front » : vue de face, deux yeux symétriques (sprites d'exploration). Une case absente n'est pas touchée. Le décalage manuel « open@dx,dy » corrige une case.
 
   python Tools/pixelise/face_pass.py <planche.png> <visage.json> --out <planche_visage.png>
 """
@@ -56,7 +57,7 @@ def face_patch(cell: np.ndarray, skin: np.ndarray):
     return np.array(best)
 
 
-def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray) -> str:
+def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray, clean: bool = True) -> str:
     dx = dy = 0
     mouth = mode.endswith('+mouth')
     mode = mode.removesuffix('+mouth')
@@ -70,7 +71,7 @@ def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray) -
         return 'pas de peau trouvée'
     # Nettoyage : pixels clairs peu saturés (œil réduit) dans la boîte du visage -> peau, puis nouvelle mesure
     # (la tache grandit quand l'œil réduit la coupait en deux : on répète jusqu'à stabilité).
-    for _ in range(4):
+    for _ in range(4 if clean else 0):
         y0, y1 = patch[:, 0].min() - 1, patch[:, 0].max() + 1
         x0, x1 = patch[:, 1].min(), patch[:, 1].max() + 1
         for y in range(max(y0, 0), y1):
@@ -86,6 +87,8 @@ def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray) -
         patch = grown
     top = patch[:, 0].min()
     front = patch[:, 1].max()
+    if mode == 'front':
+        return front_eyes(cell, patch, skin, eye, dx, dy)
     ex, ey = front - 2 + dx, top + dy
     if mode == 'open':
         pts = [(ey, ex), (ey + 1, ex)]
@@ -100,6 +103,37 @@ def apply_face(cell: np.ndarray, mode: str, skin: np.ndarray, eye: np.ndarray) -
         if cell[y, x, 3] > 0:
             cell[y, x, :3] = eye
     return f'{mode}{" + bouche" if mouth else ""} œil x={ex} y={ey}'
+
+
+def front_eyes(cell: np.ndarray, patch: np.ndarray, skin: np.ndarray, eye: np.ndarray, dx: int, dy: int) -> str:
+    """Vue de face : deux yeux de 1 x 2 px, symétriques, sur les deux rangées de peau sous la frange.
+
+    Les rangées de peau les plus hautes sont souvent plus étroites (mèches) : on prend la première rangée d'au
+    moins 4 pixels de peau. Les pixels sombres isolés entre deux pixels de peau sur ces rangées (œil réduit,
+    souvent d'un seul côté) redeviennent de la peau avant de poser les yeux.
+    """
+    rows = {}
+    for y, x in patch:
+        rows.setdefault(int(y), []).append(int(x))
+    ys = sorted(rows)
+    ey = next((y for y in ys if len(rows[y]) >= 4), ys[0]) + dy
+    xs = rows.get(ey, rows[ys[0]])
+    x0, x1 = min(xs), max(xs)
+    for y in (ey, ey + 1):
+        for x in range(x0 + 1, x1):
+            if (not np.all(cell[y, x, :3] == skin) and cell[y, x, 3] > 0
+                    and np.all(cell[y, x - 1, :3] == skin) and np.all(cell[y, x + 1, :3] == skin)):
+                cell[y, x, :3] = skin
+    w = x1 - x0 + 1
+    # Écart entre les yeux : 2 px de peau pour un visage de 5 à 6 px, 3 au-delà ; centré sur le visage.
+    gap = 2 if w <= 6 else 3
+    left = x0 + (w - gap - 2) // 2 + dx
+    right = left + gap + 1
+    for x in (left, right):
+        for y in (ey, ey + 1):
+            if cell[y, x, 3] > 0:
+                cell[y, x, :3] = eye
+    return f'face, yeux x={left} et {right}, y={ey} (visage de {w} px)'
 
 
 def main() -> None:
@@ -117,7 +151,7 @@ def main() -> None:
     for key, mode in spec['cases'].items():
         r, c = (int(v) for v in key.split(','))
         cell = sheet[r * a.cell:(r + 1) * a.cell, c * a.cell:(c + 1) * a.cell]
-        print(f'case {key} : {apply_face(cell, mode, skin, eye)}')
+        print(f'case {key} : {apply_face(cell, mode, skin, eye, spec.get("clean", True))}')
     Image.fromarray(sheet, 'RGBA').save(a.out)
 
 

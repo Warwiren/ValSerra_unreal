@@ -84,6 +84,27 @@ Comparaison : `Saved/ValSerra/SpriteTest/Rendu/avant_apres.png`.
 
 **Visage pâle de face** : la peau de la planche (252,211,171) ressort vers (244,237,231). Un gain de luminosité des sprites (option d'essai `-VSSpriteGain=0.85` ou `0.75`) n'y change presque rien : la planche elle-même est très claire, et l'œil n'y fait qu'un pixel sombre. C'est l'affaire de la passe visage des sprites d'exploration (`face_pass.py`), pas de l'étalonnage. L'option reste disponible, par défaut à 1.
 
+## Profondeur et ambiance (4 décembre 2026)
+
+**Demande du créateur** : améliorer la profondeur et l'ambiance de l'exploration, en jugeant **uniquement sur la carte aux graphismes retenus** (village d'essai `L_VillageTest`, pack Fab, local). Essais en mode `look` (une capture par réglage), montages dans `Saved/ValSerra/SpriteTest/Ambiance1/planche_a.png` et `Ambiance2/` :
+
+| Essai | Résultat |
+|---|---|
+| Profondeur de champ plus forte (`dof=0.8,sensor=200` ; `dof=0.6,sensor=300`) | effet « maquette » nettement plus marqué ; 0,6 / 300 floute aussi le bas de l'image |
+| Brouillard volumétrique (`fogv=1,fogsd=0.7,vsi=3`) | à peine visible, coûteux : écarté |
+| Rayons de soleil en post-traitement (`shaft=1`) | invisibles : le soleil n'est jamais à l'écran avec cette caméra plongeante. Écartés |
+| Contraste 1,15, vignette 0,6 | image plus riche, coins plus sombres |
+| Poussières et pollens dorés (`AVSAmbientMotes`) | donnent du mouvement et de l'air au décor |
+
+**Retenu** (valeurs par défaut de `FVSLook`, donc aussi en combat pour le contraste et la vignette) :
+- profondeur de champ : ouverture 0,7, capteur de 250 mm (`DofFstop`, `DofSensorWidth`, prioritaires sur ceux de la caméra) ;
+- contraste 1,12, vignette 0,55 ;
+- poussières : 200 points de 9 cm, force 8, couleur dorée, dans une boîte de 32 × 32 m autour du héros (`VSAmbientMotes.h`).
+
+**Piège rencontré** : un matériau posé sur des instances de maillage doit avoir `used_with_instanced_static_meshes`, sinon le jeu affiche le matériau gris par défaut (carrés gris). Corrigé dans `vs_materials.build_mote_material`.
+
+**Vérifié dans Unreal** : village avec Aren et avec Ilya PASS, démo complète PASS, 8/8 tests ; avant/après `Saved/ValSerra/SpriteTest/ambiance_avant_apres.png`. Poussières désactivables par `-VSMotes=0`.
+
 ## Mode d'essai
 
 ```bat
@@ -95,6 +116,8 @@ Scripts\Windows\AutoPlay.bat look
 - Chaque réglage repart de l'état de base de la carte.
 - Les clés disponibles sont listées dans `VSLook.h`.
 - Pour un seul réglage dans le jeu normal : `-VSLook="..."`.
+- Clés ajoutées le 4 décembre 2026 : `dof`, `sensor` (profondeur de champ), `fogsd`, `vsi` (brouillard volumétrique), `shaft`, `shb`, `sht` (rayons).
+- Poussières : `-VSMotes=0`, `-VSMotesCount=`, `-VSMotesSize=` (cm), `-VSMotesStrength=` (au lancement, pas par réglage).
 
 Pour reporter l'éclairage des fichiers `RawAssets/Layouts/*.json` dans les niveaux existants :
 

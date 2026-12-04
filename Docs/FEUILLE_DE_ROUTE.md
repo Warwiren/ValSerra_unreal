@@ -120,5 +120,4 @@ Ordre :
 
 Ces points reviennent en phase 4 :
 - polices définitives ;
-- réplique de victoire écrite ;
-- passe visage des sprites d'exploration.
+- réplique de victoire écrite.

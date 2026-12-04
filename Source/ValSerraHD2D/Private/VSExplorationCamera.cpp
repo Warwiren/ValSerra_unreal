@@ -1,5 +1,6 @@
 ﻿#include "VSExplorationCamera.h"
 
+#include "VSAmbientMotes.h"
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
 
@@ -48,6 +49,7 @@ void AVSExplorationCamera::BeginPlay()
 	SetLook(Look);
 	Focus = ClampFocus(GetActorLocation());
 	ApplyFraming();
+	AVSAmbientMotes::SpawnFor(GetWorld());
 }
 
 void AVSExplorationCamera::SetLook(const FVSLook& NewLook)
@@ -56,6 +58,7 @@ void AVSExplorationCamera::SetLook(const FVSLook& NewLook)
 	if (Camera)
 	{
 		VSLook::ApplyPostProcess(Look, Camera->PostProcessSettings);
+		ApplyFraming();
 	}
 }
 
@@ -135,7 +138,7 @@ void AVSExplorationCamera::ApplyFraming()
 	PP.bOverride_DepthOfFieldFstop = true;
 	PP.bOverride_DepthOfFieldSensorWidth = true;
 	PP.DepthOfFieldFocalDistance = bEnableDepthOfField ? Distance + DepthOfFieldFocusOffset : 0.f; // 0 = DOF désactivée
-	PP.DepthOfFieldFstop = DepthOfFieldFstop;
-	PP.DepthOfFieldSensorWidth = DepthOfFieldSensorWidth;
+	PP.DepthOfFieldFstop = Look.DofFstop > 0.f ? Look.DofFstop : DepthOfFieldFstop;
+	PP.DepthOfFieldSensorWidth = Look.DofSensorWidth > 0.f ? Look.DofSensorWidth : DepthOfFieldSensorWidth;
 	Camera->PostProcessBlendWeight = 1.f;
 }

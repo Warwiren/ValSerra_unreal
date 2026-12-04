@@ -9,7 +9,9 @@
 //   Étalonnage : exp (compensation, IL), auto=1 (exposition automatique), temp (K), sat, con,
 //                sh=r:g:b et hi=r:g:b (gains des ombres / hautes lumières), bloom, vig, grain,
 //                lhc et lsc (contraste local des hautes lumières / des ombres)
-//   Éclairage  : sun=r:g:b (sRGB 0-255), suni, sky, fog=r:g:b, fogd, fogs (cm), fogv=0/1
+//   Objectif   : dof (ouverture), sensor (largeur du capteur, mm) : profondeur de champ « maquette »
+//   Éclairage  : sun=r:g:b (sRGB 0-255), suni, sky, fog=r:g:b, fogd, fogs (cm), fogv=0/1,
+//                fogsd (diffusion vers l'avant), vsi (soleil dans le brouillard), shaft=0/1, shb, sht (rayons)
 // Plusieurs essais dans un même lancement : -VSAutoPilotMode=look -VSLookSet="a;b;c" (une capture par essai).
 //
 // Valeurs par défaut : choisies le 3 décembre 2026 sur captures réelles du village d'essai, avec l'éclairage
@@ -53,7 +55,7 @@ struct VALSERRAHD2D_API FVSLook
 	float Saturation = 0.95f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Color")
-	float Contrast = 1.08f;
+	float Contrast = 1.12f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Color")
 	FLinearColor ShadowGain = FLinearColor(0.9f, 0.96f, 1.12f);
@@ -65,10 +67,18 @@ struct VALSERRAHD2D_API FVSLook
 	float BloomIntensity = 1.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
-	float VignetteIntensity = 0.4f;
+	float VignetteIntensity = 0.55f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
 	float FilmGrain = 0.f;
+
+	/** Profondeur de champ « maquette » : ouverture et largeur du capteur. 0 = valeur de la caméra (essai : dof, sensor).
+	 *  0,7 et 250 mm (4 décembre 2026, village d'essai) : haut et bas de l'image nettement flous, bande du héros nette. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
+	float DofFstop = 0.7f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
+	float DofSensorWidth = 250.f;
 };
 
 /** Éclairage d'essai : seules les valeurs renseignées sont appliquées au niveau. */
@@ -81,6 +91,11 @@ struct VALSERRAHD2D_API FVSLightOverrides
 	TOptional<float> FogDensity;
 	TOptional<float> FogStart;
 	TOptional<bool> bVolumetricFog;
+	TOptional<float> FogScattering;      // fogsd : diffusion vers l'avant du brouillard volumétrique (0 à 0,9)
+	TOptional<float> SunVolumetric;      // vsi : intensité du soleil dans le brouillard volumétrique (rayons)
+	TOptional<bool> bShaftBloom;         // shaft=1 : rayons de soleil en post-traitement (light shafts)
+	TOptional<float> ShaftScale;         // shb
+	TOptional<float> ShaftThreshold;     // sht
 };
 
 /** État d'origine de l'éclairage du niveau, pour revenir en arrière entre deux essais. */
@@ -94,6 +109,11 @@ struct VALSERRAHD2D_API FVSLightState
 	float FogDensity = 0.f;
 	float FogStart = 0.f;
 	bool bVolumetricFog = false;
+	float FogScattering = 0.2f;
+	float SunVolumetric = 1.f;
+	bool bShaftBloom = false;
+	float ShaftScale = 0.2f;
+	float ShaftThreshold = 0.f;
 };
 
 namespace VSLook

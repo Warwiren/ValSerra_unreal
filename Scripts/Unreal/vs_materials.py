@@ -252,6 +252,40 @@ def build_blob_material():
     _finish(m, 'M_VSBlobShadow')
 
 
+MOTE_HLSL = """
+// Poussière en suspension : point doux, scintillement lent propre à chaque instance.
+float d = saturate(length(UV - 0.5) * 2.0);
+float k = 1.0 - d;
+k *= k;
+float t = 0.55 + 0.45 * sin(T * 1.7 + R * 6.2832);
+return Color.rgb * Strength * k * t;
+"""
+
+
+def build_mote_material():
+    """M_VSMote : poussières et pollens d'ambiance (VSAmbientMotes), additif, non éclairé.
+    Translucidité avant la profondeur de champ : les points lointains sont flous comme le décor."""
+    m = _new_material('M_VSMote')
+    if m is None:
+        return
+    m.set_editor_property('blend_mode', unreal.BlendMode.BLEND_ADDITIVE)
+    m.set_editor_property('shading_model', unreal.MaterialShadingModel.MSM_UNLIT)
+    m.set_editor_property('two_sided', True)
+    m.set_editor_property('used_with_instanced_static_meshes', True)  # sinon : matériau gris par défaut en jeu
+    g = Graph(m)
+    uv = g.node(unreal.MaterialExpressionTextureCoordinate, 0)
+    color = g.vector('Color', (1, 0.86, 0.58, 1), 100)
+    strength = g.scalar('Strength', 4, 200)
+    t = g.node(unreal.MaterialExpressionTime, 300)
+    r = g.node(unreal.MaterialExpressionPerInstanceRandom, 400)
+    g.x += 300
+    emis = g.custom(MOTE_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                    [('UV', (uv, '')), ('Color', (color, '')), ('Strength', (strength, '')), ('T', (t, '')), ('R', (r, ''))],
+                    0, 'Mote')
+    MEL.connect_material_property(emis, '', MP.MP_EMISSIVE_COLOR)
+    _finish(m, 'M_VSMote')
+
+
 def build_environment_material():
     m = _new_material('M_VSEnvironment')
     if m is None:
@@ -345,6 +379,7 @@ def run(manifest):
     build_fx_material()
     build_sprite_xray_material()
     build_blob_material()
+    build_mote_material()
     build_environment_material()
     build_foliage_material()
     build_instances(manifest)
