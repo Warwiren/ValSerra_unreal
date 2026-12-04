@@ -24,10 +24,10 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
   - 4e personnage : lance à double lame, arc.
 - **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
 - **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
-- **Héros : Aren, apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
+- **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
 - **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief prêt : `BRIEF_GENERATION_AREN_V2.md`, lot 6.
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
-- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v1 reçue (locale), une retouche demandée (`BRIEF_GENERATION_ILYA.md`, lot 1).
+- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 reçue le 5 décembre (retouchée : caméra à hauteur d'yeux, cape sans motifs), locale ; prochaine étape : lot 2.
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
 - **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
@@ -103,7 +103,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
    - retouche de l'illustration d'Ilya, puis ses lots 2 à 5 (`Docs/BRIEF_GENERATION_ILYA.md`) ;
    - refonte d'Aren à la grande épée, dans sa conversation ChatGPT (`BRIEF_GENERATION_AREN_V2.md`, lot 6) ;
    - questions restantes de `CONCEPTION_COMBAT.md` § 10 (aucune ne bloque) ;
-   - noms des lieux de la carte du monde (copie locale : `Docs/Prive/carte_monde_v1.png`, lecture dans `NARRATION_RESUME.md` § 5).
+   - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
    Aucune autre illustration que celles d'Aren et la fiche concept d'Ilya n'existe encore.
 3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite, passe visage des sprites d'exploration.

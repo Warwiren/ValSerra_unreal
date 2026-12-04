@@ -22,7 +22,7 @@ Rien de ceci n'est encore codé. Le combat actuel est un prototype un contre un 
 - **Défense active** (parade ou esquive au bon moment) : non pour l'instant, à revoir plus tard.
 - **Pas de capture** ni d'élevage de monstres.
 - **Campement** entre les zones, comme Clair Obscur : Expedition 33 : interactions entre les membres du groupe, choix, conséquences et relations (§ 7).
-- **Héros : Aren, apparence fixe.** Le joueur choisit son **sérum** dans un panel qui lui est réservé, et ses **réponses** dans les dialogues (§ 2 bis).
+- **Héros : Aren (nom provisoire), apparence fixe.** Le joueur choisit son **sérum** dans un panel qui lui est réservé, et ses **réponses** dans les dialogues (§ 2 bis).
 - **Aren, épée à deux mains** : une grande épée démesurée dans l'esprit de Monster Hunter, mais d'un dessin original (technologie d'Aether), sans reprendre une arme existante.
 
 ## 2. Le sérum : cœur du lore et du combat (décidé, organisation proposée)
@@ -83,7 +83,7 @@ En production :
 - **3 sérums au choix au lancement**, pas 8. Chaque sérum, c'est un élément, des capacités de Résonance sur 3 paliers et leurs variantes, des scènes de souvenir et des répliques. Huit sérums multiplieraient ce travail par huit. Les autres sérums peuvent revenir dans l'histoire, portés par d'autres personnages.
 - **Choix au début du jeu**, dans une scène, avec un aperçu clair de l'élément et du style de chaque sérum. Le choix est définitif, comme l'injection dans l'histoire.
 - **Les armes d'Aren ne dépendent pas du sérum** : grande épée, ou épée et bouclier, quel que soit son choix. Le sérum se voit par les effets visuels, pas par le sprite.
-- **Le nom reste Aren** : les dialogues et les répliques de victoire restent simples à écrire.
+- **Le nom du héros est fixe** (« Aren » est provisoire) : les dialogues et les répliques de victoire restent simples à écrire.
 
 ## 3. Deux familles d'arme par personnage (décidé)
 

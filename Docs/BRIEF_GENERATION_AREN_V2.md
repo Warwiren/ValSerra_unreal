@@ -278,6 +278,8 @@ Points à vérifier :
 - lame aussi longue qu'Aren est grand, dos épais renforcé de laiton, canal cyan discret ;
 - rien qui rappelle une arme connue.
 
+**Reçue le 5 décembre 2026** : `lot6_grande_epee/Aren_ge_illustration.png`. Même Aren ; lame à un tranchant, dos renforcé de laiton, canal cyan, garde en étoile, poignée ocre. La lame mesure environ les trois quarts de sa taille : assez imposante, et plus facile à faire tenir dans les cases de combat.
+
 Si la lame est trop petite, demander : « Keep everything identical, make the great sword bigger: as long as Aren is tall. »
 
 ### Planches de combat à la grande épée

@@ -75,6 +75,8 @@ Keep exactly the same character, outfit, colors, pose and framing. Change only t
 Plain white background, no text.
 ```
 
+**Retouche reçue le 5 décembre 2026** : `Ilya_maitresse_v2.png`. Caméra à hauteur d'yeux, bordures de cape unies : c'est la référence pour la suite.
+
 **Ne passer au lot 2 qu'une fois cette image validée.**
 
 ## Lot 2 : fiche de rotation
