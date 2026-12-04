@@ -22,7 +22,11 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
   - Ilya : pistolet d'Aether, doubles dagues ;
   - 3e personnage : lance-canon, marteau ;
   - 4e personnage : lance à double lame, arc.
+- **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
+- **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
+- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant.
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
+- **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
 ## 2. Façon de travailler
 
@@ -93,11 +97,12 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
    Ensuite : le combat à plusieurs en jeu avec des remplaçants, les données d'équipement, puis l'interface CommonUI.
 2. **Créateur** :
-   - la vision en une page ;
-   - les réponses aux questions de `CONCEPTION_COMBAT.md` § 9 ;
-   - le concept d'Ilya (allure, sérum et monstre lié, caractère).
+   - trancher d'abord **héros fixe (Aren) ou personnalisé** : la bible prévoit un protagoniste personnalisé (`CONCEPTION_COMBAT.md` § 10) ;
+   - répondre aux autres questions du § 10 ;
+   - produire dans ChatGPT l'illustration maîtresse d'Ilya (`Docs/BRIEF_GENERATION_ILYA.md`, lot 1). Sa fiche concept est rangée localement dans `ArtSource/Characters/Ilya/v1/concept/` ;
+   - produire l'illustration d'Aren à la grande épée (`BRIEF_GENERATION_AREN_V2.md`, lot 6).
 
-   Aucune autre illustration que celles d'Aren n'existe encore.
+   Aucune autre illustration que celles d'Aren et la fiche concept d'Ilya n'existe encore.
 3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite, passe visage des sprites d'exploration.
 
 ## 5. Mémo technique
@@ -121,6 +126,8 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
 | Commit | Contenu |
 |---|---|
+| (4 déc.) | campement, Résonance, grande épée d'Aren, briefs d'Ilya et de la grande épée |
+| daa4b66 | sérum, deux armes, rang de chasseur, Aether ; ce document |
 | 081fec6 | conception du combat et feuille de route |
 | 51e55c4 | coup reçu en 8 images |
 | cb2f02a | victoire en 8 images |

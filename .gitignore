@@ -70,3 +70,6 @@ ArtSource/Characters/*/v*/
 
 # Réglages locaux de chaque PC (carte de démarrage du village d'essai, etc.)
 Config/User*.ini
+
+# Notes privées du créateur (histoire, spoilers) : locales, jamais publiées
+Docs/Prive/

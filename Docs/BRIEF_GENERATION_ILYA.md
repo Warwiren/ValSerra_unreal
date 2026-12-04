@@ -1,0 +1,183 @@
+# Brief de génération : Ilya pour ChatGPT (génération d'images)
+
+Même méthode que pour Aren (`Docs/BRIEF_GENERATION_AREN_V2.md`, « Mode d'emploi » et leçons de chaque lot). Ce document n'en reprend que ce qui change.
+Référence d'intention : la fiche concept d'Ilya fournie par le créateur (locale : `ArtSource/Characters/Ilya/v1/concept/Ilya_fiche_concept.webp`).
+
+## Rappels
+
+- **Une seule conversation ChatGPT pour Ilya**, une image par demande, retouches ciblées pour corriger.
+- **Cheveux imposés** : courts, ondulés, blanc argenté, comme sur la fiche. Les autres couleurs peuvent changer.
+- **Couleurs proposées** : bleu nuit, laiton et cuir brun. Elles se distinguent nettement d'Aren (anthracite, acier, ocre ; aucun bleu chez lui). Le **cyan** reste réservé à l'Aether chez tous les personnages.
+- **Armes** : pistolet d'Aether d'abord ; les doubles dagues viendront plus tard (une planche de combat par arme).
+- **Même échelle qu'Aren** : sprites de 64 px en exploration, 3 cm par pixel. Joindre les planches validées d'Aren aux lots 4 et 5 pour la taille et le style.
+- **Rangement** : `ArtSource/Characters/Ilya/v1/<lot>/` (local, hors Git).
+
+---
+
+## Message 0 : fiche du personnage (à coller en premier, avec la fiche concept)
+
+```
+I am making Val'Serra, an original HD-2D JRPG: pixel-art characters in detailed, lit 3D environments.
+Quality target: high-end modern JRPG character art — clean confident anime lineart, painterly cel shading
+with soft gradients, rich costume detail, crisp metal highlights, warm light from the upper left.
+The world has NO magic: its technology runs on "Aether", a glowing CYAN energy (#48D8E8).
+
+The attached concept sheet shows the INTENT for this character. Keep her face, hair and silhouette;
+redraw her cleanly as described below. Ignore all the text, frames and small portraits of the sheet.
+
+CHARACTER — "Ilya" (keep identical in every image):
+- Female scout and support fighter, adult (about 25), 1.68 m, lean and agile, about 7 heads tall.
+  Calm, sharp, analytical look; a slight confident half-smile at rest.
+- Hair (MANDATORY, never change): short wavy SILVER-WHITE hair (#E4E1E6, shadows #A9A3B3, highlights #FFFFFF),
+  chin length, side-swept fringe over the forehead.
+- Eyes: pale green-grey (#8FA89A).
+- Hooded half-cape over the shoulders and back, NAVY BLUE (#24305A, shadows #161D38), with thin BRASS trims (#C9A24A).
+  The cape stops at mid-thigh.
+- Fitted sleeveless navy vest with brass buttons and a round brass emblem on the collar; dark grey shirt under it.
+- Brown leather straps and harness across the torso (#6B4128 / #94603A), fingerless leather gloves,
+  leather bracers with small glowing cyan Aether vials.
+- Belt with pouches and a holster on the right hip; dark charcoal trousers (#2F3238); tall laced brown boots.
+- Weapon: an AETHER PISTOL — long-barrelled, brass and dark steel, with a glowing cyan Aether cell in front of the trigger.
+  Cyan is reserved for Aether.
+FORBIDDEN: no text, no labels, no logo, no watermark, no magic effects, no ground shadow.
+
+Reply only "OK" for now; I will ask for images one at a time.
+```
+
+---
+
+## Lot 1 : illustration maîtresse (à valider avant tout le reste)
+
+```
+Image 1 — master illustration of Ilya. Portrait format 1024x1536. Full body, head to feet fully visible,
+three-quarter front view, standing relaxed but alert, the Aether pistol held low in her RIGHT hand pointing at the ground,
+left hand on her belt. Plain white background, no ground shadow, no props, no text.
+High-end JRPG key-art rendering as described.
+```
+
+Points à vérifier :
+- cheveux blanc argenté, courts et ondulés ;
+- cape bleu nuit qui s'arrête à mi-cuisse ;
+- pistolet avec sa cellule cyan ;
+- aucun texte.
+
+**Ne passer au lot 2 qu'une fois cette image validée.**
+
+## Lot 2 : fiche de rotation
+
+```
+Image 2 — turnaround sheet of the SAME Ilya as the master illustration (attached). Landscape 1536x1024.
+Three full-body views side by side at the exact same scale, feet on the same baseline: FRONT, RIGHT PROFILE, BACK.
+Neutral standing pose, arms slightly away from the body, pistol holstered on the right hip.
+Plain white background, no text, no labels.
+```
+
+## Lot 3 : dialogues (personnage en pied, façon Epic Seven) et portrait de victoire
+
+D'abord la **pose**, puis les **expressions**, par retouche ciblée de cette image.
+
+```
+Image 3a — dialogue pose "REST" of the SAME Ilya (attached). Portrait 1024x1536, full body, three-quarter front,
+relaxed, arms crossed, pistol holstered. TRANSPARENT background, no text. Expression: NEUTRAL.
+```
+
+Puis, pour chaque expression, en retouche de l'image 3a :
+
+```
+Keep exactly the same character, pose, framing and size. Change ONLY the facial expression to: DETERMINED.
+```
+
+Expressions, dans l'ordre : `DETERMINED`, `SURPRISED`, `SMILING`, `WORRIED`, `ANGRY`, `SAD`.
+
+```
+Image 3b — dialogue pose "COMBAT" of the SAME Ilya (attached). Portrait 1024x1536, full body, three-quarter front,
+aiming the Aether pistol forward with both hands, balanced stance. TRANSPARENT background, no text. Expression: NEUTRAL.
+```
+
+**Portrait de victoire** : nous le recadrons dans l'expression `SMILING` de la pose de repos, comme pour Aren. Rien de plus à générer.
+
+## Lot 4 : sprites d'exploration
+
+Joindre **la planche de marche de profil d'Aren validée** et son image d'attente, pour la taille et le style. Garder les leçons d'Aren :
+- enchaînement image par image ;
+- membres de l'arrière-plan plus sombres ;
+- vrai fond transparent ;
+- jambes cohérentes en vue de face et de dos.
+
+```
+Image 4 — HD-2D pixel-art sprite sheet of the SAME Ilya (attached master illustration), WALK cycle, RIGHT PROFILE view.
+Same pixel-art style, outline and character scale as the attached sprite sheet of another character (Aren):
+Ilya is slightly shorter than him. Landscape 1536x1024, 8 frames in a 4x2 grid, every frame the same size and scale,
+feet on the same baseline. Frames: 1 contact (right foot forward), 2 down, 3 passing, 4 up, 5 contact (left foot
+forward), 6 down, 7 passing, 8 up. No frame with both feet together. Limbs on the far side are drawn darker.
+Pistol holstered on her hip, cape moving slightly. Real TRANSPARENT background, no checkerboard, no grid lines, no text.
+```
+
+Puis, comme pour Aren :
+- l'attente de profil (une image) ;
+- la vue de face (`Image 4F`) et la vue de dos (`Image 4B`), avec la phrase sur la jambe avant ;
+- les attentes de face et de dos.
+
+## Lot 5 : sprites de combat au pistolet d'Aether (profil droit)
+
+Mêmes règles que le lot 5 d'Aren :
+- grille 4 × 2 ;
+- image 1 = référence de taille, Ilya debout au repos ;
+- personnage à environ 60 % de la hauteur de case ;
+- pied arrière planté ;
+- **aucun effet dessiné** : ni éclair de tir, ni balle, ni fumée. Unreal les ajoute.
+
+Texte commun :
+
+```
+HD-2D pixel-art sprite sheet of the SAME Ilya (attached), RIGHT PROFILE view (facing right), BATTLE animation.
+Same pixel-art style, colors, outline and proportions as the attached exploration sprites.
+Landscape 1536x1024, a 4x2 grid of 8 equal cells, read left to right then top to bottom. Every frame at the same
+scale; the character is about 60% of the cell height. Feet on the same ground line in every cell, and her BACK foot
+stays planted at exactly the same spot in every cell.
+Frame 1 is a SIZE REFERENCE only: Ilya standing relaxed, pistol holstered, exactly as the attached idle image.
+Pistol drawn in the other frames. No muzzle flash, no bullet, no smoke, no speed lines, no effects of any kind.
+Limbs on the far side are drawn darker. Real TRANSPARENT background, no checkerboard, no grid lines, no text.
+Unused cells stay empty.
+```
+
+Puis **une** ligne par demande :
+
+```
+Image 5A — BATTLE STANCE. Frame 2: ready stance, pistol drawn and held low in front with both hands, knees slightly bent.
+Frames 3 to 8 empty.
+```
+
+```
+Image 5B — PISTOL SHOT, frames 2 to 7. 2: ready stance. 3: raising the pistol. 4: aiming, arm fully extended.
+5: firing, strong recoil lifting the barrel and the arm. 6: recovering from the recoil. 7: back toward the ready stance.
+Frame 8 empty.
+```
+
+```
+Image 5C — HIT REACTION, frames 2 to 8. 2: shock, mouth open. 3: recoil, eyes shut. 4: head thrown back.
+5: staggering back. 6: teeth gritted, regaining balance. 7: looking up again. 8: back to the ready stance.
+```
+
+```
+Image 5D — GUARD, frames 2 and 3. 2: braced, forearm raised in front of the face, pistol held close.
+3: same pose pushed back slightly by an impact. Frames 4 to 8 empty.
+```
+
+```
+Image 5E — VICTORY, frames 2 to 8. 2: ready stance. 3: spinning the pistol on her finger. 4: pistol spinning.
+5: catching it. 6: holstering it. 7: hand on the hip, confident smile. 8: same pose, eyes closed, small smile.
+```
+
+```
+Image 5F — KNOCKED OUT, frames 2 to 4. 2: knees buckle. 3: kneeling, one hand on the ground.
+4: lying on her side on the same ground line. Frames 5 to 8 empty.
+```
+
+**À vérifier sur chaque planche :**
+- pied arrière immobile ;
+- pistolet entièrement dans la case ;
+- aucun effet dessiné ;
+- fond vraiment transparent.
+
+Rangement : `ArtSource/Characters/Ilya/v1/lot5_combat/Ilya_combat_<garde|tir|coup|parade|victoire|ko>.png`.

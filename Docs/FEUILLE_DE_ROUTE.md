@@ -69,7 +69,7 @@ Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine t
 - Une petite histoire complète : village → route ou forêt → petit donjon → boss.
 - 3 personnages jouables : Aren et 2 compagnons, avec planches complètes et dialogues.
 - 4 ou 5 monstres et 1 boss à parties cassables.
-- Systèmes complets à petite échelle : combat, forge et équipement, dialogues façon Epic Seven, menus, sauvegarde.
+- Systèmes complets à petite échelle : combat, forge et équipement, dialogues façon Epic Seven, **campement et relations** (un camp, une scène facultative par compagnon), menus, sauvegarde.
 - Son et musique, même provisoires.
 
 **Sortie de phase** : la démo qu'on montrerait (Steam Next Fest), et la **mesure du coût réel** d'une heure de jeu. C'est elle qui fixe la taille réaliste du jeu complet.
@@ -94,9 +94,9 @@ Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine t
 | 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final | Claude | non |
 | 3 | Données : armes (2 familles par personnage), armures, monstres et parties, capacités d'arme et de sérum, rang de chasseur ; premier arbre de forge | Claude | non |
 | 4 | Interface CommonUI : menu de combat, équipement, forge | Claude | non |
-| 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 9 | Créateur | oriente 2 à 4, sans les bloquer |
+| 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 10 (d'abord : héros fixe ou personnalisé) | Créateur | oriente 2 à 4, sans les bloquer |
 | 6 | Ilya : concept (sérum, monstre lié, arme de départ), puis lots 1 à 5 comme Aren | Créateur, puis Claude | non (remplaçant en attendant) |
-| 7 | Dialogues façon Epic Seven, avec Aren et Ilya | Claude | attend le lot 3 d'Ilya ; remplaçant en attendant |
+| 7 | Dialogues façon Epic Seven, avec Aren et Ilya, puis campement (scènes facultatives, relations à plusieurs axes) | Claude | attend le lot 3 d'Ilya ; remplaçant en attendant |
 | 8 | Sauvegarde et chargement | Claude | non |
 
 ## 5. Commandes d'illustrations, par ordre de besoin
@@ -109,9 +109,9 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 5. lot 5 : poses de combat, une planche par famille d'arme.
 
 Ordre :
-1. **Ilya** (pistolet d'Aether d'abord) : il faut d'abord son concept écrit (allure, sérum et monstre lié, caractère). Claude adapte ensuite le brief d'Aren à Ilya.
+1. **Ilya** (pistolet d'Aether d'abord) : concept reçu (fiche du 4 décembre) ; brief prêt dans `Docs/BRIEF_GENERATION_ILYA.md`. Première image à produire : son illustration maîtresse (lot 1).
 2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
-3. **Aren, seconde arme** (épée et bouclier), et peut-être une grande épée plus démesurée (`CONCEPTION_COMBAT.md` § 9, question 1).
+3. **Aren, grande épée** (décidée) : illustration maîtresse 6A, puis planches de combat (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).
 5. **4e personnage** (lance à double lame d'abord).
 6. **Aren** : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).
