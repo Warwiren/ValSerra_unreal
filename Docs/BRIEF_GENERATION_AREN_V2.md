@@ -377,6 +377,16 @@ Image 6D — HIT REACTION, frames 2 to 8, great sword kept in both hands. 2: sho
 balance. 7: looking up again. 8: back to the ready stance.
 ```
 
+**Reçue le 5 décembre 2026** : `Aren_ge_coup.png`. Image 1 = garde, et non le personnage debout : elle sert de référence de taille. Mouvement bien lisible ; l'épée reste à deux mains, dans la position de la garde, ce qui corrige le saut d'épée de l'ancien coup reçu. Vérifiée dans Unreal (`PERSONNAGE_PILOTE_AREN.md` § 29).
+
+**Défaut :** la grande épée y est environ un quart plus courte que dans la garde 6B et l'attaque 6C. En jeu, on la voit raccourcir au début du coup reçu et rallonger au retour en garde. Retouche à demander, en joignant cette planche et la garde 6B :
+
+```
+Keep exactly the same sprite sheet: same frames, same poses, same faces, same size of Aren. Change ONLY the
+great sword in every frame: make it longer, exactly the same size as in the attached stance sheet (blade as long
+as in that sheet, the tip reaching the ground well in front of his front foot). Real transparent background, no text.
+```
+
 ```
 Image 6E — GUARD, frames 2 and 3. 2: braced block, the great sword held flat in front of his body like a shield,
 one hand on the grip, the other pressing the flat of the blade, knees bent. 3: same pose pushed back slightly by an

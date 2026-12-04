@@ -153,6 +153,8 @@ forward), 6 down, 7 passing, 8 up. No frame with both feet together. Limbs on th
 Pistol holstered on her hip, cape moving slightly. Real TRANSPARENT background, no checkerboard, no grid lines, no text.
 ```
 
+**Marche de profil reçue le 5 décembre 2026** : `lot4_exploration/Ilya_marche_profil.png`. 8 images, fond transparent, cape et fioles cyan lisibles. Pixelisée en 64 px (`--height 55` : Ilya mesure 1,68 m contre 1,75 m pour Aren, qui fait 57 px), palette propre. **Vérifiée dans Unreal** (pilote automatique, mode `sprite`, `L_Exploration`, PASS) : les cheveux argentés ressortent nettement sur les pavés, mieux qu'Aren. Remarque : la tête est plus grosse que celle d'Aren (environ 5,5 têtes de haut contre 6), ce qui la fait paraître un peu plus jeune à côté de lui.
+
 Puis, comme pour Aren :
 - l'attente de profil (une image) ;
 - la vue de face (`Image 4F`) et la vue de dos (`Image 4B`), avec la phrase sur la jambe avant ;

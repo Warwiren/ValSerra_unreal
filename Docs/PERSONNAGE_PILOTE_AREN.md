@@ -641,3 +641,34 @@ L'armé intermédiaire (image 4) est laissé de côté : il ressemble à l'image
 
 Le coup se lit nettement de haut en bas, la lame verticale reste dans le cadre, et l'éclair d'impact tombe sur la pointe au sol.
 
+## 29. Coup reçu à la grande épée (5 décembre 2026)
+
+**Planche 6D reçue** (`lot6_grande_epee/Aren_ge_coup.png`, local), 8 images :
+- 1 : garde ;
+- 2 : choc ;
+- 3 : recul, dents serrées ;
+- 4 : tête rejetée ;
+- 5 : vacille ;
+- 6 : reprise ;
+- 7 : regard relevé ;
+- 8 : garde.
+
+L'épée reste à deux mains et basse, comme en garde : le saut d'épée signalé au § 25 disparaît.
+
+**Ancrage revu.** Dans l'image 5, la pointe de l'épée descend plus bas que les pieds. L'ancrage par le talon prenait la pointe pour le pied, et la ligne de sol commune de la rangée faisait flotter les autres images. `--anchor back` mesure maintenant :
+- le **sol de chaque image** : bas des pieds, pris sur les 40 % gauches du personnage ;
+- le **talon** : pixel le plus à gauche de la bande des pieds, au-dessus de ce sol.
+
+La pointe peut ainsi dépasser de 1 à 3 px sous la ligne de sol, comme sur le dessin. La garde et l'attaque ont été repixelisées de la même façon (talon en colonne 26, pieds sur la ligne 92).
+
+**Échelle :** l'image 1 (garde) sert de référence, à 50,4 px de haut, la taille de la garde 6B.
+
+**Rythme :** inchangé, images 2, 3, 4, 4, 5, 6, 7, 8 à 10 images/s (comme le § 25). La passe visage garde le même réglage par case.
+
+**Vérifié dans Unreal** (combat seul, `-VSHeroBattleSheet=/Game/ArtLocal/Aren/T_Aren_BattleGE_96`) :
+- PASS ;
+- images 25, 26, 27, 28 et 30 à +0,1 / 0,2 / 0,3 / 0,45 / 0,65 s après l'impact ;
+- montage `Saved/ValSerra/SpriteTest/ge_coup_jeu.png`.
+
+**Défaut visible en jeu :** l'épée de cette planche est environ un quart plus courte que celle de la garde. Une retouche est proposée dans le brief (6D).
+

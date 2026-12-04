@@ -108,21 +108,33 @@ def feet_center_x(mask: np.ndarray, box) -> float:
     return float(x0 + (xs.min() + xs.max()) / 2)
 
 
-def back_foot_x(mask: np.ndarray, box) -> float:
-    """Talon du pied arrière d'un personnage tourné vers la droite : pixel le plus à gauche de la bande des pieds.
-    Insensible à une arme dont la pointe touche le sol devant lui (grande épée en garde basse)."""
+def back_foot(mask: np.ndarray, box) -> tuple[float, int]:
+    """Talon du pied arrière d'un personnage tourné vers la droite, et son sol. Le sol est le bas des pieds,
+    mesuré sur les 40 % gauches du personnage : une grande épée dont la pointe descend plus bas que les pieds,
+    devant lui, n'y compte pas. Le talon est le pixel le plus à gauche de la bande des pieds au-dessus de ce sol."""
     x0, y0, x1, y1 = box
-    band = mask[max(y0, y1 - max(3, int((y1 - y0) * 0.06))):y1 + 1, x0:x1 + 1]
-    return float(x0 + np.nonzero(band)[1].min())
+    left = mask[y0:y1 + 1, x0:x0 + max(1, int((x1 - x0 + 1) * 0.4))]
+    ground = y0 + int(np.nonzero(left.any(axis=1))[0].max())
+    band = mask[max(y0, ground - max(3, int((y1 - y0) * 0.06))):ground + 1, x0:x1 + 1]
+    return float(x0 + np.nonzero(band)[1].min()), ground + 1
+
+
+def back_anchors(mask: np.ndarray, boxes, ref: int, scale: float, pivot_x: float,
+                 feet_x: float | None) -> list[tuple[float, float]]:
+    """Ancrage par le talon arrière (arme posée au sol devant le personnage) : talon immobile et posé sur le sol
+    dans chaque image, même si la pointe de l'arme dépasse sous les pieds."""
+    feet = [back_foot(mask, b) for b in boxes]
+    offset = head_center_x(mask, boxes[ref]) - feet[ref][0] if feet_x is None else (pivot_x - feet_x) * scale
+    return [(fx + offset, g) for fx, g in feet]
 
 
 def feet_anchors(mask: np.ndarray, boxes, ref: int, scale: float, pivot_x: float,
-                 feet_x: float | None, foot=feet_center_x) -> list[tuple[float, float]]:
+                 feet_x: float | None) -> list[tuple[float, float]]:
     """Ancrage par les pieds (planches d'une rangée où ChatGPT ne place pas les personnages au même endroit de
     leur case) : les pieds restent immobiles d'une image à l'autre. Par défaut l'image de référence garde la place
     qu'elle aurait avec l'ancrage par la tête ; --feet-x place le milieu des pieds à une colonne donnée de la case,
     pour aligner plusieurs planches. Sol commun aux personnages d'une même rangée (le plus bas des pieds)."""
-    fx = [foot(mask, b) for b in boxes]
+    fx = [feet_center_x(mask, b) for b in boxes]
     if feet_x is None:
         offset = head_center_x(mask, boxes[ref]) - fx[ref]
     else:
@@ -326,9 +338,10 @@ def main() -> None:
 
     if a.grid:
         anchors = grid_anchors(mask, boxes, a.grid, ref)
-    elif a.anchor in ('feet', 'back'):
-        anchors = feet_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x,
-                               back_foot_x if a.anchor == 'back' else feet_center_x)
+    elif a.anchor == 'back':
+        anchors = back_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x)
+    elif a.anchor == 'feet':
+        anchors = feet_anchors(mask, boxes, ref, scale, pivot_x, a.feet_x)
     else:
         anchors = [(head_center_x(mask, b), b[3] + 1) for b in boxes]
     def own_mask(b):
