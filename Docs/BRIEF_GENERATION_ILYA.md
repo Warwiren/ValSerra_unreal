@@ -155,6 +155,25 @@ Pistol holstered on her hip, cape moving slightly. Real TRANSPARENT background, 
 
 **Marche de profil reçue le 5 décembre 2026** : `lot4_exploration/Ilya_marche_profil.png`. 8 images, fond transparent, cape et fioles cyan lisibles. Pixelisée en 64 px (`--height 55` : Ilya mesure 1,68 m contre 1,75 m pour Aren, qui fait 57 px), palette propre. **Vérifiée dans Unreal** (pilote automatique, mode `sprite`, `L_Exploration`, PASS) : les cheveux argentés ressortent nettement sur les pavés, mieux qu'Aren. Remarque : la tête est plus grosse que celle d'Aren (environ 5,5 têtes de haut contre 6), ce qui la fait paraître un peu plus jeune à côté de lui.
 
+**Reçues ensuite, le même jour** :
+- `Ilya_attente_profil.png` : 8 images d'attente au lieu d'une. La taille et la cape varient un peu d'une image à l'autre ; on garde la première, et la respiration est générée par l'outil, comme pour Aren ;
+- `Ilya_face_dos.png` : vues de face et de dos, debout. Elles servent d'**attentes** de face et de dos.
+
+Planche d'essai `T_Ilya_Hero_64`, même disposition que celle d'Aren :
+
+| Rangée | Contenu |
+|---|---|
+| 0 | marche de profil |
+| 1 | attente de profil |
+| 2 et 3 | attente de face |
+| 4 et 5 | attente de dos |
+
+Les **marches de face et de dos manquent encore** : en attendant, l'attente les remplace (Ilya glisse sans marcher vers le haut ou le bas).
+
+**Vérifiée dans Unreal** : pilote automatique, mode `sprite`, PASS ; captures dans les 4 directions, montage `Saved/ValSerra/SpriteTest/ilya_vues_jeu.png`. L'attente de profil a une tête un peu plus petite que la marche : à l'arrêt, la différence se voit à peine en jeu.
+
+Reste à demander : marche de face (`Image 4F`) et marche de dos (`Image 4B`), en joignant la marche de profil et les vues de face et de dos reçues.
+
 Puis, comme pour Aren :
 - l'attente de profil (une image) ;
 - la vue de face (`Image 4F`) et la vue de dos (`Image 4B`), avec la phrase sur la jambe avant ;

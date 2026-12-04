@@ -387,6 +387,24 @@ great sword in every frame: make it longer, exactly the same size as in the atta
 as in that sheet, the tip reaching the ground well in front of his front foot). Real transparent background, no text.
 ```
 
+**Retouche reçue le 5 décembre 2026, écartée** (`Aren_ge_coup_retouche_rejetee.png`, gardée pour mémoire). L'épée a la bonne longueur, mais ChatGPT a redessiné toute la pose :
+- l'épée est tenue d'**une seule main**, à la hanche ;
+- l'autre main est un poing levé ;
+- Aren est presque droit, sans la garde fléchie.
+
+Elle ne s'enchaîne donc plus avec la garde. **La planche 6D d'origine reste en place**, avec son épée trop courte.
+
+Pour corriger, mieux vaut refaire 6D en entier (texte commun, puis la demande ci-dessous), en joignant la garde 6B comme modèle de pose :
+
+```
+Image 6D v2 — HIT REACTION, frames 1 to 8. Frame 1 is EXACTLY the attached stance: same crouched pose, BOTH hands
+on the grip, same great sword at the same size and angle, tip on the ground far in front of him. In every frame he
+keeps BOTH hands on the grip and the great sword stays as long as in frame 1; only his body and face react.
+2: shock, mouth open. 3: recoil, eyes shut, teeth gritted. 4: head thrown back, the weight of the blade pulling his
+arms down. 5: staggering back. 6: teeth gritted, regaining balance. 7: looking up again. 8: back to the stance of
+frame 1.
+```
+
 ```
 Image 6E — GUARD, frames 2 and 3. 2: braced block, the great sword held flat in front of his body like a shield,
 one hand on the grip, the other pressing the flat of the blade, knees bent. 3: same pose pushed back slightly by an
