@@ -1,110 +1,176 @@
-# Conception du combat et de la progression — proposition (4 décembre 2026)
+# Conception du combat et de la progression (révisée le 4 décembre 2026)
 
-**Statut : proposition à valider par le créateur.** Rien de ceci n'est encore codé. Le combat actuel est un prototype un contre un (Attaquer, Se défendre).
+**Statut** : en conception. **Décidé** = choix du créateur ; **Proposé** = proposition de Claude, à valider.
+Rien de ceci n'est encore codé. Le combat actuel est un prototype un contre un (Attaquer, Se défendre).
 
-## 1. Cadre fixé par le créateur
+## 1. Cadre (décidé)
 
-- Qualité visée : FF Resonance et Octopath Traveler 2 (HD-2D).
-- Combat : inspiré de Monster Hunter Stories pour les types d'attaque, les éléments, les faiblesses et les armes.
-- Progression surtout par l'**équipement**, comme Monster Hunter.
-- Plusieurs personnages jouables, chacun avec **sa façon de jouer**, comme Clair Obscur : Expedition 33.
-- La réplique de victoire vient du personnage qui porte le **coup final**, sauf scène spéciale.
+- **Qualité visée** : FF Resonance et Octopath Traveler 2 (HD-2D).
+- **Combat** : inspiré de Monster Hunter Stories pour les types d'attaque, les éléments, les faiblesses et les armes.
+- **Progression** : surtout par l'**équipement**, comme Monster Hunter. Pas de niveaux, mais un **rang de chasseur** lié à l'histoire (§ 6).
+- **Équipe** :
+  - 4 personnages jouables pour l'instant, héros compris ; peut-être plus tard ;
+  - **3 au combat**, avec changement possible ;
+  - chacun a sa façon de jouer, comme Clair Obscur : Expedition 33.
+- **Pas de magie.**
+  - Les armes sont de la **technologie d'Aether**, dans l'esprit des armes Hextech de League of Legends, ou artisanales à la Monster Hunter.
+  - Les capacités spéciales viennent des **sérums**. Ce n'est pas de la magie non plus.
+- **Réplique de victoire** : dite par le personnage qui porte le **coup final**, sauf scène spéciale.
+- **Mêmes ressources pour tous les personnages**, mais leurs effets sont totalement différents d'un personnage à l'autre.
+- **Ordre des tours visible.**
+- **Défense active** (parade ou esquive au bon moment) : non pour l'instant, à revoir plus tard.
+- **Pas de capture** ni d'élevage de monstres.
 
-## 2. Ce qu'on reprend des références (sources au § 9 ; Octopath Traveler : mécanique bien connue, non revérifiée)
+## 2. Le sérum : cœur du lore et du combat (décidé, organisation proposée)
 
-| Référence | Mécanisme | Ce qu'on en garde |
+**Décidé :**
+- chaque personnage porte un **sérum lié à un monstre** ;
+- le sérum justifie la force qu'il faut pour manier des armes démesurées, comme dans Monster Hunter ;
+- il donne accès à des **capacités inspirées de ce monstre**, de plus en plus puissantes ;
+- il donne au personnage un **élément**.
+
+**Proposé : séparer nettement sérum et arme.**
+
+> **Le sérum incarne, l'arme imite.**
+> - Le sérum est un lien biologique avec un monstre : il est propre au personnage et ne change pas.
+> - L'arme reproduit, par la technologie d'Aether, une capacité du monstre dont elle est faite. Elle change avec la forge.
+
+| | Sérum | Arme |
 |---|---|---|
-| Monster Hunter Stories 2 | Triangle **Puissance > Technique > Vitesse > Puissance**. Chaque monstre privilégie un type ; le type gagnant inflige double dégât. | Le triangle, lisible et tactique. |
-| Monster Hunter Stories 2 | Faiblesses par **partie du corps** : tranchant, contondant, perçant. Faiblesses élémentaires par monstre (feu, eau, foudre, glace, dragon). | Types de dégâts et éléments. Parties limitées à 2 ou 3 par grand monstre (lisibilité en sprite). |
-| Monster Hunter | Pas de niveaux : la force vient des armes et armures forgées avec les matériaux des monstres. | La boucle chasse → matériaux → forge. |
-| Expedition 33 | Chaque personnage a sa **ressource propre** (taches élémentaires de Lune, postures de Maelle, marques de Sciel). | Une ressource et une règle par personnage. |
-| Octopath Traveler 2 | Faiblesses cachées à découvrir, jauge de bouclier, « brisure » qui fait perdre un tour. | La brisure, récompense du jeu bien lu. |
+| Lié à | un monstre, pour toujours | les matériaux du monstre dont elle est forgée |
+| Propre à | un seul personnage | une famille d'arme |
+| Donne | l'élément du personnage, ses **capacités de sérum** | les attaques de base, l'élément de l'arme, une **capacité d'arme** |
+| Évolue | par les **éveils** du rang de chasseur (rangs 3 et 5) | par la forge (amélioration, bifurcation) |
+| Coûte | la **jauge de sérum** | des **points d'Aether** |
 
-## 3. Proposition de cœur de combat
+**Capacité d'arme = effet × forme (proposé).**
+- Le **monstre** donne l'effet : souffle de feu, venin, choc, gel…
+- La **famille d'arme** donne la forme.
 
-**Tours** : ordre des tours visible (frise), calculé depuis la Vitesse. Il est plus lisible qu'un tour par manche quand chaque personnage a sa mécanique.
+Par exemple, des matériaux d'un monstre cracheur de feu donnent :
+- au pistolet d'Aether : une balle incendiaire ;
+- au marteau : une onde de choc brûlante ;
+- à la grande épée : une lame embrasée.
 
-**Triangle** : chaque attaque a un type (Puissance, Technique, Vitesse). L'ennemi affiche la posture de sa prochaine attaque, et elle change quand il s'énerve.
+En production :
+- une vingtaine de monstres et 8 familles d'arme donnent beaucoup de combinaisons ;
+- chaque effet visuel (le feu) se réutilise sur toutes les formes.
+
+**Ressources, les mêmes pour tous (proposé) :**
+- **Points d'Aether** : recharge des armes. On en gagne un par tour, et davantage en frappant avec le type gagnant du triangle. Ils paient les capacités d'arme.
+- **Jauge de sérum** : se remplit en combattant (coups portés et reçus, parties cassées, brisures). Elle paie les capacités de sérum.
+  - Sa **règle de remplissage** est la même pour tous ; ce sont les **capacités** qui diffèrent.
+  - Exemples : chez l'un, une frappe massive ; chez l'autre, une protection d'équipe ; chez un troisième, une marque qui affaiblit une partie.
+
+**Idée à valider** : le sérum pourrait aussi donner une **capacité d'exploration** à chaque personnage (briser un rocher, suivre une piste, franchir un gouffre). Octopath Traveler fait de même avec ses actions de voie. Cela lierait le lore au monde, mais demande des niveaux conçus pour.
+
+## 3. Deux familles d'arme par personnage (décidé)
+
+| Personnage | Arme 1 | Arme 2 | Dégâts couverts (proposé) |
+|---|---|---|---|
+| Aren (héros) | Épée à deux mains | Épée et bouclier | tranchant ; tranchant et contondant (coup de bouclier) |
+| Ilya | Pistolet d'Aether | Doubles dagues | perçant, à distance ; tranchant, rapide |
+| 3e personnage | Lance-canon | Marteau | perçant et explosif ; contondant |
+| 4e personnage | Lance à double lame | Arc | tranchant ; perçant, à distance |
+
+**Proposé :**
+- **Changer d'arme** en combat est gratuit une fois par tour, avant d'agir. Les deux armes de chaque personnage couvrent des dégâts et des types d'attaque différents : changer d'arme devient le choix tactique face aux parties d'un monstre.
+- **Chaque famille d'arme** a ses 3 attaques de base, une par type du triangle (Puissance, Technique, Vitesse). L'arme forgée ajoute sa capacité d'arme.
+
+**Coût en sprites** :
+- l'arme se voit sur chaque image de combat, donc **chaque famille d'arme demande sa propre planche de combat** ;
+- cela fait deux planches par personnage, donc 8 pour les 4 personnages ;
+- l'arme de forge, elle, ne change que la couleur (variante de palette), sans nouvelle planche.
+
+Pour ne pas doubler le travail d'emblée (proposé) :
+- dans la **tranche verticale**, une seule arme par personnage. Aren seul a les deux, pour valider le changement d'arme ;
+- la seconde arme des autres personnages vient en production ;
+- le code gère deux armes dès le début.
+
+**En exploration**, le sprite ne montre qu'une arme, celle de départ ou une arme au dos. Une planche d'exploration par arme ne vaut pas son coût.
+
+## 4. Cœur du combat
+
+**Tours (décidé)** : frise visible, calculée depuis la Vitesse.
+
+**Triangle** : Puissance > Technique > Vitesse > Puissance. L'ennemi affiche le type de sa prochaine attaque, qui change quand il s'énerve.
 - Frapper avec le type gagnant : dégâts ×1,5 à ×2, et la jauge de garde de l'ennemi baisse.
 - Jauge de garde à zéro : **brisure** (l'ennemi perd son tour et subit plus de dégâts).
-- Le duel « face à face » de Monster Hunter Stories, quand l'ennemi cible le héros, peut s'ajouter plus tard.
 
-**Dégâts physiques** : tranchant, contondant, perçant. Chaque grand monstre a 2 ou 3 parties ciblables, avec leurs faiblesses. Une partie cassée donne un **matériau rare** : c'est le lien avec la forge.
+**Parties de monstre** :
+- dégâts tranchants, contondants ou perçants ;
+- chaque grand monstre a 2 ou 3 parties ciblables, chacune avec ses faiblesses ;
+- quand une partie se brise, les dégâts de faiblesse sur cette partie **augmentent**, et la chance d'obtenir un **matériau rare ou spécifique** augmente aussi. C'est le lien avec la forge.
 
-**Éléments** : 5 éléments (par exemple feu, eau, foudre, glace et un cinquième propre à l'univers). Ils dépendent de l'arme équipée.
+**Éléments** :
+- feu, eau, foudre, glace, avec faiblesses et résistances ;
+- **Aether** en plus : très rare, sans faiblesse ni résistance ;
+- l'élément d'une attaque vient de l'arme (capacité d'arme) ou du sérum (capacités de sérum) ;
+- question ouverte : faut-il un cinquième élément « classique » (§ 9).
 
-**Défense active** (option) : parade ou esquive au bon moment, comme Expedition 33. Elle rend le combat très vivant, mais coûte cher : chaque attaque ennemie doit avoir un signal lisible et un rythme réglé. À décider après le premier prototype.
-
-## 4. Progression par l'équipement
+## 5. Équipement (proposé)
 
 **Boucle** : chasser → casser les parties → matériaux → forger et améliorer → affronter des monstres plus forts.
 
 | Pièce | Apporte |
 |---|---|
-| Arme | Attaque, élément et sa valeur, critique (affinité), compétences actives de l'arme |
-| Armure (3 pièces : tête, corps, jambes) | Défense, résistances élémentaires, **talents** passifs (style « talents d'armure » de Monster Hunter) |
+| Arme (2 par personnage) | Attaque, élément et sa valeur, critique (affinité), capacité d'arme |
+| Armure (3 pièces : tête, corps, jambes) | Défense, résistances élémentaires, **talents** passifs (comme les talents d'armure de Monster Hunter) |
 | Charme ou accessoire | 1 ou 2 talents ; récompense de quête ou de boss |
 
-**Arbre de forge** : chaque arme s'améliore et bifurque vers un élément (par exemple épée de fer → épée de flamme ou épée de givre). Les armures d'un même monstre forment un ensemble ; porter l'ensemble ajoute un bonus.
+**Arbre de forge** : chaque arme s'améliore puis bifurque, par exemple vers un élément. Les armures d'un même monstre forment un ensemble ; porter l'ensemble ajoute un bonus.
 
-**Pas de niveaux classiques**, ou très peu : un **rang de chasseur**, lié à l'histoire, ouvre l'accès aux matériaux et aux forges suivants. Toute la puissance passe par l'équipement, et le joueur sait pourquoi il est plus fort.
+**Statistiques**, peu nombreuses pour rester lisibles : PV, Attaque, Défense, Vitesse (ordre des tours), Affinité (critique), résistances aux éléments.
 
-**Statistiques**, peu nombreuses pour rester lisibles : PV, Attaque, Défense, Vitesse (ordre des tours), Affinité (critique), résistance aux 5 éléments.
+**Contrainte des sprites** : l'armure ne change pas l'apparence d'un personnage, car chaque variante demanderait toutes ses planches. Elle change les chiffres et les talents.
 
-**Contrainte des sprites** :
-- une armure ne peut pas changer l'apparence d'un personnage : chaque variante demanderait toutes ses planches ;
-- l'équipement change les chiffres et les effets, pas le sprite ;
-- en revanche, la **couleur de l'arme** peut changer à peu de frais, par une variante de palette (notre pixelisation en a une par planche).
+## 6. Rang de chasseur (décidé)
 
-## 5. Personnages : une mécanique chacun
+- Il augmente **avec l'histoire**, à des moments précis, et non par l'expérience.
+- Il débloque de meilleures **quêtes** et **zones**, et donc de nouveaux matériaux et de nouvelles forges.
+- Aux **rangs 3 et 5** : **éveil du sérum**, une amélioration spéciale qui renforce ou débloque des capacités de sérum.
+- Rang maximal : 6 ou 7 (à fixer).
 
-Recommandations :
-- chaque personnage garde **une seule famille d'arme**. Le sprite montre l'arme : changer de famille demanderait de refaire ses animations ;
-- l'arme forgée (élément, chiffres) change, la famille non.
+Proposé : 3 paliers de capacités de sérum par personnage.
+- Palier 1 : dès le départ.
+- Palier 2 : éveil du rang 3.
+- Palier 3 : éveil du rang 5, avec une capacité ultime.
 
-Pistes de mécaniques, à adapter à l'histoire et aux personnages que le créateur imaginera :
+Le dernier rang (6 ou 7) pourrait marquer la fin de l'histoire principale ou ouvrir un contenu de fin de jeu.
 
-| Archétype | Arme (dégâts) | Ressource propre | Jeu |
-|---|---|---|---|
-| Aren (héros) | Épée (tranchant) | **Élan** : chaque coup du type gagnant charge l'élan ; dépensé pour des techniques fortes | Simple et polyvalent, récompense la lecture du triangle |
-| Tireur | Arc ou arbalète (perçant) | **Marques** posées sur les ennemis, puis détonation | Prépare, puis détruit les parties |
-| Gardien | Marteau ou lance (contondant) | **Postures** : offensive, défensive, provocation | Protège l'équipe et brise les gardes |
-| Mage ou alchimiste | Bâton ou catalyseur (élémentaire) | **Mélange** de deux éléments pour un effet combiné | Exploite les faiblesses élémentaires |
+## 7. Production : ce qui rend 4 personnages réalistes
 
-Une équipe de 3 au combat (4 personnages ou plus au total) donne déjà de vrais choix.
+- Chaque capacité n'a pas besoin de sa propre animation. Comme Octopath Traveler, on réutilise 3 ou 4 gestes par famille d'arme (frappe, tir, spécial…) ; c'est l'**effet visuel** qui distingue les capacités.
+- Les effets (feu, glace, venin…) sont faits une fois et servent aux armes, aux sérums et aux monstres.
+- Tout est en **données** : un monstre, une arme ou une capacité s'ajoute sans code.
 
-**Coût de production** :
-- chaque compétence n'a pas besoin de sa propre animation ;
-- comme Octopath Traveler, on réutilise 3 ou 4 gestes par personnage (frappe, tir, incantation, spécial) ;
-- c'est l'**effet visuel** qui distingue les compétences.
+## 8. Réplique et portrait de victoire
 
-C'est ce qui rend 4 à 6 personnages jouables réalistes.
-
-## 6. Réplique et portrait de victoire
-
-Le personnage qui porte le coup final dit sa réplique, avec son portrait. Chaque personnage jouable a donc :
+Chaque personnage jouable a :
 - un portrait de victoire ;
 - 3 à 5 répliques, tirées au hasard ou selon le contexte (boss, coup critique, faiblesse exploitée).
 
-Une scène spéciale peut imposer son propre texte. Côté code : le directeur de combat retient le dernier attaquant ; les répliques sont des données, pas du code.
+Une scène spéciale peut imposer son texte. Côté code, le directeur de combat retient le dernier attaquant, et les répliques sont des données.
 
-## 7. Décisions à prendre (créateur)
+## 9. Questions ouvertes (créateur)
 
-1. Ordre des tours visible (proposé) ou tours par manche ?
-2. Défense active (parade ou esquive) : oui, non, plus tard ?
-3. Niveaux : aucun (proposé) ou quelques-uns ?
-4. Combien de personnages jouables, et combien au combat en même temps (3 proposé) ?
-5. Les 5 éléments : noms et thème propres à Val'Serra.
-6. Capture ou élevage de monstres (cœur de Monster Hunter Stories) : à écarter (proposé, pour garder le périmètre) ou à garder ?
+1. Aren « épée à deux mains » : l'épée actuelle de ses sprites (épée longue de taille normale) suffit-elle, ou faut-il une **grande épée démesurée** à la Monster Hunter ? Dans ce cas, la planche de combat d'Aren est à refaire.
+2. Éléments : feu, eau, foudre, glace et Aether seulement, ou un cinquième élément classique (comme le dragon de Monster Hunter) ?
+3. Rang maximal : 6 ou 7 ?
+4. Changement d'arme gratuit une fois par tour (proposé), ou action complète ?
+5. Changement de personnage en combat : gratuit, ou au prix d'un tour ?
+6. Capacités d'exploration liées au sérum : oui, non, plus tard ?
+7. Le sérum a-t-il un **prix** dans le lore (fatigue, rejet, perte de contrôle) ? Cela pourrait devenir une mécanique, par exemple une surcharge risquée de la jauge.
 
-## 8. Méthode de mise au point
+## 10. Méthode de mise au point
 
-- Les règles (dégâts, triangle, brisure, tours) sont écrites en C++ standard, dans `VSCoreLogic.h`, et testées hors moteur (`Tools/logic_tests`), comme aujourd'hui.
-- Les chiffres (armes, armures, monstres) sont des **données** modifiables sans recompiler.
+- Les règles (dégâts, triangle, brisure, tours, ressources) sont écrites en C++ standard, dans `VSCoreLogic.h`, et testées hors moteur (`Tools/logic_tests`).
+- Les chiffres (armes, armures, monstres, capacités) sont des **données** modifiables sans recompiler.
 - Un tableau d'équilibrage simule des combats types, pour vérifier qu'aucune arme n'écrase les autres.
 
-## 9. Sources consultées
+## 11. Sources consultées
 
 - Triangle et faiblesses de Monster Hunter Stories 2 : [Pro Game Guides](https://progameguides.com/monster-hunter/all-attack-types-weaknesses-and-counters-in-monster-hunter-stories-2-wings-of-ruin/), [Nintendo Life](https://www.nintendolife.com/guides/monster-hunter-stories-2-battle-guide-how-to-win-battles), [RPG Site (armes)](https://www.rpgsite.net/feature/11454-monster-hunter-stories-2-weapons-choosing-the-best-weapon-of-each-type).
 - Mécaniques propres aux personnages d'Expedition 33 : [Epic Games Store (guide)](https://store.epicgames.com/news/clair-obscur-expedition-33-guide), [Xbox Wire (combat)](https://news.xbox.com/en-us/2024/08/28/clair-obscur-expedition-33-combat-breakdown-preview/).
 - FF Resonance (HD-2D, Square Enix et Lancarse, sorti le 22 octobre 2026) : [VGC](https://videogameschronicle.com/news/final-fantasy-resonance-is-the-first-final-fantasy-game-to-get-the-hd-2d-treatment/), [RPG Site](https://www.rpgsite.net/news/20619-final-fantasy-resonance-a-new-hd-2d-ff-game-launches-october-22).
+- Octopath Traveler (brisure, actions de voie) : mécaniques bien connues, non revérifiées pour ce document.

@@ -2,10 +2,12 @@
 
 Objectif : un JRPG HD-2D de la qualité de FF Resonance et d'Octopath Traveler 2, sur Steam.
 - Combat inspiré de Monster Hunter Stories.
-- Progression par l'équipement.
-- Plusieurs personnages jouables, chacun avec sa façon de jouer.
+- Progression par l'équipement et par un rang de chasseur lié à l'histoire.
+- 4 personnages jouables, 3 au combat, chacun avec son **sérum** (lien à un monstre) et deux familles d'arme.
+- Technologie d'Aether ; pas de magie.
 
-Conception du combat : `Docs/CONCEPTION_COMBAT.md` (proposition à valider).
+Conception du combat : `Docs/CONCEPTION_COMBAT.md` (décisions du créateur et propositions).
+Pour reprendre le travail dans une nouvelle conversation : `Docs/REPRISE.md`.
 
 ## 1. Principe directeur : ne jamais attendre un asset
 
@@ -88,22 +90,31 @@ Ce qui coûte cher à changer tard se décide tôt. Ce qui se voit se peaufine t
 
 | # | Tâche | Qui | Bloque ? |
 |---|---|---|---|
-| 1 | Logique de combat à plusieurs dans `VSCoreLogic.h` : ordre des tours, triangle, types de dégâts, éléments, brisure ; tests hors moteur | Claude | non |
+| 1 | Logique de combat à plusieurs dans `VSCoreLogic.h` : 3 contre un groupe, ordre des tours, triangle, types de dégâts, parties, éléments (Aether compris), brisure, points d'Aether, jauge de sérum, changement d'arme et de personnage ; tests hors moteur | Claude | non |
 | 2 | Combat à plusieurs en jeu, avec doubles d'Aren recolorés et ennemis existants ; frise des tours ; réplique du coup final | Claude | non |
-| 3 | Données : armes, armures, monstres, compétences ; premier arbre de forge | Claude | non |
+| 3 | Données : armes (2 familles par personnage), armures, monstres et parties, capacités d'arme et de sérum, rang de chasseur ; premier arbre de forge | Claude | non |
 | 4 | Interface CommonUI : menu de combat, équipement, forge | Claude | non |
-| 5 | Vision en une page et réponses aux décisions de `CONCEPTION_COMBAT.md` § 7 | Créateur | oriente 2 à 4, sans les bloquer |
-| 6 | Premier compagnon : concept, puis lots 1 à 5 | Créateur | non (remplaçant en attendant) |
-| 7 | Dialogues façon Epic Seven, avec Aren et le premier compagnon | Claude | attend le lot 3 du compagnon ; remplaçant en attendant |
+| 5 | Vision en une page, et réponses aux questions de `CONCEPTION_COMBAT.md` § 9 | Créateur | oriente 2 à 4, sans les bloquer |
+| 6 | Ilya : concept (sérum, monstre lié, arme de départ), puis lots 1 à 5 comme Aren | Créateur, puis Claude | non (remplaçant en attendant) |
+| 7 | Dialogues façon Epic Seven, avec Aren et Ilya | Claude | attend le lot 3 d'Ilya ; remplaçant en attendant |
 | 8 | Sauvegarde et chargement | Claude | non |
 
 ## 5. Commandes d'illustrations, par ordre de besoin
 
-1. Premier compagnon : illustration maîtresse (lot 1), puis rotation, dialogues, exploration, combat.
-2. Un premier grand monstre pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
-3. Deuxième compagnon.
-4. Portraits de victoire des compagnons.
-5. Aren : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).
+Aucune autre illustration n'existe encore. Chaque personnage suit le même chantier qu'Aren (`Docs/BRIEF_GENERATION_AREN_V2.md`) :
+1. lot 1 : illustration maîtresse, à valider avant tout le reste ;
+2. lot 2 : fiche de rotation ;
+3. lot 3 : poses de dialogue et expressions, et portrait de victoire ;
+4. lot 4 : sprites d'exploration (profil, puis face et dos) ;
+5. lot 5 : poses de combat, une planche par famille d'arme.
+
+Ordre :
+1. **Ilya** (pistolet d'Aether d'abord) : il faut d'abord son concept écrit (allure, sérum et monstre lié, caractère). Claude adapte ensuite le brief d'Aren à Ilya.
+2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
+3. **Aren, seconde arme** (épée et bouclier), et peut-être une grande épée plus démesurée (`CONCEPTION_COMBAT.md` § 9, question 1).
+4. **3e personnage** (lance-canon d'abord).
+5. **4e personnage** (lance à double lame d'abord).
+6. **Aren** : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).
 
 ## 6. Ce qui reste en attente, volontairement
 

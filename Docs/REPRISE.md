@@ -1,0 +1,128 @@
+# Reprise rapide — où en est Val'Serra (mis à jour le 4 décembre 2026)
+
+Document à donner à Claude au début d'une nouvelle conversation (« lis Docs/REPRISE.md »). Il est mis à jour à chaque étape importante.
+Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquement.
+
+## 1. Le projet en bref
+
+- **Jeu** : JRPG HD-2D pour Steam, sous Unreal Engine 5.6 (C++ et Python).
+- **Qualité visée** : FF Resonance et Octopath Traveler 2.
+- **Combat** : tour par tour, inspiré de Monster Hunter Stories :
+  - triangle Puissance / Technique / Vitesse ;
+  - dégâts tranchants, contondants ou perçants, par partie de monstre ;
+  - éléments feu, eau, foudre, glace, et Aether (rare et neutre).
+- **Progression** : par l'équipement forgé avec les matériaux des monstres. Pas de niveaux, mais un **rang de chasseur** lié à l'histoire ; éveils du sérum aux rangs 3 et 5.
+- **Lore** :
+  - pas de magie ; technologie d'**Aether**, dans l'esprit des armes Hextech de League of Legends ;
+  - chaque personnage porte un **sérum** lié à un monstre : force pour les armes démesurées, élément et capacités.
+- **Équipe** :
+  - 4 personnages jouables, 3 au combat ;
+  - 2 familles d'arme chacun ;
+  - Aren (héros) : épée à deux mains, épée et bouclier ;
+  - Ilya : pistolet d'Aether, doubles dagues ;
+  - 3e personnage : lance-canon, marteau ;
+  - 4e personnage : lance à double lame, arc.
+- Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
+
+## 2. Façon de travailler
+
+- **Le créateur** :
+  - valide l'art, la conception et la production ;
+  - génère les illustrations dans ChatGPT et les envoie dans la conversation ;
+  - écrit en français.
+- **Claude** travaille seul sur le PC Windows : il compile, teste, prend de vraies captures en jeu, commit et pousse sur `claude/hd2d-lab`. Ne jamais modifier `main`.
+- **Exigences du créateur** :
+  - vérifier ses sources, viser la qualité et garder l'objectif en vue ;
+  - ne jamais prétendre avoir vu un rendu sans capture d'Unreal ;
+  - ne pas supprimer les travaux validés ;
+  - ne pas lancer `Setup.bat force` (il écrase les niveaux retouchés) ;
+  - signaler précisément toute autorisation, connexion ou élévation nécessaire.
+- **Ne jamais se bloquer** : si un asset manque, avancer avec un remplaçant (`FEUILLE_DE_ROUTE.md` § 1).
+- **Dépôt public** : les illustrations générées restent locales, hors Git. Sont concernés `Content/ArtLocal`, `ArtSource/Characters/*/v*/`, les packs Fab et `Config/User*.ini`.
+
+## 3. État actuel (vérifié dans Unreal)
+
+**Rendu HD-2D :**
+- sprites éclairés par Lumen ;
+- caméra « maquette » (plongée de 28°, FOV de 26°) ;
+- étalonnage fixe (`FVSLook`) ;
+- fantôme du héros quand il passe derrière le décor.
+
+**Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`.
+
+**Combat prototype, un contre un :**
+- menu Attaquer / Se défendre ;
+- planche `T_Aren_Battle_96`, 8 × 8 cases de 96 px :
+
+| Rangée | Contenu |
+|---|---|
+| 0 | garde |
+| 1 | attaque v1 |
+| 2 | marche |
+| 3 | coup reçu (8 images, épée en main) |
+| 4 | parade |
+| 5 | victoire, 11 images qui débordent sur la rangée 6 |
+| 6 | fin de victoire, puis K.O. (colonnes 3 à 5) |
+| 7 | attaque v2 (essai) |
+
+- Victoire : gros plan, portrait `T_Aren_Portrait_Sourire`, réplique provisoire.
+
+**Chaîne de production d'un personnage**, rodée sur Aren :
+
+| Étape | Outil |
+|---|---|
+| Brief | `Docs/BRIEF_GENERATION_AREN_V2.md`, lots 1 à 5 |
+| Illustration | ChatGPT |
+| Pixelisation | `Tools/pixelise/pixelise_sheet.py` |
+| Composition | `compose_sheet.py` |
+| Passe visage | `face_pass.py` |
+| Import | `vs_import_local_sprites.py` |
+| Captures | `AutoPlay.bat` |
+
+Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 25).
+
+**Tests** : 8/8 tests d'automatisation ; démo complète PASS (dernier passage : 4 décembre 2026).
+
+## 4. Prochaines étapes
+
+1. **Claude** : logique du combat à plusieurs dans `VSCoreLogic.h`, testée hors moteur. Elle couvre :
+   - ordre des tours ;
+   - triangle, parties, éléments, brisure ;
+   - points d'Aether et jauge de sérum ;
+   - changement d'arme et de personnage.
+
+   Ensuite : le combat à plusieurs en jeu avec des remplaçants, les données d'équipement, puis l'interface CommonUI.
+2. **Créateur** :
+   - la vision en une page ;
+   - les réponses aux questions de `CONCEPTION_COMBAT.md` § 9 ;
+   - le concept d'Ilya (allure, sérum et monstre lié, caractère).
+
+   Aucune autre illustration que celles d'Aren n'existe encore.
+3. **En attente volontaire** (phase de finition) : polices, réplique de victoire écrite, passe visage des sprites d'exploration.
+
+## 5. Mémo technique
+
+- **Python** : `.venv\Scripts\python` (Python n'est pas dans le PATH).
+- **Compilation** :
+  - éditeur et jeu fermés : `Scripts\Windows\Build.bat` ;
+  - tests : `RunTests.bat` ;
+  - démo : `AutoPlay.bat demo` (captures dans `Saved\ValSerra\AutoPilot`).
+- **Import d'une planche** : `set VS_LOCAL_SPRITES=<png>=/Game/ArtLocal/Aren`, puis `RunPython.bat Scripts\Unreal\vs_import_local_sprites.py`. Un code de sortie -1073741819 à la fermeture de l'éditeur est sans gravité : vérifier l'import dans le journal.
+- **Options d'essai** (`VS_EXTRA_ARGS`) :
+  - `-VSHeroAttack=v2` ;
+  - `-VSBattleHeroHP=1` (défaite forcée) ;
+  - combat seul : `AutoPlay.bat /Game/ValSerra/Maps/L_Battle full`.
+
+  Remettre `VS_EXTRA_ARGS` à vide ensuite.
+- **Pixelisation de combat** : `--cell 96 --ref-frame 1 --height 52.2 --anchor feet --feet-x 45.5 --keep-warm --palette-from <marche profil 64>.json`.
+- **Fichiers** : le C++ est en UTF-8 avec BOM. Les sources d'art sont locales, dans `ArtSource/Characters/Aren/v2/lot*/`.
+
+## 6. Historique récent (derniers commits)
+
+| Commit | Contenu |
+|---|---|
+| 081fec6 | conception du combat et feuille de route |
+| 51e55c4 | coup reçu en 8 images |
+| cb2f02a | victoire en 8 images |
+| 8f27514 | passe visage |
+| 31fac94 | gros plan et portrait de victoire |

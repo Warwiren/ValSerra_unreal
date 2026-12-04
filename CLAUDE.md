@@ -3,6 +3,8 @@
 Dépôt **indépendant** du projet Godot de Val'Serra. Ne jamais importer, ni modifier, le projet Godot depuis ici.
 Dépôt **public** : n'y verser que des ressources dont la redistribution est autorisée. Voir Docs/ASSETS_ET_LICENCES.md.
 
+**Reprise** : état du projet, décisions et prochaines étapes dans `Docs/REPRISE.md` (à lire en début de conversation, à tenir à jour). Conception du jeu : `Docs/CONCEPTION_COMBAT.md` ; ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
+
 ## Règle d'honnêteté
 
 Ne jamais confondre « fichier écrit » et « fonctionne dans Unreal ». Chaque affirmation de l'audit porte un statut :
