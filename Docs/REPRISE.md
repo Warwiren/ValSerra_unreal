@@ -25,9 +25,9 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
 - **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
 - **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
-- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Planche de combat haute définition `T_Aren_Battle_192` en jeu depuis le 5 décembre (§ 34) ; victoire 6F et K.O. 6G attendus (remplaçants en attendant).
+- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Planche de combat haute définition `T_Aren_Battle_192` en jeu depuis le 5 décembre (§ 34), complète : victoire 6F et K.O. 6G reçus et en jeu (§ 35).
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
-- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; lot 5 (combat au pistolet) reçu et en jeu (`T_Ilya_Battle_192`), sauf la victoire 5E ; designs validés par Claude avec remarques mineures (pistolet qui change de main à la garde, garde 5A plus serrée, `.webp` compressés).
+- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; lot 5 (combat au pistolet) reçu et en jeu (`T_Ilya_Battle_192`), victoire 5E comprise (pistolet levé, tenu) ; designs validés par Claude avec remarques mineures (pistolet qui change de main à la garde, garde 5A plus serrée, `.webp` compressés).
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
 - **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
@@ -58,7 +58,9 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - profondeur de champ « maquette » plus forte, contraste et vignette, poussières dorées en suspension (`AVSAmbientMotes`) ;
 - passe visage des sprites d'exploration d'Aren et d'Ilya (yeux de face et de profil).
 
-**Carte de référence** : le rendu se juge **uniquement** dans le village d'essai `L_VillageTest` (pack Fab, local), décision du créateur du 4 décembre 2026. `AutoPlay.bat` sans carte l'utilise ; `L_Exploration` ne sert plus qu'au dépôt public et aux tests de collision.
+**Carte de référence** : le rendu se juge **uniquement** dans le village d'essai `L_VillageTest` (pack Fab, local), décision du créateur du 4 décembre 2026. Analyse du 5 décembre (`RENDU_HD2D.md`) : banc d'essai utile, mais style du pack (3D lisse et très détaillée) éloigné du pixel art des héros et sol trop chargé ; la tranche verticale aura sa vraie carte.
+
+**Profondeur de champ** allégée le 5 décembre (ouverture 2, capteur 100 mm) : décor net, fond lointain à peine adouci. `AutoPlay.bat` sans carte l'utilise ; `L_Exploration` ne sert plus qu'au dépôt public et aux tests de collision.
 
 **Exploration :** Aren en 3 vues (`T_Aren_Hero_64`), dans le village d'essai (pack Fab, local) ou dans `L_Exploration`. **Ilya le suit** (`AVSPartyFollower`) : elle marche dans ses pas à 95 cm, sur la piste qu'il a parcourue (`VSLogic::FFollowTrail`, testée hors moteur), et fait un pas de côté à l'arrêt quand elle serait cachée derrière lui. `-VSParty=1` : Aren seul.
 
@@ -76,8 +78,8 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 | 1 | attaque verticale | tir |
 | 2 | coup reçu | coup reçu |
 | 3 | parade | parade |
-| 4 | victoire : **remplaçant** (garde puis debout) en attendant 6F | victoire : **remplaçant** en attendant 5E |
-| 5 | K.O. : **remplaçant** (coup reçu) en attendant 6G | K.O. |
+| 4 | victoire 6F (épée sur l'épaule, regard ouvert) | victoire 5E (pistolet levé) |
+| 5 | K.O. 6G (nettoyé par `clean_aren_ko.py`) | K.O. |
 
   Sans ces planches, Aren retombe sur `T_Aren_Battle_96` (épée longue) et Ilya sur sa planche d'exploration.
 - Victoire : gros plan, portrait `T_Aren_Portrait_Sourire` recadré de l'illustration à la grande épée 6A, réplique provisoire.
@@ -96,7 +98,7 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 | Import | `vs_import_local_sprites.py` |
 | Captures | `AutoPlay.bat` |
 
-Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 34). Planches de combat : `build_battle_hd.py` (cases de 192 px), sans passe visage.
+Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 35). Planches de combat : `build_battle_hd.py` (cases de 192 px), sans passe visage.
 
 **Tests** : 8/8 tests d'automatisation, tests de logique OK ; démo complète PASS (`L_Exploration` → `L_Battle` → retour) ; village → `L_VillageTest_Battle` → village PASS (dernier passage : 5 décembre 2026).
 
@@ -109,10 +111,11 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
    Ensuite : les données d'équipement, puis l'interface CommonUI.
 
-   Aussi : le Ronceux (64 px) paraît grossier à côté des héros en 192 px ; le premier grand monstre devra être à la même définition.
+   Aussi : le Ronceux (64 px) paraît grossier à côté des héros en 192 px ; le Vorgane sera à la même définition qu'eux (1,5 cm par pixel, cases plus grandes : environ 400 × 160 px pour 6 m de long et 2,4 m de haut).
 2. **Créateur** — messages prêts à coller, dans l'ordre : `Docs/BRIEFS_A_ENVOYER.md` :
-   - Ilya : victoire au pistolet 5E (et, si possible, les PNG d'origine de 5B à 5F), puis la pose de dialogue 3b ;
-   - Aren, grande épée : victoire 6F et K.O. 6G, qui remplaceront les remplaçants de `T_Aren_Battle_192` ;
+   - **Vorgane** (premier grand monstre, concept reçu le 5 décembre) : sprite pixel art de profil (V1), puis ses animations ;
+   - Ilya : pose de dialogue 3b ; facultatif, les PNG d'origine du lot 5 ;
+   - décider de la vraie première carte (pack au style plus proche du pixel art, ou kit propre) : `RENDU_HD2D.md`, analyse de la carte ;
    - questions restantes de `CONCEPTION_COMBAT.md` § 10 (aucune ne bloque) ;
    - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
@@ -145,6 +148,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
 | Commit | Contenu |
 |---|---|
+| (5 déc.) | victoire et K.O. à la grande épée, victoire d'Ilya ; profondeur de champ allégée ; analyse de la carte ; brief du Vorgane |
 | (5 déc.) | fantôme sans silhouette à travers le groupe ; planches de combat HD d'Aren et d'Ilya ; combat dans une copie de la carte d'exploration (`L_VillageTest_Battle`), préchauffage |
 | (5 déc.) | groupe : Ilya suit Aren en exploration et combat avec lui (ordre des tours, cible annoncée, coup final) ; visage de la victoire d'Aren ; briefs à envoyer |
 | (4 déc.) | campement, Résonance, grande épée d'Aren, briefs d'Ilya et de la grande épée |

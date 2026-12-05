@@ -810,3 +810,29 @@ avant la profondeur de champ, profondeur personnalisée coupée, FXAA. Corrigé 
 
 **Reste** : victoire et K.O. d'Aren (6F, 6G) et victoire d'Ilya (5E) sont des remplaçants ; le Ronceux (64 px)
 paraît grossier à côté des héros en 192 px : l'ennemi devra passer à la même définition.
+
+
+## 35. Victoire et K.O. à la grande épée, victoire d'Ilya (5 décembre 2026)
+
+Reçus du créateur : victoire 6F et K.O. 6G d'Aren, victoire 5E d'Ilya (3 images ; « on pourra la laisser sur la pose avec
+le pistolet levé »). Avis donné : 6F et 5E sont bons tels quels (même garde en image 1, arme de même taille, visages
+expressifs). 6G est bon aussi, avec deux défauts corrigés par `Tools/pixelise/clean_aren_ko.py` :
+- image 2 : traits de mouvement et poussière dessinés malgré la consigne, retirés ;
+- image 4 (couché) : l'épée tombée devant la tête dépassait la case de 192 px (196 px depuis le talon). Elle est reposée
+  au sol devant le corps, au premier plan, la pointe vers l'ennemi ; un peu plus haut que les pieds, sinon le talon
+  aurait été pris sur le pommeau.
+
+Planches (`build_battle_hd.py`) :
+
+| Rangée | Aren | Ilya |
+|---|---|---|
+| 4 victoire | 6F à 8 images/s : 1, 2, 3, 4, 5, 6, 6, 7 (clin d'œil tenu, puis épée sur l'épaule et regard ouvert, tenu) | 5E à 4 images/s : main sur la hanche, puis pistolet levé, tenu |
+| 5 K.O. | 6G à 4 images/s : 1, 2, 2, 3 (genoux qui cèdent, à genoux sur l'épée tenu, couché) | 5F, inchangé |
+
+Les images « debout » (6B et 5A image 1) qui servaient de remplaçants ne sont plus utilisées. Code : la cadence de la
+victoire est propre à chaque personnage (`ConfigureBattleSheetHD`, Aren 8 images à 8 images/s, Ilya 2 à 4).
+
+**Vérifié dans Unreal** (village, `L_VillageTest_Battle`) : victoire PASS (`SpriteTest/Victoire6F` : lame levée et cri à
+0,45 s, épée sur l'épaule et sourire à la pose finale, Ilya pistolet levé) ; défaite forcée PASS (`SpriteTest/KO6G` :
+Aren couché, épée devant lui, Ilya au sol). Les deux sources de K.O. sont gardées (`Aren_ge_ko.webp` d'origine,
+`Aren_ge_ko_nettoye.png`).
