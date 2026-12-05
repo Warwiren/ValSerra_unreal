@@ -43,6 +43,8 @@ AVSHeroCharacter::AVSHeroCharacter()
 	Sprite->SetupAttachment(GetCapsuleComponent());
 	Sprite->SetRelativeLocation(FVector(0.f, 0.f, -HalfHeight));
 	VSSpriteLibrary::ConfigureHero(Sprite);
+	// Profondeur personnalisée : le fantôme d'un compagnon (M_VSSpriteXRay) ne traverse pas le héros.
+	Sprite->SetRenderCustomDepth(true);
 
 	ShadowProxy = CreateDefaultSubobject<UVSSpriteComponent>(TEXT("ShadowProxy"));
 	ShadowProxy->SetupAttachment(GetCapsuleComponent());

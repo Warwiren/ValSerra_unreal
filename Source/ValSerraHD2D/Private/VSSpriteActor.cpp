@@ -13,6 +13,8 @@ AVSSpriteActor::AVSSpriteActor()
 
 	Sprite = CreateDefaultSubobject<UVSSpriteComponent>(TEXT("Sprite"));
 	Sprite->SetupAttachment(Root);
+	// Profondeur personnalisée : le fantôme du héros (M_VSSpriteXRay) ne traverse pas un autre personnage.
+	Sprite->SetRenderCustomDepth(true);
 
 	ShadowProxy = CreateDefaultSubobject<UVSSpriteComponent>(TEXT("ShadowProxy"));
 	ShadowProxy->SetupAttachment(Root);

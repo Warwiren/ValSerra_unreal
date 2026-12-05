@@ -197,13 +197,18 @@ def build_fx_material():
 XRAY_OPACITY_HLSL = """
 // Héros caché par le décor : visible seulement là où la scène opaque est plus proche que le sprite.
 float hidden = step(SceneZ + Bias, PixelZ);
-return step(0.5, A) * hidden * saturate(Strength);
+// Pas de fantôme à travers un autre personnage : les sprites des personnages écrivent la profondeur personnalisée
+// (VSSpriteComponent, bRenderCustomDepth). Là où la surface la plus proche est l'un d'eux (profondeur personnalisée
+// égale à celle de la scène), le personnage de devant cache simplement celui de derrière.
+float character = step(abs(CustomZ - SceneZ), 4.0);
+return step(0.5, A) * hidden * (1.0 - character) * saturate(Strength);
 """
 
 
 def build_sprite_xray_material():
     """M_VSSpriteXRay : double translucide du héros, sans test de profondeur, n'apparaissant
-    que derrière les objets qui le masquent (silhouette « à travers les murs »)."""
+    que derrière les objets qui le masquent (silhouette « à travers les murs »), sauf derrière un autre
+    personnage (profondeur personnalisée)."""
     m = _new_material('M_VSSpriteXRay')
     if m is None:
         return
@@ -224,12 +229,15 @@ def build_sprite_xray_material():
     g.vector('FlashColor', (1, 1, 1, 1), 640)
     scene_z = g.node(unreal.MaterialExpressionSceneDepth, 720)
     pixel_z = g.node(unreal.MaterialExpressionPixelDepth, 800)
+    custom_z = g.node(unreal.MaterialExpressionSceneTexture, 880,
+                      scene_texture_id=unreal.SceneTextureId.PPI_CUSTOM_DEPTH)
     g.x += 350
     emis = g.custom("return C * Tint;", unreal.CustomMaterialOutputType.CMOT_FLOAT3,
                     [('C', (tex, 'RGB')), ('Tint', (tint, ''))], 0, 'XRayColor')
     op = g.custom(XRAY_OPACITY_HLSL, unreal.CustomMaterialOutputType.CMOT_FLOAT1,
                   [('A', (tex, 'A')), ('Strength', (strength, '')), ('Bias', (bias, '')),
-                   ('SceneZ', (scene_z, '')), ('PixelZ', (pixel_z, ''))], 250, 'XRayOpacity')
+                   ('SceneZ', (scene_z, '')), ('PixelZ', (pixel_z, '')), ('CustomZ', (custom_z, 'Color'))],
+                  250, 'XRayOpacity')
     MEL.connect_material_property(emis, '', MP.MP_EMISSIVE_COLOR)
     MEL.connect_material_property(op, '', MP.MP_OPACITY)
     _finish(m, 'M_VSSpriteXRay')
