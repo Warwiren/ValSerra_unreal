@@ -73,12 +73,14 @@ struct VALSERRAHD2D_API FVSLook
 	float FilmGrain = 0.f;
 
 	/** Profondeur de champ « maquette » : ouverture et largeur du capteur. 0 = valeur de la caméra (essai : dof, sensor).
-	 *  0,7 et 250 mm (4 décembre 2026, village d'essai) : haut et bas de l'image nettement flous, bande du héros nette. */
+	 *  2 et 100 mm (5 décembre 2026, demande du créateur : moins de flou) : décor net autour du héros et au premier plan,
+	 *  fond lointain à peine adouci. Avant : 0,7 et 250 mm (haut et bas nettement flous). Comparaison au village :
+	 *  Saved/ValSerra/SpriteTest/FlouExploration/comparaison_flou.png. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
-	float DofFstop = 0.7f;
+	float DofFstop = 2.f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Look|Lens")
-	float DofSensorWidth = 250.f;
+	float DofSensorWidth = 100.f;
 };
 
 /** Éclairage d'essai : seules les valeurs renseignées sont appliquées au niveau. */

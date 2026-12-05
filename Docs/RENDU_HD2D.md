@@ -97,7 +97,7 @@ Comparaison : `Saved/ValSerra/SpriteTest/Rendu/avant_apres.png`.
 | Poussières et pollens dorés (`AVSAmbientMotes`) | donnent du mouvement et de l'air au décor |
 
 **Retenu** (valeurs par défaut de `FVSLook`, donc aussi en combat pour le contraste et la vignette) :
-- profondeur de champ : ouverture 0,7, capteur de 250 mm (`DofFstop`, `DofSensorWidth`, prioritaires sur ceux de la caméra) ;
+- profondeur de champ : ouverture 0,7, capteur de 250 mm (`DofFstop`, `DofSensorWidth`, prioritaires sur ceux de la caméra) ; **allégée le 5 décembre** (section suivante) ;
 - contraste 1,12, vignette 0,55 ;
 - poussières : 200 points de 9 cm, force 8, couleur dorée, dans une boîte de 32 × 32 m autour du héros (`VSAmbientMotes.h`).
 
@@ -124,3 +124,53 @@ Pour reporter l'éclairage des fichiers `RawAssets/Layouts/*.json` dans les nive
 ```bat
 Scripts\Windows\RunPython.bat Scripts\Unreal\vs_apply_lighting.py
 ```
+
+
+## Moins de flou en exploration (5 décembre 2026)
+
+**Demande du créateur** : « laisser sans trop de flou ». Le flou était voulu : c'est l'effet « maquette » (tilt-shift) du
+HD-2D, qui donne l'impression d'un diorama vu de près et attire l'œil sur la bande du héros. Réglé fort le 4 décembre, il
+floutait aussi les maisons du haut et le premier plan (lanterne).
+
+Essais au village (mode `look`, `Saved/ValSerra/SpriteTest/FlouExploration/comparaison_flou.png` et `zoom_haut_bas.png`) :
+
+| Ouverture / capteur | Résultat |
+|---|---|
+| 0,7 / 250 mm (ancien réglage) | haut et premier plan nettement flous |
+| 1,2 / 140 mm (valeur de la caméra) | haut légèrement doux |
+| **2 / 100 mm (retenu)** | décor net autour du héros et au premier plan, fond lointain à peine adouci |
+| 4 / 60 mm | presque aucun flou, très proche de 2 / 100 |
+
+**Vérifié dans Unreal** : `Saved/ValSerra/SpriteTest/VillageFlouLeger/sprite_00_idle.png`. Le combat garde ses propres
+réglages (caméra du directeur), inchangés.
+
+## Analyse de la carte du village (5 décembre 2026)
+
+Demandée par le créateur, qui doute que la carte actuelle rende bien avec les personnages. Analyse faite sur les
+captures réelles du village (exploration et combat, 5 décembre), comparée aux principes du HD-2D. Ce sont des
+observations, pas des mesures de joueurs.
+
+**Ce qui fonctionne** :
+- éclairage chaud et lumières locales (torches, fenêtres, lanternes) : ambiance riche, ombres portées lisibles ;
+- échelle des bâtiments cohérente avec les héros (porte ≈ un héros et demi) ;
+- caméra plongeante et diorama dense : on lit tout de suite « village ».
+
+**Ce qui dessert les personnages** :
+1. **Deux styles qui ne se parlent pas.** Le pack Fab est en 3D stylisée à textures fines et lisses (herbe en brins,
+   pierres bruitées, bois détaillé), alors que les personnages sont en pixel art. Le détail du décor est bien plus fin que
+   la grille de pixels des sprites : ceux-ci ressemblent à des autocollants posés dessus. Nos décors générés suivaient
+   une règle de 32 texels par mètre, proche des 3 cm par pixel des sprites ; le pack ne la suit pas.
+2. **Trop de bruit autour du chemin.** Herbe haute, fleurs, cailloux et accessoires partout : à l'échelle des sprites
+   (environ 95 px de haut en 1600 × 900), l'œil ne trouve pas les héros d'emblée. Les jeux HD-2D gardent des sols plus
+   calmes là où l'on marche.
+3. **Couleurs des héros mangées par la lumière.** Sous la lumière chaude, l'armure d'Aren tire sur l'orange et son
+   visage se perd ; Ilya se fond dans les ombres.
+4. **Carte de démonstration, pas de niveau.** Le village est un diorama du pack : pas de chemin conçu pour le jeu, des
+   maisons qui cachent le héros (d'où le fantôme), pas de point d'intérêt ni de sortie.
+
+**Recommandation** : garder le village comme banc d'essai du rendu, et construire la **première vraie carte** de la
+tranche verticale (une zone de chasse du premier monstre) à partir d'un plan de niveau, avec un décor de densité de
+pixels proche de celle des sprites (textures basse définition à filtrage net, sols calmes sur les chemins, végétation en
+plans), une palette pensée pour que les héros ressortent, et une caméra placée pour ne jamais les cacher. Pistes, à
+décider avec le créateur : un pack Fab au style plus proche du pixel art, ou un kit propre (maillages simples générés
+et textures pixel art tuilables produites dans ChatGPT, comme les sprites).
