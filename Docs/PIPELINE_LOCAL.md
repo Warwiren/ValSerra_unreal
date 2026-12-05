@@ -25,6 +25,7 @@ Chaque commande s'exécute sans fenêtre à fermer à la main et renvoie un code
 | 4. Tests d'automatisation | `Scripts\Windows\RunTests.bat` | `Saved\Automation\ValSerra\index.json`, code 0 | 1 min |
 | 5. Essai d'Aren (rendu réel) | `Scripts\Windows\AutoPlay.bat` | `Saved\ValSerra\AutoPilot\sprite_*.png` + `autopilot_report.txt`, code 0 = PASS | 30 s |
 | 6. Démo complète avec combat | `Scripts\Windows\AutoPlay.bat demo` | `expl_*.png`, `battle_*.png` + rapport, code 0 = PASS | 1 min 15 |
+| 6b. Combat dans le décor du village | `Scripts\Windows\AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest full` | village → `L_VillageTest_Battle` → village, captures + rapport | 1 min 20 |
 | 7. Essais d'étalonnage | `set VS_EXTRA_ARGS=-VSLookSet="a;b;c"` puis `Scripts\Windows\AutoPlay.bat look` | `look_a_NN.png`, `look_b_NN.png` (une par réglage) + rapport | 40 s |
 
 `Setup.bat` reste **idempotent** : il ne recrée que ce qui manque et ne touche pas aux niveaux existants.
@@ -119,6 +120,14 @@ Poses de combat (lot 5 : brief dans `Docs/BRIEF_GENERATION_AREN_V2.md`), cases d
 - combat à deux (Aren et Ilya) : le pilote fait tirer Ilya à son premier tour, puis la fait se défendre ; Aren attaque, sauf quand l'ennemi le vise après son coup reçu capturé (série `battle_04_enemy_after_turn<N>_guard_*`). Captures propres au groupe : `battle_02_command_companion`, `battle_03_companion_shot`, `battle_04_enemy_on_companion_turn<N>`.
 - en jeu : `-VSHeroSheet=/Game/ArtLocal/Aren/T_Aren_Hero_64 -VSHeroCell=64 -VSHeroPixelCm=3`. Les colonnes et rangées sont lues sur la texture : l'attente animée est jouée si la rangée 1 existe, les vues de face et de dos si la planche a six rangées ;
 - essai : `set VS_EXTRA_ARGS=...` puis `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest sprite` : captures en marche et à l'arrêt dans les quatre directions, avec l'animation et l'image de planche notées dans le rapport.
+
+## Planches de combat HD et carte de combat (5 décembre 2026)
+
+- Planches : `.venv\Scripts\python Tools\pixelise\build_battle_hd.py [aren] [ilya]` → `T_Aren_Battle_192.png` (`ArtSource/.../lot6_grande_epee/pixel_hd/`) et `T_Ilya_Battle_192.png` (`.../lot5_combat/pixel_hd/`), puis import avec `VS_LOCAL_SPRITES`. Recettes et disposition : `PERSONNAGE_PILOTE_AREN.md` § 34.
+- Carte de combat d'une carte d'exploration : `set VS_SOURCE_MAP=/Game/...` (défaut : le village d'essai), puis `RunPython.bat Scripts\Unreal\vs_village_battle.py`. Crée `<carte>_Battle` s'il n'existe pas (`VS_FORCE=1` : la recopie, en écrasant les retouches) ; `VS_BATTLE_SPOT=x,y[,z]` change l'emplacement de l'arène (défaut : le PlayerStart). Le journal liste les gros objets laissés dans l'axe de la caméra.
+- Combat seul dans le village : `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest_Battle full`.
+- Variables de rendu pour un essai : `set VS_EXTRA_ARGS=-DPCVars=r.X=1,r.Y=2`.
+- Copier `Saved\ValSerra\AutoPilot` ailleurs (par exemple `Saved\ValSerra\SpriteTest\<nom>`) avant le passage suivant : `AutoPlay.bat` le vide.
 
 ## Héros par défaut et carte de démarrage locale (3 décembre 2026)
 

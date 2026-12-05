@@ -748,3 +748,65 @@ Demandé par le créateur. Les yeux fermés de la victoire étaient un trait pla
 Appliqué aux deux planches de combat (`T_Aren_Battle_96`, `T_Aren_BattleGE_96`, réglages `*_visage.json`) ; anciennes planches et réglages gardés en `*_victoirev1*`. Choix entre trois variantes comparées en gros plan (`Saved/ValSerra/SpriteTest/victoire_visages_ilya.png`, A = avant, B = après).
 
 **Vérifié dans Unreal** (combat à deux, PASS) : images 44 (cri), 48 (clin d'œil) et 50 (pose finale) avec le nouveau visage. La différence reste fine à cette taille : c'est le portrait qui porte l'expression. La victoire à la grande épée (6F) recevra la même passe.
+
+
+## 34. Planches de combat haute définition, carte de combat du village (5 décembre 2026)
+
+Demandé par le créateur : « les rendus des personnages en combat bien meilleurs », la grande épée en combat, la carte
+de combat de la même qualité que l'exploration, le portrait de victoire sans l'épée longue, le visage écrasé d'Ilya,
+et plus de fantôme d'un membre du groupe à travers l'autre.
+
+**Cause des visages écrasés.** Les planches ChatGPT ont une grille de pixel d'environ 3 px source. Les cases de 96 px
+(3 cm par pixel) n'en gardaient qu'un pixel sur deux : yeux réduits à un point, d'où la passe visage. À 192 px
+(1,5 cm par pixel), la réduction suit à peu près la grille du dessin : les yeux, la bouche et les expressions dessinés
+survivent tels quels, sans retouche.
+
+**Planches** (`Tools/pixelise/build_battle_hd.py`, sources locales) : 8 × 8 cases de 192 px (1536 × 1536), pivot
+(96, 189), palette commune de 40 couleurs par personnage (palette propre à chaque planche, k-moyennes sur l'ensemble,
+second passage avec `--palette-from`). Le rythme est dans la planche (images répétées), lecture à cadence fixe.
+
+| Rangée | Aren, `T_Aren_Battle_192` (lot 6) | Ilya, `T_Ilya_Battle_192` (lot 5) |
+|---|---|---|
+| 0 garde (respiration, 4) | 6B, `--drop-ref --breath 0,0,2,2` | 5C image 1 (la garde de 5B à 5F ; 5A la dessine plus serrée) |
+| 1 attaque (impact à la 4e case, 0,30 s à 10 images/s) | 6C v2 : 1, 3, 4, 5, 5, 6 | tir 5B : 1, 2, 2, 3, 3, 4, 5, 6 |
+| 2 coup reçu (8) | 6D v2 : 1, 2, 3, 3, 4, 5, 6, 7 | 5C : idem |
+| 3 parade (2) | 6E image 1, puis la même reculée de 2 px | 5D : 1, 2 |
+| 4 victoire | **remplaçant** : garde, puis debout épée dans le dos (6B image 1) | **remplaçant** : garde, puis debout pistolet rangé (5A image 1) |
+| 5 K.O. | **remplaçant** : coup reçu 1, 3, 4 | 5F : 1, 2, 3 |
+
+Échelles : celles des planches de 96 px multipliées par 2 (Aren 114 px debout, 116,8 pour l'attaque dont la garde de
+référence est plus courte, 100,8 pour le coup reçu et la parade ; Ilya 104). Aren : `--anchor back --feet-x 52` ;
+Ilya : `--anchor feet --feet-x 80` ; les deux `--keep-warm`.
+
+Dans le jeu : `VSSpriteLibrary::ConfigureBattleSheetHD` (table commune), `ApplyHeroBattleSheet` préfère
+`T_Aren_Battle_192` puis retombe sur `T_Aren_Battle_96` ; `ApplyCompanionBattleSheet` donne à Ilya la sienne (sinon
+sa planche d'exploration). La silhouette d'ombre suit la taille des cases.
+
+**Portrait de victoire** : `T_Aren_Portrait_Sourire` est désormais recadré dans l'illustration à la grande épée 6A
+(agrandie de 2048/1536, recadrage x0 = 164, 1024 × 2048, couleurs étendues sous la transparence). L'ancien est gardé
+en `T_Aren_Portrait_Sourire_epeelongue.png`.
+
+**Fantôme d'occultation** : les sprites de personnages écrivent la profondeur personnalisée ; `M_VSSpriteXRay` masque
+le fantôme là où le premier plan est un personnage (`|CustomZ - SceneZ| < 4`). Avant/après :
+`Saved/ValSerra/SpriteTest/FantomeGroupe/avant_apres_haut.png`.
+
+**Carte de combat du village** (`Scripts/Unreal/vs_village_battle.py`) : `L_VillageTest_Battle`, copie de la carte
+d'exploration (enregistrer sous ; `duplicate_asset` puis ouverture faisait planter l'éditeur). Le script retire les
+acteurs d'exploration, les petits props de l'arène (le puits est gardé), les props qui cachent les combattants à la
+caméra (test de boîte englobante depuis la caméra : les props Fab n'ont pas de collision), l'herbe peinte dans
+l'arène (119 touffes, qui cachaient les pieds), et place le directeur, le Ronceux et le héros. `TravelToBattle` ouvre
+`<carte>_Battle` s'il existe, sinon `L_Battle`, avec `VSReturn=<carte>` ; la victoire y ramène.
+
+**Carrés noirs au premier tir d'Ilya** (village seulement) : le quad d'un sprite qui clignote et recule pour la première
+fois s'affichait noir pendant « Preparing Shaders ». Sans effet : profondeur de champ coupée, délai des PSO, effets
+avant la profondeur de champ, profondeur personnalisée coupée, FXAA. Corrigé par un préchauffage au lancement du combat
+(clignotement de 0,02 s et recul imperceptible de chaque combattant, impact invisible sous le sol).
+
+**Vérifié dans Unreal** (5 décembre 2026) :
+- `L_Battle` et `L_VillageTest_Battle` en mode `full`, PASS : visages lisibles, Aren à la grande épée de la garde à la
+  victoire, vraies animations d'Ilya, nouveau portrait ; tir d'Ilya sans carré noir (`SpriteTest/CombatVillageFinal`) ;
+- aller-retour village → `L_VillageTest_Battle` → village, PASS (`SpriteTest/DemoVillage`) ; démo `L_Exploration` →
+  `L_Battle` → retour, PASS ; 8/8 tests d'automatisation, tests de logique OK.
+
+**Reste** : victoire et K.O. d'Aren (6F, 6G) et victoire d'Ilya (5E) sont des remplaçants ; le Ronceux (64 px)
+paraît grossier à côté des héros en 192 px : l'ennemi devra passer à la même définition.

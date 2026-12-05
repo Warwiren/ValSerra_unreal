@@ -31,6 +31,7 @@ Règles qui permettent ce parallélisme :
 - rendu HD-2D ;
 - exploration d'Aren en 3 vues, Ilya qui le suit ;
 - combat prototype à deux contre un : ordre des tours (Vitesse) en frise, cible ennemie annoncée, frappe, tir à distance, coup reçu, parade, K.O. d'un héros, victoire du coup final avec portrait ;
+- planches de combat en haute définition (192 px) d'Aren à la grande épée et d'Ilya au pistolet ; combat dans une copie de la carte d'exploration (`<carte>_Battle`, village d'essai) ;
 - chaîne de production d'un personnage complète (Aren, lots 1 à 5) ;
 - pilote automatique avec captures.
 
@@ -109,9 +110,9 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 5. lot 5 : poses de combat, une planche par famille d'arme.
 
 Ordre :
-1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse, rotation, 7 expressions de dialogue et marche de profil reçues le 5 décembre ; sprites d'exploration (lot 4) complets ; restent la pose de combat 3b et le lot 5 ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
-2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes).
-3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B et attaque 6C reçues et essayées en jeu ; garde, attaque, coup reçu et parade reçus et essayés en jeu ; le héros bondit en pose de garde (pas de marche de combat) ; prochaine planche, souhaitable : la victoire 6F (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
+1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse, rotation, 7 expressions de dialogue et marche de profil reçues le 5 décembre ; sprites d'exploration (lot 4) complets ; lot 5 reçu et en jeu, sauf la victoire 5E ; reste la pose de dialogue 3b ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
+2. **Un premier grand monstre** pour la tranche, avec 2 ou 3 parties visibles (tête, queue, griffes), à la même définition que les héros en combat (cases de 192 px, 1,5 cm par pixel) : le Ronceux de 64 px paraît grossier à côté d'eux.
+3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B et attaque 6C reçues et essayées en jeu ; garde, attaque, coup reçu et parade reçus et essayés en jeu ; le héros bondit en pose de garde (pas de marche de combat) ; planche HD `T_Aren_Battle_192` en jeu ; manquent la victoire 6F et le K.O. 6G (`BRIEF_GENERATION_AREN_V2.md`, lot 6). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).
 5. **4e personnage** (lance à double lame d'abord).
 6. **Aren** : coup reçu avec l'épée tenue comme en garde (optionnel, voir PERSONNAGE_PILOTE_AREN.md § 25).

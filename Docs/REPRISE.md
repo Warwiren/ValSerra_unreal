@@ -25,9 +25,9 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - **Campement** entre les zones (comme Expedition 33) : scènes facultatives, choix, relations à plusieurs axes.
 - **Capacités de sérum** : appelées « Résonance » ; les choix du joueur face au sérum en font varier quelques-unes.
 - **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
-- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Victoire et K.O. actuels gardés pour l'instant ; la victoire 6F reste souhaitable.
+- **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Planche de combat haute définition `T_Aren_Battle_192` en jeu depuis le 5 décembre (§ 34) ; victoire 6F et K.O. 6G attendus (remplaçants en attendant).
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
-- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; ensuite la pose de combat 3b et le lot 5.
+- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; lot 5 (combat au pistolet) reçu et en jeu (`T_Ilya_Battle_192`), sauf la victoire 5E ; designs validés par Claude avec remarques mineures (pistolet qui change de main à la garde, garde 5A plus serrée, `.webp` compressés).
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
 - **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
@@ -65,23 +65,24 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 **Combat prototype, groupe contre un :**
 - Aren et Ilya contre le Ronceux (`VSLogic::FBattleLogic`, 1 à 3 héros, testé hors moteur) ;
 - **ordre des tours** calculé depuis la Vitesse (Ilya 12, Aren 10, Ronceux 9), affiché en frise ; l'ennemi **annonce sa cible** du round (rotation entre les héros debout) ;
-- Ilya tire de loin (éclair cyan, recul), avec sa planche d'exploration en attendant son lot 5 ; un héros à 0 PV est K.O. et passe ses tours ; défaite quand tous le sont ;
+- Ilya tire de loin (éclair cyan, recul), avec ses animations de combat du lot 5 ; un héros à 0 PV est K.O. et passe ses tours ; défaite quand tous le sont ;
 - le **coup final** donne le gros plan, le portrait et la réplique du héros qui l'a porté (`T_Ilya_Portrait_Sourire`, recadré du lot 3) ;
 - menu Attaquer / Se défendre ;
-- planche `T_Aren_Battle_96`, 8 × 8 cases de 96 px :
+- **planches de combat haute définition** (5 décembre 2026) : cases de 192 px à 1,5 cm par pixel, yeux et expressions du dessin lisibles sans passe visage (`Tools/pixelise/build_battle_hd.py`, `PERSONNAGE_PILOTE_AREN.md` § 34) :
 
-| Rangée | Contenu |
-|---|---|
-| 0 | garde |
-| 1 | attaque v1 |
-| 2 | marche |
-| 3 | coup reçu (8 images, épée en main) |
-| 4 | parade |
-| 5 | victoire, 11 images qui débordent sur la rangée 6 |
-| 6 | fin de victoire, puis K.O. (colonnes 3 à 5) |
-| 7 | attaque v2 (essai) |
+| Rangée | Aren, `T_Aren_Battle_192` (grande épée) | Ilya, `T_Ilya_Battle_192` (pistolet) |
+|---|---|---|
+| 0 | garde (respiration) | garde (respiration) |
+| 1 | attaque verticale | tir |
+| 2 | coup reçu | coup reçu |
+| 3 | parade | parade |
+| 4 | victoire : **remplaçant** (garde puis debout) en attendant 6F | victoire : **remplaçant** en attendant 5E |
+| 5 | K.O. : **remplaçant** (coup reçu) en attendant 6G | K.O. |
 
-- Victoire : gros plan, portrait `T_Aren_Portrait_Sourire`, réplique provisoire ; visage retouché par la passe visage (œil fermé en arc au cri, regard ouvert et sourire à la pose finale, `PERSONNAGE_PILOTE_AREN.md` § 33).
+  Sans ces planches, Aren retombe sur `T_Aren_Battle_96` (épée longue) et Ilya sur sa planche d'exploration.
+- Victoire : gros plan, portrait `T_Aren_Portrait_Sourire` recadré de l'illustration à la grande épée 6A, réplique provisoire.
+- **Carte de combat dans le décor de l'exploration** : `L_VillageTest_Battle`, copie du village aménagée par `Scripts/Unreal/vs_village_battle.py` (arène dégagée, herbe et props gênants retirés). Une rencontre dans une carte `X` ouvre `X_Battle` s'il existe (sinon `L_Battle`) et la victoire ramène à `X`. Préchauffage au lancement du combat contre des carrés noirs au premier tir (shaders en préparation).
+- Fantôme d'occultation : jamais d'un membre du groupe à travers l'autre (profondeur personnalisée des sprites).
 
 **Chaîne de production d'un personnage**, rodée sur Aren :
 
@@ -95,9 +96,9 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 | Import | `vs_import_local_sprites.py` |
 | Captures | `AutoPlay.bat` |
 
-Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 30).
+Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal du personnage pilote, § 1 à 34). Planches de combat : `build_battle_hd.py` (cases de 192 px), sans passe visage.
 
-**Tests** : 8/8 tests d'automatisation ; démo complète PASS, combat à deux PASS, défaite forcée PASS (dernier passage : 5 décembre 2026).
+**Tests** : 8/8 tests d'automatisation, tests de logique OK ; démo complète PASS (`L_Exploration` → `L_Battle` → retour) ; village → `L_VillageTest_Battle` → village PASS (dernier passage : 5 décembre 2026).
 
 ## 4. Prochaines étapes
 
@@ -107,9 +108,11 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
    - changement d'arme et de personnage ; ennemis en groupe.
 
    Ensuite : les données d'équipement, puis l'interface CommonUI.
+
+   Aussi : le Ronceux (64 px) paraît grossier à côté des héros en 192 px ; le premier grand monstre devra être à la même définition.
 2. **Créateur** — messages prêts à coller, dans l'ordre : `Docs/BRIEFS_A_ENVOYER.md` :
-   - Ilya, lot 5 (combat au pistolet : 5A à 5F), puis la pose de dialogue 3b ;
-   - Aren, grande épée : victoire 6F et K.O. 6G ; la planche `T_Aren_BattleGE_96` deviendra alors celle du jeu ;
+   - Ilya : victoire au pistolet 5E (et, si possible, les PNG d'origine de 5B à 5F), puis la pose de dialogue 3b ;
+   - Aren, grande épée : victoire 6F et K.O. 6G, qui remplaceront les remplaçants de `T_Aren_Battle_192` ;
    - questions restantes de `CONCEPTION_COMBAT.md` § 10 (aucune ne bloque) ;
    - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
@@ -133,13 +136,16 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
   - combat seul : `AutoPlay.bat /Game/ValSerra/Maps/L_Battle full`.
 
   Remettre `VS_EXTRA_ARGS` à vide ensuite.
-- **Pixelisation de combat** : `--cell 96 --ref-frame 1 --height 52.2 --anchor feet --feet-x 45.5 --keep-warm --palette-from <marche profil 64>.json`.
+- **Planches de combat** : `.venv\Scripts\python Tools\pixelise\build_battle_hd.py [aren] [ilya]`, puis import (`VS_LOCAL_SPRITES`). Les anciennes options de 96 px sont dans `PIPELINE_LOCAL.md`.
+- **Carte de combat** : `RunPython.bat Scripts\Unreal\vs_village_battle.py` (`VS_SOURCE_MAP`, `VS_BATTLE_SPOT`, `VS_FORCE=1` pour refaire la copie en perdant les retouches) ; combat seul au village : `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest_Battle full`.
+- **Captures** : copier `Saved\ValSerra\AutoPilot` dans `Saved\ValSerra\SpriteTest\<nom>` avant le passage suivant (`AutoPlay.bat` le vide).
 - **Fichiers** : le C++ est en UTF-8 avec BOM. Les sources d'art sont locales, dans `ArtSource/Characters/Aren/v2/lot*/`.
 
 ## 6. Historique récent (derniers commits)
 
 | Commit | Contenu |
 |---|---|
+| (5 déc.) | fantôme sans silhouette à travers le groupe ; planches de combat HD d'Aren et d'Ilya ; combat dans une copie de la carte d'exploration (`L_VillageTest_Battle`), préchauffage |
 | (5 déc.) | groupe : Ilya suit Aren en exploration et combat avec lui (ordre des tours, cible annoncée, coup final) ; visage de la victoire d'Aren ; briefs à envoyer |
 | (4 déc.) | campement, Résonance, grande épée d'Aren, briefs d'Ilya et de la grande épée |
 | daa4b66 | sérum, deux armes, rang de chasseur, Aether ; ce document |

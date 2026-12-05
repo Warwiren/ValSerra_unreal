@@ -1,4 +1,4 @@
-# Prochains rendus ChatGPT : messages prêts à coller (5 décembre 2026)
+# Prochains rendus ChatGPT : messages prêts à coller (mis à jour le 5 décembre 2026)
 
 Liste ordonnée des demandes en attente, avec les pièces jointes. Les briefs complets restent la référence :
 `BRIEF_GENERATION_ILYA.md` (lots 3b et 5) et `BRIEF_GENERATION_AREN_V2.md` (lot 6). Ce document reprend leurs textes,
@@ -11,25 +11,28 @@ Une fois reçue, chaque image va dans le dossier indiqué. Claude la pixelise, l
 
 ---
 
-## 1. Ilya, combat au pistolet (lot 5) — prioritaire
+## 1. Ilya, victoire au pistolet (lot 5E) — prioritaire
 
-Ilya est déjà dans le combat, mais avec sa planche d'exploration (attente pour toutes les poses). Ces planches lui donnent ses vraies animations.
+Lot 5 reçu le 5 décembre et en jeu (`T_Ilya_Battle_192`, `PERSONNAGE_PILOTE_AREN.md` § 34) : garde, tir, coup reçu,
+parade, K.O. Il manque la **victoire 5E** : en attendant, Ilya passe de sa garde à la pose debout, pistolet rangé.
 
 **Où** : la conversation ChatGPT d'Ilya.
-**Joindre à chaque demande** :
-- `lot4_exploration/Ilya_marche_profil.png` et `Ilya_attente_profil.png` (style pixel et taille) ;
-- la planche pixel de combat d'Aren de la même animation, pour la grille et la vue (`Aren/v2/lot5_combat/Aren_combat_<garde|attaque|coup|parade|victoire_v2|ko>.png`) ;
-- l'illustration maîtresse `lot1_maitresse/Ilya_maitresse_v2.png` ;
-- à partir de 5B : la garde 5A reçue.
+**Joindre** :
+- la planche du coup reçu 5C (`lot5_combat/Ilya_combat_coup`) : son image 1 est la garde de référence (celle de 5B à 5F ; 5A la dessine plus serrée) ;
+- `lot4_exploration/Ilya_attente_profil.png` et l'illustration maîtresse `lot1_maitresse/Ilya_maitresse_v2.png`.
 
-**Rangement** : `ArtSource/Characters/Ilya/v1/lot5_combat/Ilya_combat_<garde|tir|coup|parade|victoire|ko>.png`.
+**Rangement** : `ArtSource/Characters/Ilya/v1/lot5_combat/Ilya_combat_victoire.png`.
 
-Texte commun, à coller au début de **chaque** demande :
+**Si possible** : télécharger les planches 5B à 5F en **PNG** d'origine (celles reçues sont des `.webp` compressés, ce
+qui ajoute un léger bruit de couleurs) et, en retouche facultative, garder le pistolet dans la **même main** à la garde
+(il change de main entre certaines images).
+
+Texte commun, à coller au début de la demande :
 
 ```
 This must be a PIXEL-ART SPRITE SHEET exactly like the attached sprite sheets (same pixel style, same 4x2 grid
-layout, same RIGHT PROFILE view), NOT an illustration. The attached battle sheet of another character (Aren) shows
-the layout and the scale only; draw ILYA, as in her attached exploration sprites and master illustration.
+layout, same RIGHT PROFILE view), NOT an illustration. The attached battle sheet of Ilya (hit reaction) shows the
+layout, the scale and her battle stance: its frame 1 is "the attached stance".
 HD-2D pixel-art sprite sheet of the SAME Ilya, RIGHT PROFILE view (facing right), BATTLE animation with her
 AETHER PISTOL. Same pixel-art style, colors, outline and proportions as her attached exploration sprites.
 Landscape 1536x1024, a 4x2 grid of 8 equal cells, read left to right then top to bottom. Every frame at the same
@@ -41,42 +44,12 @@ Limbs on the far side are drawn darker. Real TRANSPARENT background, no checkerb
 Unused cells stay empty.
 ```
 
-Puis **une** de ces lignes par demande, dans l'ordre :
-
-```
-Image 5A — BATTLE STANCE. Frame 1: Ilya standing relaxed, pistol holstered, exactly as the attached idle image
-(size reference). Frame 2: ready stance, pistol drawn and held low in front with both hands, knees slightly bent,
-calm focused look. Frames 3 to 8 empty.
-```
-
-```
-Image 5B — PISTOL SHOT, frames 1 to 7. Frame 1 is EXACTLY the attached stance (5A, frame 2): same pose, same
-pistol size. 2: raising the pistol. 3: aiming, right arm fully extended toward the right, left hand steadying it.
-4: firing, strong recoil lifting the barrel and the arm. 5: recovering from the recoil. 6: lowering the pistol.
-7: back to the stance of frame 1. Frame 8 empty.
-```
-
-```
-Image 5C — HIT REACTION, frames 1 to 8. Frame 1 is EXACTLY the attached stance. The pistol stays in her right
-hand, same size; only her body and face react. 2: shock, mouth open. 3: recoil, eyes shut. 4: head thrown back.
-5: staggering back. 6: teeth gritted, regaining balance. 7: looking up again. 8: back to the stance of frame 1.
-```
-
-```
-Image 5D — GUARD, frames 1 to 3. Frame 1 is EXACTLY the attached stance. 2: braced, left forearm raised in front
-of the face, pistol held close to her chest. 3: same pose pushed back slightly by an impact. Frames 4 to 8 empty.
-```
+Puis :
 
 ```
 Image 5E — VICTORY, frames 1 to 8. Frame 1 is EXACTLY the attached stance. 2: straightening up. 3: spinning the
 pistol on her finger. 4: pistol spinning. 5: catching it. 6: holstering it. 7: hand on the hip, confident smile,
 eyes closed. 8: same pose, eyes OPEN, calm confident half-smile, looking ahead.
-```
-
-```
-Image 5F — KNOCKED OUT, frames 1 to 4. Frame 1 is EXACTLY the attached stance. 2: knees buckle. 3: kneeling,
-one hand on the ground, pistol still in the other hand. 4: lying on her side on the same ground line, pistol
-beside her. Frames 5 to 8 empty.
 ```
 
 **À vérifier avant d'envoyer** : pied arrière immobile, pistolet entièrement dans la case et de même taille, aucun effet dessiné, fond vraiment transparent.
@@ -85,7 +58,10 @@ beside her. Frames 5 to 8 empty.
 
 ## 2. Aren, grande épée : victoire et K.O. (lot 6F, 6G)
 
-Avec 6F et 6G, toutes les animations de combat d'Aren seront à la grande épée : la planche d'essai `T_Aren_BattleGE_96` deviendra celle du jeu. Aujourd'hui, la victoire et le K.O. tiennent encore l'épée longue. Le visage de la victoire actuelle a été retouché (œil fermé en arc au cri, regard ouvert et sourire à la pose finale) ; la même passe sera faite sur 6F.
+Le combat utilise désormais la planche haute définition à la grande épée `T_Aren_Battle_192` (cases de 192 px,
+`PERSONNAGE_PILOTE_AREN.md` § 34). Seules la victoire et le K.O. y sont des remplaçants : la victoire passe de la
+garde à la pose debout, épée dans le dos ; le K.O. reprend le coup reçu. 6F et 6G les remplaceront. À 192 px, les yeux
+du dessin restent lisibles : plus besoin de passe visage.
 
 **Où** : la conversation ChatGPT d'Aren, celle des poses à la grande épée.
 **Joindre** :
@@ -133,3 +109,4 @@ as the attached rest pose. TRANSPARENT background, no text. Expression: NEUTRAL.
 
 - **Portrait de victoire d'Ilya** : recadré dans son expression « sourire » du lot 3 (`T_Ilya_Portrait_Sourire`, local), affiché quand Ilya porte le coup final.
 - **Visage de la victoire d'Aren** : retouché par la passe visage, sans nouvelle image.
+- **Portrait de victoire d'Aren** : recadré dans l'illustration à la grande épée 6A (`T_Aren_Portrait_Sourire`, local) ; l'ancien, à l'épée longue, est gardé en `T_Aren_Portrait_Sourire_epeelongue.png`.
