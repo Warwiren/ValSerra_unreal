@@ -71,6 +71,52 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("ko"), FVSSpriteAnimDef(3, 0, 6, 10.f, false));
 	}
 
+	static bool SheetExists(const FString& ObjectPath)
+	{
+		return !ObjectPath.IsEmpty() && FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(ObjectPath));
+	}
+
+	bool ApplyEnemySheetOverride(UVSSpriteComponent* Sprite)
+	{
+		FString SheetPath;
+		if (!Sprite || !FParse::Value(FCommandLine::Get(), TEXT("VSEnemySheet="), SheetPath) || SheetPath.IsEmpty())
+		{
+			return false;
+		}
+		if (!SheetPath.Contains(TEXT(".")))
+		{
+			SheetPath += TEXT(".") + FPaths::GetBaseFilename(SheetPath);
+		}
+		if (!SheetExists(SheetPath))
+		{
+			UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSEnemySheet introuvable : %s"), *SheetPath);
+			return false;
+		}
+		int32 Cell = 448;
+		int32 Frames = 4;
+		float PixelCm = 1.5f;
+		FParse::Value(FCommandLine::Get(), TEXT("VSEnemyCell="), Cell);
+		FParse::Value(FCommandLine::Get(), TEXT("VSEnemyFrames="), Frames);
+		FParse::Value(FCommandLine::Get(), TEXT("VSEnemyPixelCm="), PixelCm);
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(SheetPath));
+		Sprite->Columns = FMath::Max(Frames, 1);
+		Sprite->Rows = 1;
+		Sprite->FramePixels = FIntPoint(Cell, Cell);
+		Sprite->PivotPixels = FVector2D(Cell * 0.5f, Cell - 3.f);
+		Sprite->PixelSizeCm = PixelCm;
+		Sprite->DefaultAnimation = TEXT("idle_side");
+		// Essai de présence à l'écran : une seule rangée (respiration), jouée pour toutes les animations.
+		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
+		A.Reset();
+		for (const TCHAR* Name : {TEXT("idle_side"), TEXT("walk_side"), TEXT("dash_side"), TEXT("guard_side"), TEXT("victory"),
+			TEXT("attack_side"), TEXT("hurt_side"), TEXT("ko")})
+		{
+			A.Add(Name, FVSSpriteAnimDef(0, 0, Frames, 4.f, true));
+		}
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Ennemi d'essai : planche %s (cases de %d px, %.1f cm)"), *SheetPath, Cell, PixelCm);
+		return true;
+	}
+
 	void ConfigureFX(UVSSpriteComponent* Sprite)
 	{
 		if (!Sprite)
@@ -192,10 +238,6 @@ namespace VSSpriteLibrary
 		return FName(*(FString(Prefix) + Suffix[Facing < 3 ? Facing : 0]));
 	}
 
-	static bool SheetExists(const FString& ObjectPath)
-	{
-		return !ObjectPath.IsEmpty() && FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(ObjectPath));
-	}
 
 	/**
 	 * Planche de combat haute définition (Tools/pixelise/build_battle_hd.py) : 8 x 8 cases de 192 px, 1,5 cm par pixel

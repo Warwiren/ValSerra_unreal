@@ -34,6 +34,13 @@ void AVSBattleCombatant::BeginPlay()
 	{
 		VSSpriteLibrary::ApplyHeroBattleSheet(Sprite); // avant le BeginPlay du sprite
 	}
+	else if (CombatRole == EVSCombatRole::Enemy && VSSpriteLibrary::ApplyEnemySheetOverride(Sprite))
+	{
+		// Grand monstre d'essai : point d'impact et ombre de contact à sa taille.
+		const float Height = Sprite->FramePixels.Y * Sprite->PixelSizeCm;
+		HitHeight = Height * 0.3f;
+		BlobShadowRadius = Height * 0.35f;
+	}
 	// La planche de combat change la taille des cases : la silhouette d'ombre suit.
 	VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
 	Super::BeginPlay();

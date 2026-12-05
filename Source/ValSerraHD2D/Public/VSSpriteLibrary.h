@@ -28,6 +28,10 @@ namespace VSSpriteLibrary
 	// « Ronceux » (adversaire) : cellules 64x64, 6 colonnes x 4 lignes (texture 384x256).
 	VALSERRAHD2D_API void ConfigureRonceux(UVSSpriteComponent* Sprite);
 
+	/** Essai d'un autre ennemi (-VSEnemySheet=/Game/ArtLocal/..., -VSEnemyCell=448, -VSEnemyFrames=4, -VSEnemyPixelCm=1.5) :
+	 *  une rangée d'attente jouée pour toutes les animations. Renvoie false sans l'option. */
+	VALSERRAHD2D_API bool ApplyEnemySheetOverride(UVSSpriteComponent* Sprite);
+
 	// Effets : cellules 64x64, 8 colonnes x 3 lignes (texture 512x192).
 	VALSERRAHD2D_API void ConfigureFX(UVSSpriteComponent* Sprite);
 
