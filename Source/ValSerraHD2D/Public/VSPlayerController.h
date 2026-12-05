@@ -27,7 +27,17 @@ public:
 	virtual void OnPossess(APawn* InPawn) override;
 
 	UFUNCTION(BlueprintCallable, Category = "ValSerra")
-	void TravelToMap(FName MapName, float FadeSeconds = 0.45f);
+	void TravelToMap(FName MapName, float FadeSeconds = 0.45f, const FString& Options = TEXT(""));
+
+	/**
+	 * Lance le combat depuis l'exploration : carte <carte courante>_Battle si elle existe (le combat dans le décor de
+	 * l'exploration, Scripts/Unreal/vs_village_battle.py), sinon DefaultBattleMap. La carte d'origine passe en option
+	 * d'URL (VSReturn=) pour le retour.
+	 */
+	void TravelToBattle(FName DefaultBattleMap, float FadeSeconds = 0.45f);
+
+	/** Carte où revenir après un combat (option VSReturn=, sinon la carte courante sans « _Battle ») ; vide sinon. */
+	static FString GetReturnMap(const UObject* WorldContext);
 
 	/** État des bascules de comparaison (affichées par le HUD). */
 	FString GetDebugStatus() const;

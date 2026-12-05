@@ -17,6 +17,7 @@
 #include "InputModifiers.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
+#include "Misc/PackageName.h"
 #include "TimerManager.h"
 #include "UObject/UObjectIterator.h"
 
@@ -249,7 +250,46 @@ void AVSPlayerController::PlayerTick(float DeltaTime)
 	Hero->SetMoveInput(Move);
 }
 
-void AVSPlayerController::TravelToMap(FName MapName, float FadeSeconds)
+static FString CurrentMapPackage(const UWorld* World)
+{
+	return World ? UWorld::RemovePIEPrefix(World->GetOutermost()->GetName()) : FString();
+}
+
+void AVSPlayerController::TravelToBattle(FName DefaultBattleMap, float FadeSeconds)
+{
+	const FString Current = CurrentMapPackage(GetWorld());
+	const FString Local = Current + TEXT("_Battle");
+	const bool bLocal = !Current.IsEmpty() && FPackageName::DoesPackageExist(Local);
+	const FName Target = bLocal ? FName(*Local) : DefaultBattleMap;
+	UE_LOG(LogValSerra, Log, TEXT("Combat : %s (retour %s)"), *Target.ToString(), *Current);
+	TravelToMap(Target, FadeSeconds, Current.IsEmpty() ? FString() : TEXT("VSReturn=") + Current);
+}
+
+FString AVSPlayerController::GetReturnMap(const UObject* WorldContext)
+{
+	const UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
+	if (!World)
+	{
+		return FString();
+	}
+	const FString Option = World->URL.GetOption(TEXT("VSReturn="), TEXT(""));
+	if (!Option.IsEmpty() && FPackageName::DoesPackageExist(Option))
+	{
+		return Option;
+	}
+	const FString Current = CurrentMapPackage(World);
+	if (Current.EndsWith(TEXT("_Battle")))
+	{
+		const FString Origin = Current.LeftChop(7);
+		if (FPackageName::DoesPackageExist(Origin))
+		{
+			return Origin;
+		}
+	}
+	return FString();
+}
+
+void AVSPlayerController::TravelToMap(FName MapName, float FadeSeconds, const FString& Options)
 {
 	if (bTravelling)
 	{
@@ -262,9 +302,9 @@ void AVSPlayerController::TravelToMap(FName MapName, float FadeSeconds)
 		PlayerCameraManager->StartCameraFade(0.f, 1.f, FadeSeconds, FLinearColor::Black, false, true);
 	}
 	FTimerHandle Handle;
-	FTimerDelegate Delegate = FTimerDelegate::CreateWeakLambda(this, [this, MapName]()
+	FTimerDelegate Delegate = FTimerDelegate::CreateWeakLambda(this, [this, MapName, Options]()
 	{
-		UGameplayStatics::OpenLevel(this, MapName);
+		UGameplayStatics::OpenLevel(this, MapName, true, Options);
 	});
 	GetWorldTimerManager().SetTimer(Handle, Delegate, FMath::Max(FadeSeconds, 0.01f), false);
 }
@@ -305,7 +345,7 @@ void AVSPlayerController::OnStartBattle()
 {
 	if (!BattleDirector)
 	{
-		TravelToMap(BattleMapName);
+		TravelToBattle(BattleMapName);
 	}
 }
 

@@ -219,7 +219,7 @@ void AVSEncounterActor::OnTriggerOverlap(UPrimitiveComponent* OverlappedComp, AA
 	{
 		bTriggered = true;
 		Sprite->PlayAnimation(TEXT("attack_side"), true);
-		PC->TravelToMap(BattleMapName, 0.6f);
+		PC->TravelToBattle(BattleMapName, 0.6f);
 	}
 }
 

@@ -147,6 +147,26 @@ void AVSBattleDirector::BeginPlay()
 	LastRealTime = GetWorld()->GetRealTimeSeconds();
 	OnPhaseEntered(Logic.GetPhase());
 	UpdateCamera(0.f);
+
+	// Préchauffage, pendant l'ouverture : clignotement et recul imperceptibles de chaque combattant, et un effet
+	// d'impact invisible sous le sol. Dans le village, la première fois qu'un sprite clignotait et reculait (le tir
+	// d'Ilya), son quad s'affichait en carré noir le temps que le moteur prépare ses shaders (« Preparing Shaders ») ;
+	// déclenchés dès l'ouverture, ils sont prêts au premier coup (vérifié au village le 5 décembre 2026).
+	SpawnImpact(TEXT("burst"), GetActorLocation() - FVector(0.f, 0.f, 3000.f), FLinearColor::Black, 0.1f, 0.f);
+	TArray<AVSBattleCombatant*> Everyone;
+	for (AVSBattleCombatant* C : Party)
+	{
+		Everyone.Add(C);
+	}
+	Everyone.Add(Enemy);
+	for (AVSBattleCombatant* C : Everyone)
+	{
+		if (C)
+		{
+			C->Flash(FLinearColor::White, 0.02f);
+			C->AddKnockback(FVector(0.f, 1.f, 0.f));
+		}
+	}
 }
 
 void AVSBattleDirector::EndPlay(const EEndPlayReason::Type EndPlayReason)
@@ -168,8 +188,17 @@ void AVSBattleDirector::Confirm()
 		bLeaving = true;
 		if (AVSPlayerController* PC = Cast<AVSPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
 		{
-			const FName Target = Phase == EBattlePhase::Victory ? ExplorationMapName : FName(*UGameplayStatics::GetCurrentLevelName(this));
-			PC->TravelToMap(Target, 0.6f);
+			// Victoire : retour à la carte d'exploration d'origine ; défaite : le combat recommence, même retour.
+			const FString Return = AVSPlayerController::GetReturnMap(this);
+			const FString Options = Return.IsEmpty() ? FString() : TEXT("VSReturn=") + Return;
+			if (Phase == EBattlePhase::Victory)
+			{
+				PC->TravelToMap(Return.IsEmpty() ? ExplorationMapName : FName(*Return), 0.6f);
+			}
+			else
+			{
+				PC->TravelToMap(FName(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName())), 0.6f, Options);
+			}
 		}
 	}
 }
