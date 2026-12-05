@@ -27,7 +27,7 @@ Les règles permanentes du dépôt sont dans `CLAUDE.md`, chargé automatiquemen
 - **Héros : Aren (nom provisoire), apparence fixe** ; le joueur choisit son sérum dans un panel (3 proposés au lancement) et ses réponses.
 - **Aren, épée à deux mains** : grande épée démesurée dans l'esprit de Monster Hunter, d'un dessin original. L'épée longue actuelle des sprites est un remplaçant. Brief : `BRIEF_GENERATION_AREN_V2.md`, lot 6. Reçus : illustration 6A, garde 6B retouchée et attaque 6C, essayées en jeu dans la planche `T_Aren_BattleGE_96` (`PERSONNAGE_PILOTE_AREN.md` § 26-27) ; attaque verticale 6C v2 et coup reçu 6D reçus et essayés en jeu (§ 28-29), coup reçu 6D v2 et parade 6E reçus et essayés en jeu (§ 30) ; Aren **bondit** vers l'ennemi en pose de garde (§ 31), donc pas de marche de combat. Planche de combat haute définition `T_Aren_Battle_192` en jeu depuis le 5 décembre (§ 34), complète : victoire 6F et K.O. 6G reçus et en jeu (§ 35).
 - **Armes** : paires du tableau ci-dessus, décidées (lance-bastion = lance-canon). Une identité par famille d'arme, et toute équipe de 3 couvre les trois types de dégâts (`CONCEPTION_COMBAT.md` § 3).
-- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; lot 5 (combat au pistolet) reçu et en jeu (`T_Ilya_Battle_192`), victoire 5E comprise (pistolet levé, tenu) ; designs validés par Claude avec remarques mineures (pistolet qui change de main à la garde, garde 5A plus serrée, `.webp` compressés).
+- **Ilya** : vient des terres du sud (Désolation), recueillie par une faction de la cité-forge. Illustration maîtresse v2 et rotation (lot 2) reçues le 5 décembre, locales ; lot 3 : les 7 expressions de la pose de repos sont reçues, reste la pose de combat 3b ; lot 4 terminé et essayé en jeu (`T_Ilya_Hero_64`, 3 vues, marche et attente ; tête de profil réduite pour égaler la vue de face) ; lot 5 (combat au pistolet) reçu et en jeu (`T_Ilya_Battle_192`, refaite depuis les PNG d'origine), victoire 5E comprise (pistolet levé, tenu) ; designs validés par Claude avec remarques mineures (pistolet qui change de main à la garde, garde 5A plus serrée, `.webp` compressés).
 - Détails et questions ouvertes : `Docs/CONCEPTION_COMBAT.md`. Ordre de production : `Docs/FEUILLE_DE_ROUTE.md`.
 - **Histoire** : bible narrative du créateur (Google Docs, privée, spoilers). Résumé de travail **local et hors Git** : `Docs/Prive/NARRATION_RESUME.md`. Ce résumé liste aussi les écarts entre la bible et les décisions de production. Ne rien publier de l'histoire dans le dépôt public.
 
@@ -114,8 +114,9 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
    Aussi : le Ronceux (64 px) paraît grossier à côté des héros en 192 px ; le Vorgane sera à la même définition qu'eux (1,5 cm par pixel, cases plus grandes : environ 400 × 160 px pour 6 m de long et 2,4 m de haut).
 2. **Créateur** — messages prêts à coller, dans l'ordre : `Docs/BRIEFS_A_ENVOYER.md` :
    - **Vorgane** (premier grand monstre, concept reçu le 5 décembre) : sprite pixel art de profil (V1), puis ses animations ;
-   - Ilya : pose de dialogue 3b ; facultatif, les PNG d'origine du lot 5 ;
-   - décider de la vraie première carte (pack au style plus proche du pixel art, ou kit propre) : `RENDU_HD2D.md`, analyse de la carte ;
+   - Ilya : pose de dialogue 3b ;
+   - valider la charte des monstres (`CHARTE_MONSTRES.md` : pixel art au même grain que les héros) ;
+   - décider de la vraie première carte : analyse dans `RENDU_HD2D.md`, pistes gratuites CC0 dans `ASSETS_ET_LICENCES.md` § 4 (recommandation : kit propre avec textures pixel art CC0) ;
    - questions restantes de `CONCEPTION_COMBAT.md` § 10 (aucune ne bloque) ;
    - noms des zones intermédiaires de la carte. Les trois cités sont nommées (`Docs/Prive/NARRATION_RESUME.md` § 5, local) ; le jeu commence dans la capitale de l'ouest.
 
@@ -148,6 +149,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
 | Commit | Contenu |
 |---|---|
+| (5 déc.) | planche d'Ilya depuis les PNG d'origine ; charte des monstres ; pistes gratuites pour la carte |
 | (5 déc.) | victoire et K.O. à la grande épée, victoire d'Ilya ; profondeur de champ allégée ; analyse de la carte ; brief du Vorgane |
 | (5 déc.) | fantôme sans silhouette à travers le groupe ; planches de combat HD d'Aren et d'Ilya ; combat dans une copie de la carte d'exploration (`L_VillageTest_Battle`), préchauffage |
 | (5 déc.) | groupe : Ilya suit Aren en exploration et combat avec lui (ordre des tours, cible annoncée, coup final) ; visage de la victoire d'Aren ; briefs à envoyer |

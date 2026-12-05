@@ -17,7 +17,7 @@ Concept reçu le 5 décembre (profils droit et gauche, face, dos ; local : `ArtS
 dessin convient au combat façon Monster Hunter : silhouette lisible et parties bien séparées (crête de cristaux, cœur
 d'Aether, tête et mâchoire, griffes avant, queue). Mais ce sont des **illustrations peintes** (dégradés doux) : pixelisées
 telles quelles, elles jureraient avec les héros. Il faut d'abord une version **pixel art**, dans le style des planches
-d'Aren, que Claude essaiera en jeu à côté des héros avant de commander les animations.
+d'Aren, que Claude essaiera en jeu à côté des héros avant de commander les animations. Règles : `CHARTE_MONSTRES.md`.
 
 **Où** : une nouvelle conversation ChatGPT « Vorgane » (ou celle du concept).
 **Joindre** :
@@ -26,7 +26,8 @@ d'Aren, que Claude essaiera en jeu à côté des héros avant de commander les a
 
 ```
 This must be a PIXEL-ART SPRITE, exactly in the pixel-art style of the attached sprite sheet of Aren (same pixel size,
-same dark outline, same cel shading, same level of detail), NOT a painted illustration.
+same dark outline, same cel shading, same level of detail), NOT a painted illustration. Flat cel-shaded color areas
+(2 or 3 tones per material), no smooth gradients, no glow or bloom painted around the crystals, limited palette.
 Draw the VORGANE, the monster of the attached illustration: same design, same crystal crest, same glowing cyan Aether
 core on the shoulder, same claws and tail, same colors. RIGHT PROFILE view (head on the right, facing right), standing
 on all fours, ready to fight.
@@ -48,15 +49,7 @@ se promène sur la carte.
 
 ---
 
-## 2. Ilya, PNG d'origine du lot 5 — facultatif
-
-Les planches de combat d'Aren sont bien en PNG. Celles d'Ilya (`ArtSource/Characters/Ilya/v1/lot5_combat/`, tir, coup
-reçu, parade et K.O.) sont arrivées en `.webp` compressés, ce qui ajoute un léger bruit de couleurs. Si ChatGPT les
-propose en PNG, les ranger à côté, même nom en `.png` : Claude refera la planche. Rien ne bloque.
-
----
-
-## 3. Ilya, pose de dialogue « combat » (lot 3b) — quand tu veux
+## 2. Ilya, pose de dialogue « combat » (lot 3b) — quand tu veux
 
 Pour les dialogues en combat (façon Epic Seven). Rien ne la bloque.
 
@@ -76,5 +69,6 @@ as the attached rest pose. TRANSPARENT background, no text. Expression: NEUTRAL.
 
 - **Portrait de victoire d'Ilya** : recadré dans son expression « sourire » du lot 3 (`T_Ilya_Portrait_Sourire`, local), affiché quand Ilya porte le coup final.
 - **Visage de la victoire d'Aren** : retouché par la passe visage, sans nouvelle image.
+- **PNG d'origine du lot 5 d'Ilya** : reçus le 5 décembre, la planche `T_Ilya_Battle_192` en est refaite.
 - **Victoire et K.O. d'Aren (6F, 6G), victoire d'Ilya (5E)** : reçus le 5 décembre et en jeu (`PERSONNAGE_PILOTE_AREN.md` § 35).
 - **Portrait de victoire d'Aren** : recadré dans l'illustration à la grande épée 6A (`T_Aren_Portrait_Sourire`, local) ; l'ancien, à l'épée longue, est gardé en `T_Aren_Portrait_Sourire_epeelongue.png`.

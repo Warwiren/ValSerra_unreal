@@ -111,7 +111,7 @@ Aucune autre illustration n'existe encore. Chaque personnage suit le même chant
 
 Ordre :
 1. **Ilya** (pistolet d'Aether d'abord) : illustration maîtresse, rotation, 7 expressions de dialogue et marche de profil reçues le 5 décembre ; sprites d'exploration (lot 4) complets ; lot 5 reçu et en jeu, victoire 5E comprise ; reste la pose de dialogue 3b ; brief dans `Docs/BRIEF_GENERATION_ILYA.md`.
-2. **Un premier grand monstre** pour la tranche : le **Vorgane** (concept reçu le 5 décembre ; brief du sprite pixel art V1 dans `BRIEFS_A_ENVOYER.md`), avec ses parties visibles (crête de cristaux, cœur d'Aether, tête, griffes, queue), à la même définition que les héros en combat (cases de 192 px, 1,5 cm par pixel) : le Ronceux de 64 px paraît grossier à côté d'eux.
+2. **Un premier grand monstre** pour la tranche : le **Vorgane** (concept reçu le 5 décembre ; brief du sprite pixel art V1 dans `BRIEFS_A_ENVOYER.md` ; règles dans `CHARTE_MONSTRES.md`), avec ses parties visibles (crête de cristaux, cœur d'Aether, tête, griffes, queue), à la même définition que les héros en combat (cases de 192 px, 1,5 cm par pixel) : le Ronceux de 64 px paraît grossier à côté d'eux.
 3. **Aren, grande épée** (décidée) : illustration 6A reçue le 5 décembre ; garde 6B et attaque 6C reçues et essayées en jeu ; garde, attaque, coup reçu et parade reçus et essayés en jeu ; le héros bondit en pose de garde (pas de marche de combat) ; planche HD `T_Aren_Battle_192` en jeu, complète (victoire 6F et K.O. 6G reçus le 5 décembre). Ensuite l'épée et le bouclier.
 4. **3e personnage** (lance-canon d'abord).
 5. **4e personnage** (lance à double lame d'abord).

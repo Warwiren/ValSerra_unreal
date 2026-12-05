@@ -54,3 +54,28 @@ Conclusion : aucun pack existant ne couvre à la fois le style HD-2D, des dizain
 | PixlyBakery | Chaîne 3D → pixel autonome | Environ 13 USD |
 
 Sources consultées : [PaperZD sur Fab](https://www.fab.com/listings/6664e3b5-e376-47aa-a0dd-f7bbbd5b93c0), [présentation de Paper2D/PaperZD](https://levelup.gitconnected.com/what-is-paper-2d-f362a10ad03a), [Universal LPC Spritesheet Generator](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator), [licences LPC (OpenGameArt)](https://opengameart.org/forumtopic/getting-together-the-licenses-of-the-character-base-assets), [Mana Seed Character Base](https://seliel-the-shaper.itch.io/character-base), [commentaires de l'auteur sur la licence](https://seliel-the-shaper.itch.io/character-base/comments), [Pixel Kit](https://superhivemarket.com/products/pixel-kit---one-click-pixel-art-renderer), [2DFactory](https://tamara-rifqi.itch.io/2dfactory), [Blender to Pixels](https://astropulse.itch.io/blender-to-pixels), [Sprite Builder](https://bukkbeek.itch.io/sprite-builder/devlog/905792/3d-to-2d-export-tool-released-free), [PixlyBakery](https://snappyworks.itch.io/pixlybakery).
+
+
+## 4. Pistes gratuites pour la première vraie carte (recherche du 5 décembre 2026, rien n'a été téléchargé)
+
+Ce qu'on cherche : un décor 3D dont la texture a un grain proche des sprites (environ 32 texels par mètre, filtrage net),
+sous licence **CC0** pour pouvoir le verser dans ce dépôt public. Aucun pack gratuit vendu comme « HD-2D » ou « style
+Octopath » n'a été trouvé, et le terme HD-2D est une marque de Square Enix.
+
+| Source | Contenu | Licence (d'après la page) | Adéquation |
+|---|---|---|---|
+| [Kenney, Retro Textures Fantasy](https://kenney.nl/assets/retro-textures-fantasy) | 115 textures basse définition (style PS1), PNG séparés | CC0 | **Bonne base** pour des matériaux « pixel » sur nos maillages ; style à juger, peut-être trop rugueux |
+| [Kenney, Retro Medieval Kit](https://kenney.nl/assets/retro-medieval-kit) | environ 100 modèles médiévaux, textures basse définition, glTF et FBX | CC0 | Bonne pour essayer vite un village au grain proche des sprites |
+| [Sketchybot, Pixel Art Seamless Textures](https://sketchybot.itch.io/past) | textures pixel art tuilables : herbe, pierre, planches… | CC0 | Bonne pour les sols calmes des chemins |
+| [OpenGameArt, Tiny Texture Pack](https://opengameart.org/content/cc0-public-domain) | textures dont des toits, en 128 à 512 px | CC0 | À réduire en 32 texels/m |
+| [Kettlewyn Village Kit](https://itch.io/game-assets/tag-low-poly/tag-village) | 102 pièces de village low-poly | CC0 (à confirmer sur la page) | Formes utiles, textures à remplacer |
+| [Low Poly Forest Pack (DevilsWork.shop)](https://devilsworkshop.itch.io/lowpoly-forest-pack) | 31 arbres, 25 clôtures, un terrain | CC0 | Arbres et clôtures, textures à remplacer |
+| [Tilecraft](https://ninjagame-dev.itch.io/tilecraft) | 50 textures pixel 32 × 32 (herbe, pierre, bois) | **non précisée** : à vérifier avant tout usage | Bonne densité si la licence convient |
+| Quaternius (voir § 2) | kits médiévaux low-poly | CC0 | Accessoires ; style lisse opposé au grain pixel |
+| [Fab, Stylized Low-Poly Environment Pack](https://www.fab.com/listings/5fdccae6-f0eb-4baa-9cf2-2388edd5f25b) | nature et accessoires, ombrage plat | page Fab (gratuité non confirmée) | Faible : ombrage plat, pas de grain pixel |
+
+**Recommandation** : un kit propre au jeu. Nos maillages générés (`Tools/gen`) ou les modèles Kenney et Quaternius
+fournissent les formes. Les textures pixel art CC0 (Kenney, Sketchybot) servent de base, complétées par des textures pixel
+art tuilables produites dans ChatGPT (gardées locales). Tout passe par des matériaux à filtrage net à 32 texels/m.
+Avantage : cohérence avec les sprites, et versement possible dans le dépôt public pour la part CC0. Téléchargement et essai
+au village seulement avec l'accord du créateur.
