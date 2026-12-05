@@ -34,6 +34,8 @@ void AVSBattleCombatant::BeginPlay()
 	{
 		VSSpriteLibrary::ApplyHeroBattleSheet(Sprite); // avant le BeginPlay du sprite
 	}
+	// La planche de combat change la taille des cases : la silhouette d'ombre suit.
+	VSSpriteLibrary::ConfigureShadowProxy(ShadowProxy, Sprite);
 	Super::BeginPlay();
 	Sprite->SetFlipX(bFaceLeft);
 }
@@ -140,7 +142,11 @@ AVSCompanionCombatant::AVSCompanionCombatant()
 
 void AVSCompanionCombatant::BeginPlay()
 {
-	Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::CompanionSheet)); // avant le BeginPlay du sprite
+	// Avant le BeginPlay du sprite : planche de combat (lot 5), sinon planche d'exploration (attente pour toutes les poses).
+	if (!VSSpriteLibrary::ApplyCompanionBattleSheet(Sprite))
+	{
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(VSAssetPaths::CompanionSheet));
+	}
 	Super::BeginPlay();
 }
 

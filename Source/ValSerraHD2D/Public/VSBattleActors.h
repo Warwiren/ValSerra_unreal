@@ -45,7 +45,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	bool bRanged = false;
 
-	/** Héros : planche de combat d'Aren (T_Aren_Battle_96) appliquée au lancement. */
+	/** Héros : planche de combat d'Aren (VSSpriteLibrary::ApplyHeroBattleSheet) appliquée au lancement. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
 	bool bUseHeroBattleSheet = false;
 
@@ -98,8 +98,8 @@ public:
 
 /**
  * Compagne du groupe (Ilya), ajoutée par le directeur à côté du héros si sa planche locale existe.
- * En attendant ses sprites de combat (BRIEF_GENERATION_ILYA.md, lot 5), elle utilise sa planche d'exploration :
- * attente de profil pour toutes les poses ; elle tire de loin, sans bondir.
+ * Planche de combat T_Ilya_Battle_192 (lot 5, pistolet) ; sans elle, sa planche d'exploration (attente pour toutes
+ * les poses). Elle tire de loin, sans bondir.
  */
 UCLASS()
 class VALSERRAHD2D_API AVSCompanionCombatant : public AVSBattleCombatant

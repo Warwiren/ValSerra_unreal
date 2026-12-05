@@ -192,31 +192,47 @@ namespace VSSpriteLibrary
 		return FName(*(FString(Prefix) + Suffix[Facing < 3 ? Facing : 0]));
 	}
 
-	bool ApplyHeroBattleSheet(UVSSpriteComponent* Sprite)
+	static bool SheetExists(const FString& ObjectPath)
 	{
-		// Planche d'essai de même disposition (-VSHeroBattleSheet=/Game/ArtLocal/...), par exemple une nouvelle arme
-		// rangée par rangée ; sinon la planche par défaut.
-		FString SheetPath = VSAssetPaths::HeroBattleSheet;
-		FString Override;
-		if (FParse::Value(FCommandLine::Get(), TEXT("VSHeroBattleSheet="), Override) && !Override.IsEmpty())
-		{
-			if (!Override.Contains(TEXT(".")))
-			{
-				Override += TEXT(".") + FPackageName::GetShortName(Override);
-			}
-			if (FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(Override)))
-			{
-				SheetPath = Override;
-			}
-			else
-			{
-				UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSHeroBattleSheet introuvable : %s"), *Override);
-			}
-		}
-		if (!Sprite || !FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(SheetPath)))
-		{
-			return false;
-		}
+		return !ObjectPath.IsEmpty() && FPackageName::DoesPackageExist(FPackageName::ObjectPathToPackageName(ObjectPath));
+	}
+
+	/**
+	 * Planche de combat haute définition (Tools/pixelise/build_battle_hd.py) : 8 x 8 cases de 192 px, 1,5 cm par pixel
+	 * (même taille à l'écran que les planches de 96 px à 3 cm, deux fois plus de détail). Rangées : 0 garde (respiration),
+	 * 1 attaque, 2 coup reçu, 3 parade, 4 victoire, 5 K.O. Le rythme est dans la planche (images répétées).
+	 */
+	static void ConfigureBattleSheetHD(UVSSpriteComponent* Sprite, const FString& SheetPath, int32 AttackFrames,
+		int32 VictoryFrames, int32 KOFrames)
+	{
+		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(SheetPath));
+		Sprite->Columns = 8;
+		Sprite->Rows = 8;
+		Sprite->FramePixels = FIntPoint(192, 192);
+		Sprite->PivotPixels = FVector2D(96.f, 189.f);
+		Sprite->PixelSizeCm = 1.5f;
+		Sprite->DefaultAnimation = TEXT("idle_side");
+
+		TMap<FName, FVSSpriteAnimDef>& A = Sprite->Animations;
+		A.Reset();
+		A.Add(TEXT("idle_side"), FVSSpriteAnimDef(0, 0, 4, 4.f, true));
+		A.Add(TEXT("walk_side"), FVSSpriteAnimDef(0, 0, 4, 4.f, true));
+		// Bond vers l'ennemi et retour : pose de garde tenue, arme en main.
+		A.Add(TEXT("dash_side"), FVSSpriteAnimDef(0, 0, 1, 1.f, true));
+		// 10 images/s : la frappe (Aren : impact pointe au sol ; Ilya : tir et recul) tombe sur la 4e case, à 0,30 s
+		// (FBattleTuning::HitMoment).
+		A.Add(TEXT("attack_side"), FVSSpriteAnimDef(1, 0, AttackFrames, 10.f, false));
+		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(2, 0, 8, 10.f, false));
+		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
+		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(3, 0, 2, 6.f, false));
+		// Victoire provisoire (en attendant les planches 6F et 5E) : garde 0,4 s, puis debout, arme rangée, tenu.
+		A.Add(TEXT("victory"), FVSSpriteAnimDef(4, 0, VictoryFrames, 2.5f, false));
+		A.Add(TEXT("ko"), FVSSpriteAnimDef(5, 0, KOFrames, 4.f, false));
+	}
+
+	/** Ancienne planche de combat d'Aren (lot 5, épée longue ; T_Aren_Battle_96). */
+	static void ConfigureBattleSheetLegacy(UVSSpriteComponent* Sprite, const FString& SheetPath)
+	{
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(SheetPath));
 		// Planche composée (ArtSource/.../lot5_combat/pixel/T_Aren_Battle_96.json) : 0 garde, 1 attaque, 2 marche,
 		// 3 coup reçu, 4 parade, 5 victoire (8 cases) suivie de la rangée 6 (3 cases), 6 K.O. (cases 3 à 5),
@@ -254,8 +270,66 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("victory"), FVSSpriteAnimDef(5, 0, 11, 10.f, false));
 		// K.O. : chancelle, à genoux, au sol (tenu).
 		A.Add(TEXT("ko"), FVSSpriteAnimDef(6, 3, 3, 4.f, false));
-		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s, attaque %s"), *SheetPath,
-			bAttackV2 ? TEXT("v2") : TEXT("v1"));
+	}
+
+	bool ApplyHeroBattleSheet(UVSSpriteComponent* Sprite)
+	{
+		if (!Sprite)
+		{
+			return false;
+		}
+		// Planche d'essai (-VSHeroBattleSheet=/Game/ArtLocal/...) ; sinon la planche haute définition à la grande
+		// épée ; sinon l'ancienne planche de 96 px.
+		FString SheetPath;
+		FString Override;
+		if (FParse::Value(FCommandLine::Get(), TEXT("VSHeroBattleSheet="), Override) && !Override.IsEmpty())
+		{
+			if (!Override.Contains(TEXT(".")))
+			{
+				Override += TEXT(".") + FPackageName::GetShortName(Override);
+			}
+			if (SheetExists(Override))
+			{
+				SheetPath = Override;
+			}
+			else
+			{
+				UE_LOG(LogTemp, Error, TEXT("[ValSerra] VSHeroBattleSheet introuvable : %s"), *Override);
+			}
+		}
+		for (const TCHAR* Candidate : {VSAssetPaths::HeroBattleSheet, VSAssetPaths::HeroBattleSheetLegacy})
+		{
+			if (SheetPath.IsEmpty() && SheetExists(Candidate))
+			{
+				SheetPath = Candidate;
+			}
+		}
+		if (SheetPath.IsEmpty())
+		{
+			return false;
+		}
+		const bool bHD = SheetPath.Contains(TEXT("_192"));
+		if (bHD)
+		{
+			ConfigureBattleSheetHD(Sprite, SheetPath, 6, 2, 3);
+		}
+		else
+		{
+			ConfigureBattleSheetLegacy(Sprite, SheetPath);
+		}
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Aren en combat : planche %s (%s)"), *SheetPath,
+			bHD ? TEXT("192 px, 1,5 cm") : TEXT("96 px, 3 cm"));
+		return true;
+	}
+
+	bool ApplyCompanionBattleSheet(UVSSpriteComponent* Sprite)
+	{
+		if (!Sprite || !SheetExists(VSAssetPaths::CompanionBattleSheet))
+		{
+			return false;
+		}
+		ConfigureBattleSheetHD(Sprite, VSAssetPaths::CompanionBattleSheet, 8, 2, 3);
+		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Ilya en combat : planche %s"), VSAssetPaths::CompanionBattleSheet);
 		return true;
 	}
 

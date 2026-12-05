@@ -154,7 +154,8 @@ bool FVSSheetLayoutTest::RunTest(const FString& Parameters)
 	struct FExpect { const TCHAR* Path; int32 W; int32 H; bool bLocal; };
 	const FExpect Sheets[] = {
 		{VSAssetPaths::HeroSheet, 512, 384, true},
-		{VSAssetPaths::HeroBattleSheet, 768, 768, true},
+		{VSAssetPaths::HeroBattleSheet, 1536, 1536, true},
+		{VSAssetPaths::CompanionBattleSheet, 1536, 1536, true},
 		{VSAssetPaths::RonceuxSheet, 384, 256, false},
 		{VSAssetPaths::FXSheet, 512, 192, false},
 	};
