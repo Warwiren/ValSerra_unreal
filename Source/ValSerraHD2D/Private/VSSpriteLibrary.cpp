@@ -203,7 +203,7 @@ namespace VSSpriteLibrary
 	 * 1 attaque, 2 coup reçu, 3 parade, 4 victoire, 5 K.O. Le rythme est dans la planche (images répétées).
 	 */
 	static void ConfigureBattleSheetHD(UVSSpriteComponent* Sprite, const FString& SheetPath, int32 AttackFrames,
-		int32 VictoryFrames, int32 KOFrames)
+		int32 VictoryFrames, float VictoryFps, int32 KOFrames)
 	{
 		Sprite->SpriteSheet = TSoftObjectPtr<UTexture2D>(FSoftObjectPath(SheetPath));
 		Sprite->Columns = 8;
@@ -225,8 +225,9 @@ namespace VSSpriteLibrary
 		A.Add(TEXT("hurt_side"), FVSSpriteAnimDef(2, 0, 8, 10.f, false));
 		// Parade : mise en garde puis blocage, tenu jusqu'à l'impact.
 		A.Add(TEXT("guard_side"), FVSSpriteAnimDef(3, 0, 2, 6.f, false));
-		// Victoire provisoire (en attendant les planches 6F et 5E) : garde 0,4 s, puis debout, arme rangée, tenu.
-		A.Add(TEXT("victory"), FVSSpriteAnimDef(4, 0, VictoryFrames, 2.5f, false));
+		// Victoire (6F, 5E) jouée une fois, dernière pose tenue (Aren : épée sur l'épaule, regard ouvert ; Ilya :
+		// pistolet levé).
+		A.Add(TEXT("victory"), FVSSpriteAnimDef(4, 0, VictoryFrames, VictoryFps, false));
 		A.Add(TEXT("ko"), FVSSpriteAnimDef(5, 0, KOFrames, 4.f, false));
 	}
 
@@ -311,7 +312,7 @@ namespace VSSpriteLibrary
 		const bool bHD = SheetPath.Contains(TEXT("_192"));
 		if (bHD)
 		{
-			ConfigureBattleSheetHD(Sprite, SheetPath, 6, 2, 3);
+			ConfigureBattleSheetHD(Sprite, SheetPath, 6, 8, 8.f, 4);
 		}
 		else
 		{
@@ -328,7 +329,7 @@ namespace VSSpriteLibrary
 		{
 			return false;
 		}
-		ConfigureBattleSheetHD(Sprite, VSAssetPaths::CompanionBattleSheet, 8, 2, 3);
+		ConfigureBattleSheetHD(Sprite, VSAssetPaths::CompanionBattleSheet, 8, 2, 4.f, 3);
 		UE_LOG(LogTemp, Log, TEXT("[ValSerra] Ilya en combat : planche %s"), VSAssetPaths::CompanionBattleSheet);
 		return true;
 	}

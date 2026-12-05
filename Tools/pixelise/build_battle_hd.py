@@ -47,11 +47,9 @@ AREN = {
     'out': os.path.join(AREN_DIR, 'lot6_grande_epee', 'pixel_hd'),
     'name': 'T_Aren_Battle_192',
     'strips': {
-        # 6B : debout (épée dans le dos), puis garde.
+        # 6B : debout (épée dans le dos, référence d'échelle retirée), puis garde.
         'stance': ('lot6_grande_epee/Aren_ge_garde.png',
                    ['--frames', '2', '--height', '114', '--ref-frame', '1', '--drop-ref', '--breath', '0,0,2,2'] + AREN_BACK),
-        'stand': ('lot6_grande_epee/Aren_ge_garde.png',
-                  ['--frames', '2', '--height', '114', '--ref-frame', '1', '--keep', '1'] + AREN_BACK),
         # 6C v2 (coup vertical) : la garde de référence est plus courte (pommeau plus bas), d'où 116,8.
         'attack': ('lot6_grande_epee/Aren_ge_attaque.png',
                    ['--frames', '8', '--height', '116.8', '--ref-frame', '1', '--drop-ref'] + AREN_BACK),
@@ -59,6 +57,11 @@ AREN = {
                  ['--frames', '8', '--height', '100.8', '--ref-frame', '1'] + AREN_BACK),
         'guard': ('lot6_grande_epee/Aren_ge_parade.png',
                   ['--frames', '2', '--height', '100.8', '--ref-frame', '1'] + AREN_BACK),
+        'victory': ('lot6_grande_epee/Aren_ge_victoire.webp',
+                    ['--frames', '8', '--height', '100.8', '--ref-frame', '1'] + AREN_BACK),
+        # 6G nettoyée par clean_aren_ko.py (effets retirés, épée reposée devant le corps pour tenir dans la case).
+        'ko': ('lot6_grande_epee/Aren_ge_ko_nettoye.png',
+               ['--frames', '4', '--height', '100.8', '--ref-frame', '1'] + AREN_BACK),
     },
     # Rangée -> suite de (planche, image depuis 0[, décalage x en px]).
     'rows': {
@@ -69,10 +72,11 @@ AREN = {
         2: [('hurt', i) for i in (1, 2, 3, 3, 4, 5, 6, 7)],
         # Parade, puis la même reculée (l'impact).
         3: [('guard', 1), ('guard', 1, -2)],
-        # En attendant la victoire à la grande épée (6F) : garde, puis debout, l'épée dans le dos, regard ouvert.
-        4: [('stance', 0), ('stand', 0)],
-        # En attendant le K.O. à la grande épée (6G) : choc, tête rejetée, vacille (tenu).
-        5: [('hurt', 1), ('hurt', 3), ('hurt', 4)],
+        # 6F à 8 images/s : se redresse, lame levée, cri, poing serré, épée sur l'épaule, clin d'œil (tenu),
+        # regard ouvert et sourire (tenu).
+        4: [('victory', i) for i in (1, 2, 3, 4, 5, 6, 6, 7)],
+        # 6G à 4 images/s : genoux qui cèdent, à genoux appuyé sur l'épée (tenu), couché.
+        5: [('ko', i) for i in (1, 2, 2, 3)],
     },
 }
 
@@ -85,9 +89,6 @@ ILYA = {
         # 5C, image 1 : la garde des planches 5B à 5F (5A la dessine plus serrée).
         'stance': ('lot5_combat/Ilya_combat_coup.webp',
                    ['--frames', '8', '--height', '104', '--ref-frame', '1', '--keep', '1', '--breath', '0,0,2,2'] + ILYA_FEET),
-        # 5A, image 1 : debout, pistolet rangé (échelle : la garde de 5A à 104 px).
-        'stand': ('lot5_combat/Ilya_combat_garde.png',
-                  ['--frames', '2', '--height', '104', '--ref-frame', '2', '--keep', '1'] + ILYA_FEET),
         'shot': ('lot5_combat/Ilya_combat_tir.webp',
                  ['--frames', '7', '--height', '104', '--ref-frame', '1'] + ILYA_FEET),
         'hurt': ('lot5_combat/Ilya_combat_coup.webp',
@@ -96,6 +97,8 @@ ILYA = {
                   ['--frames', '3', '--height', '104', '--ref-frame', '1'] + ILYA_FEET),
         'ko': ('lot5_combat/Ilya_combat_ko.webp',
                ['--frames', '4', '--height', '104', '--ref-frame', '1'] + ILYA_FEET),
+        'victory': ('lot5_combat/Ilya_combat_victoire.png',
+                    ['--frames', '3', '--height', '104', '--ref-frame', '1'] + ILYA_FEET),
     },
     'rows': {
         0: [('stance', i) for i in range(4)],
@@ -103,8 +106,8 @@ ILYA = {
         1: [('shot', i) for i in (1, 2, 2, 3, 3, 4, 5, 6)],
         2: [('hurt', i) for i in (1, 2, 3, 3, 4, 5, 6, 7)],
         3: [('guard', 1), ('guard', 2)],
-        # En attendant la victoire (5E) : garde, puis debout, pistolet rangé.
-        4: [('stance', 0), ('stand', 0)],
+        # 5E à 4 images/s : main sur la hanche, pistolet en avant, puis pistolet levé (tenu, choix du créateur).
+        4: [('victory', 1), ('victory', 2)],
         5: [('ko', 1), ('ko', 2), ('ko', 3)],
     },
 }
