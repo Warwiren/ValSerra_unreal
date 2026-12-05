@@ -11,41 +11,79 @@ Une fois reçue, chaque image va dans le dossier indiqué. Claude la pixelise, l
 
 ---
 
-## 1. Vorgane, premier grand monstre : sprite pixel art de combat (V1) — prioritaire
+## 1. Vorgane : planches d'animation **peintes**, pixelisées par Claude (brief V2) — prioritaire
 
-Concept reçu le 5 décembre (profils droit et gauche, face, dos ; local : `ArtSource/Monsters/Vorgane/v1/concept/`). Le
-dessin convient au combat façon Monster Hunter : silhouette lisible et parties bien séparées (crête de cristaux, cœur
-d'Aether, tête et mâchoire, griffes avant, queue). Mais ce sont des **illustrations peintes** (dégradés doux) : pixelisées
-telles quelles, elles jureraient avec les héros. Il faut d'abord une version **pixel art**, dans le style des planches
-d'Aren, que Claude essaiera en jeu à côté des héros avant de commander les animations. Règles : `CHARTE_MONSTRES.md`.
+**Pourquoi un V2.** Le sprite pixel art de ChatGPT (V1, 5 décembre) fait « mignon », pour cinq raisons :
+- un contour noir épais et uniforme ;
+- de très gros pixels, environ deux fois moins de détail que les héros ;
+- des formes gonflées et arrondies ;
+- une palette rose bonbon sans ombres profondes ;
+- des cristaux rangés comme des plumes, des pattes courtes et une petite tête.
 
-**Où** : une nouvelle conversation ChatGPT « Vorgane » (ou celle du concept).
-**Joindre** :
-- `ArtSource/Monsters/Vorgane/v1/concept/Vorgane_profil_droite.webp` (le dessin) ;
-- `ArtSource/Characters/Aren/v2/lot6_grande_epee/Aren_ge_garde.png` (style pixel et taille du pixel).
+Quand on lui demande du pixel art, ChatGPT tire vers le « chibi ».
+
+À l'inverse, Claude a pixelisé lui-même l'illustration peinte du concept, avec l'outil des héros (1,5 cm par pixel,
+48 couleurs, contour sombre teinté). La menace et le détail sont restés, au même grain que les héros. Vérifié dans
+Unreal, au village : `Saved/ValSerra/SpriteTest/VorganeEssai/battle_01_intro.png`.
+
+**Méthode retenue** : ChatGPT dessine les animations **dans le style peint du concept**, qu'il tient bien, et Claude les
+pixelise. Quatre images par demande suffisent : même réduites dans une grille 2 × 2, elles gardent deux fois plus de
+détail qu'il n'en faut.
+
+**Où** : la conversation ChatGPT du concept (pour garder le même monstre).
+**Joindre à chaque demande** : `ArtSource/Monsters/Vorgane/v1/concept/Vorgane_profil_droite.webp`, et à partir de la
+deuxième demande, la planche de morsure reçue (pour la pose de garde de l'image 1).
+
+Texte commun, à coller au début de **chaque** demande :
 
 ```
-This must be a PIXEL-ART SPRITE, exactly in the pixel-art style of the attached sprite sheet of Aren (same pixel size,
-same dark outline, same cel shading, same level of detail), NOT a painted illustration. Flat cel-shaded color areas
-(2 or 3 tones per material), no smooth gradients, no glow or bloom painted around the crystals, limited palette.
-Draw the VORGANE, the monster of the attached illustration: same design, same crystal crest, same glowing cyan Aether
-core on the shoulder, same claws and tail, same colors. RIGHT PROFILE view (head on the right, facing right), standing
-on all fours, ready to fight.
-Scale: Aren (attached) is about 1.7 m tall; the Vorgane is about 2.4 m tall at the top of its crystal crest and about
-6 m long from snout to tail tip. Draw it at the SAME PIXEL SIZE as Aren's sprites.
-Landscape 1536x1024, one single frame, all four feet on the same horizontal ground line near the bottom, the whole
-monster inside the image. Real TRANSPARENT background, no checkerboard, no ground shadow, no text, no effects.
+Same style as the attached Vorgane illustration: painted, detailed, menacing, dark violet stone body, glowing cyan
+Aether core on the shoulder, violet and cyan crystal crest. NOT pixel art, NOT cute, NOT chibi: heavy, massive,
+dangerous creature, low head, powerful shoulders, long sharp claws, many sharp teeth.
+ANIMATION SHEET of the SAME Vorgane, strict RIGHT PROFILE view (head on the right), same camera in every frame.
+Landscape 1536x1024, a 2x2 grid of 4 equal cells, read left to right then top to bottom.
+The monster is drawn at the SAME SCALE in every cell, entirely inside its cell (crest, tail and claws included),
+all feet on the same horizontal ground line near the bottom of each cell.
+The crystals and the core may be bright, but NO glow, halo, particles, smoke, speed lines, dust or effects outside
+the body. No ground shadow. Real TRANSPARENT background, no checkerboard, no grid lines, no text.
 ```
 
-**Rangement** : `ArtSource/Monsters/Vorgane/v1/combat/Vorgane_pixel_profil.png`.
+Puis **une** de ces lignes par demande, dans l'ordre :
 
-**À vérifier avant d'envoyer** : vrais pixels (pas de dégradés lisses), contour sombre comme Aren, monstre entier dans
-l'image, fond transparent.
+```
+Sheet 1 — BITE. Frame 1: battle stance, exactly as the attached illustration. 2: rearing the head back, jaws wide
+open, front legs braced. 3: lunging forward, jaws snapping shut at full reach. 4: pulling back toward the stance.
+```
 
-**Ensuite** (après l'essai en jeu, briefs à venir) : une image par demande, la V1 jointe comme référence. Il faudra une
-attaque de morsure, un coup de queue, une attaque de cristaux d'Aether, un coup reçu, une mise à terre, la mort, et la
-pose de garde avec la crête **brisée** (partie détruite). Les vues de face et de dos serviront plus tard, si le monstre
-se promène sur la carte.
+```
+Sheet 2 — TAIL SWEEP. Frame 1 is EXACTLY the battle stance of sheet 1. 2: body coiling, tail drawn back and raised.
+3: tail sweeping forward low along the ground, body twisted. 4: returning to the stance.
+```
+
+```
+Sheet 3 — AETHER CRYSTAL BURST. Frame 1 is EXACTLY the battle stance. 2: crouching low, crest raised and bristling,
+crystals brighter. 3: roaring, head raised, crest fully raised, crystals and core at their brightest. 4: back to the
+stance.
+```
+
+```
+Sheet 4 — HIT AND DOWN. Frame 1 is EXACTLY the battle stance. 2: flinching, head pulled back, eyes narrowed.
+3: staggering sideways, legs buckling. 4: collapsed on its side, legs folded, still breathing (knocked down).
+```
+
+```
+Sheet 5 — BROKEN CREST. Frame 1 is EXACTLY the battle stance. 2: the same stance with the crystal crest BROKEN:
+the tallest crystals snapped off, jagged stumps, cracks glowing faintly. 3: same broken stance, head lowered,
+angry. 4: knocked out for good: lying on its side, eyes closed, the core dimmed.
+```
+
+**Rangement** : `ArtSource/Monsters/Vorgane/v1/combat/Vorgane_<morsure|queue|cristaux|coup|crete_brisee>.png`.
+
+**À vérifier avant d'envoyer** : même monstre et même taille dans les 4 cases, monstre entier dans chaque case, pieds sur
+la même ligne, aucun effet hors du corps, fond transparent.
+
+**À décider (créateur)** : le cœur d'Aether est visible sur l'épaule dans les deux profils, mais absent des vues de face
+et de dos. Faut-il un cœur par épaule, ou un seul ? Ça ne bloque pas les planches, qui sont de profil.
 
 ---
 

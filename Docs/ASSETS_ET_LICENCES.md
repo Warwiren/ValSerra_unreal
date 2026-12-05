@@ -79,3 +79,26 @@ fournissent les formes. Les textures pixel art CC0 (Kenney, Sketchybot) servent 
 art tuilables produites dans ChatGPT (gardées locales). Tout passe par des matériaux à filtrage net à 32 texels/m.
 Avantage : cohérence avec les sprites, et versement possible dans le dépôt public pour la part CC0. Téléchargement et essai
 au village seulement avec l'accord du créateur.
+
+
+### Téléchargés par le créateur le 5 décembre (locaux, `ArtSource/ressources/`, ignoré par Git)
+
+| Pack | Contenu vérifié | Licence (fichier du pack) |
+|---|---|---|
+| Kenney Retro Textures Fantasy | 119 PNG, 64 px (colombages, briques, pavés, toits, portes, fenêtres) | CC0 (`License.txt`) |
+| Kenney Retro Medieval Kit 2.0 | 105 modèles (glb, fbx, obj), murs, toits, tours, escaliers, clôtures, arbres | CC0 (`License.txt`) |
+| Sketchy Dev, textures (`Textures.zip`) | 10 PNG de 64 px : briques, béton, terre, herbe, grille, métal, pierre, eau, planches | CC0 (`ReadMe.txt`) |
+
+Les textures de 64 px tombent juste : à 32 texels par mètre, un carreau couvre 2 m. Ce qui servira au jeu passera par
+`RawAssets` (CC0, donc publiable) ; les archives restent locales.
+
+### Bibliothèque Epic du créateur (cache local, `C:\ProgramData\Epic\EpicGamesLauncher\VaultCache`)
+
+Advanced Village Pack (Epic), Cozy Nature, Free Stylized Forest Sample, Stylized Market Sample, Blacksmith Free Set,
+Medieval Room Kit, Stylized Medieval Castle Room, Stylized Forest Kit, Battle Wizard PBR, Skeleton Necromancer,
+personnages Paragon, un pack IdaFaber.
+
+Licence Fab ou Epic : les packs sont utilisables dans le jeu, mais pas publiables dans ce dépôt, donc à placer dans
+`ThirdPartyLocal`. Ils sont presque tous en 3D stylisée PBR, comme le village, avec le même écart de grain face aux
+sprites. Ils restent utiles pour la végétation, les formes et les intérieurs, à condition de remplacer leurs matériaux
+par des textures pixel.

@@ -113,7 +113,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
    Aussi : le Ronceux (64 px) paraît grossier à côté des héros en 192 px ; le Vorgane sera à la même définition qu'eux (1,5 cm par pixel, cases plus grandes : environ 400 × 160 px pour 6 m de long et 2,4 m de haut).
 2. **Créateur** — messages prêts à coller, dans l'ordre : `Docs/BRIEFS_A_ENVOYER.md` :
-   - **Vorgane** (premier grand monstre, concept reçu le 5 décembre) : sprite pixel art de profil (V1), puis ses animations ;
+   - **Vorgane** (premier grand monstre) : planches d'animation **peintes** (brief V2), que Claude pixelise ; le pixel art de ChatGPT faisait « mignon », la pixelisation du concept par nos outils est vérifiée en jeu (`CHARTE_MONSTRES.md` § 4) ;
    - Ilya : pose de dialogue 3b ;
    - valider la charte des monstres (`CHARTE_MONSTRES.md` : pixel art au même grain que les héros) ;
    - décider de la vraie première carte : analyse dans `RENDU_HD2D.md`, pistes gratuites CC0 dans `ASSETS_ET_LICENCES.md` § 4 (recommandation : kit propre avec textures pixel art CC0) ;
@@ -149,6 +149,7 @@ Détails : `Docs/PIPELINE_LOCAL.md` et `Docs/PERSONNAGE_PILOTE_AREN.md` (journal
 
 | Commit | Contenu |
 |---|---|
+| (5 déc.) | Vorgane : concept pixelisé et essayé en combat (`-VSEnemySheet`), brief V2 ; packs CC0 téléchargés et bibliothèque Epic inventoriée |
 | (5 déc.) | planche d'Ilya depuis les PNG d'origine ; charte des monstres ; pistes gratuites pour la carte |
 | (5 déc.) | victoire et K.O. à la grande épée, victoire d'Ilya ; profondeur de champ allégée ; analyse de la carte ; brief du Vorgane |
 | (5 déc.) | fantôme sans silhouette à travers le groupe ; planches de combat HD d'Aren et d'Ilya ; combat dans une copie de la carte d'exploration (`L_VillageTest_Battle`), préchauffage |

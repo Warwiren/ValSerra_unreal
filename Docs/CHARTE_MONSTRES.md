@@ -54,6 +54,41 @@ Il va dans le bon sens : silhouette forte, parties séparées, Aether en accent.
    de dos : un cœur par épaule, ou un seul ?
 3. ensuite, les animations et la crête brisée.
 
+## 4. Méthode vérifiée : concept peint, puis pixelisation par l'outil des héros (5 décembre 2026)
+
+Le premier sprite pixel art demandé à ChatGPT (V1) faisait « mignon » :
+- contour noir épais ;
+- pixels deux fois trop gros ;
+- formes gonflées ;
+- palette rose bonbon ;
+- cristaux en plumes, pattes courtes.
+
+Essai de Claude : `pixelise_sheet.py` sur l'illustration peinte du profil droit, avec ces réglages :
+- cases de 448 px ;
+- 160 px de haut (2,4 m à 1,5 cm par pixel) ;
+- 48 couleurs ;
+- contour sombre teinté `--outline 0.3` ;
+- respiration `--breath 0,0,2,2`.
+
+Le résultat garde la menace et le détail du concept, au grain des héros. Fichiers locaux :
+`ArtSource/Monsters/Vorgane/v1/essai_pixel/` (`comparaison_heros_48.png`, `contour_avant_apres.png`,
+`T_Vorgane_Essai_448.png`).
+
+**Vérifié dans Unreal** (village, `-VSEnemySheet=/Game/ArtLocal/Vorgane/T_Vorgane_Essai_448`, combat PASS,
+`Saved/ValSerra/SpriteTest/VorganeEssai/`) : le monstre tient sa place face aux héros, au même grain.
+
+Observations :
+- sous la lumière chaude du village, la pierre violet sombre ressort lilas : moins menaçante qu'en source. Il faudra
+  une palette plus sombre, ou un réglage de luminosité propre aux monstres ;
+- Aren frappe à l'intérieur du corps : la distance d'approche est réglée pour le Ronceux. Elle devra suivre la taille
+  de l'ennemi ;
+- à 2,4 m de haut, le monstre paraît environ 1,4 fois plus haut qu'Aren. Pour l'effet « Monster Hunter », 3 m
+  (200 px) est à essayer.
+
+**Décision proposée** : ChatGPT produit les animations dans le style peint du concept (brief V2,
+`BRIEFS_A_ENVOYER.md`), et Claude les pixelise avec une palette commune. Autre piste pour plus tard : un modèle 3D animé
+rendu en sprites puis pixelisé, comme l'a fait Dead Cells. Elle demande un modèle du monstre.
+
 ## Sources
 
 - Entretien des développeurs d'Octopath Traveler, Nintendo Everything : https://nintendoeverything.com/octopath-traveler-devs-on-character-origins-visual-style-initial-hd-rumble-plans-much-more/2/

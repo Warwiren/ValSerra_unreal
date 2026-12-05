@@ -127,6 +127,7 @@ Poses de combat (lot 5 : brief dans `Docs/BRIEF_GENERATION_AREN_V2.md`), cases d
 - Carte de combat d'une carte d'exploration : `set VS_SOURCE_MAP=/Game/...` (défaut : le village d'essai), puis `RunPython.bat Scripts\Unreal\vs_village_battle.py`. Crée `<carte>_Battle` s'il n'existe pas (`VS_FORCE=1` : la recopie, en écrasant les retouches) ; `VS_BATTLE_SPOT=x,y[,z]` change l'emplacement de l'arène (défaut : le PlayerStart). Le journal liste les gros objets laissés dans l'axe de la caméra.
 - Combat seul dans le village : `AutoPlay.bat /Game/ThirdPartyLocal/Tests/L_VillageTest_Battle full`.
 - Variables de rendu pour un essai : `set VS_EXTRA_ARGS=-DPCVars=r.X=1,r.Y=2`.
+- Ennemi d'essai à la place du Ronceux : `set VS_EXTRA_ARGS=-VSEnemySheet=/Game/ArtLocal/Vorgane/T_Vorgane_Essai_448` (options `-VSEnemyCell=448`, `-VSEnemyFrames=4`, `-VSEnemyPixelCm=1.5`). Depuis Git Bash, exporter d'abord `MSYS2_ENV_CONV_EXCL=VS_EXTRA_ARGS`, sinon `/Game/...` est réécrit en chemin Windows.
 - Copier `Saved\ValSerra\AutoPilot` ailleurs (par exemple `Saved\ValSerra\SpriteTest\<nom>`) avant le passage suivant : `AutoPlay.bat` le vide.
 
 ## Héros par défaut et carte de démarrage locale (3 décembre 2026)
